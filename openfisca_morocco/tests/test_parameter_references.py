@@ -22,7 +22,6 @@ ALLOWED_PARAMETER_HOSTS = {
 # encoded, but never a private corpus or a code host.
 ALLOWED_VARIABLE_HOSTS = ALLOWED_PARAMETER_HOSTS | {
     "www.tax.gov.ma",
-    "maloi.ma",
     "www.acaps.ma",
 }
 PRIVATE_MARKERS = ("github.com", "/corpus/")
@@ -123,6 +122,54 @@ def test_variable_references_are_public():
             assert not _is_private(str(href)), (name, href)
             checked += 1
     assert checked > 0
+
+
+def test_sgg_bo_pdfs_have_page_anchors():
+    """Every SGG Bulletin officiel PDF link in the parameter tree must pin #page=N."""
+    bare = []
+    for path in sorted(PARAMETERS.rglob("*.yaml")):
+        rel = str(path.relative_to(PARAMETERS))
+        document = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for references in _reference_lists(document):
+            for href in _hrefs(references):
+                parsed = urlparse(href)
+                if (
+                    parsed.hostname == "www.sgg.gov.ma"
+                    and parsed.path.lower().endswith(".pdf")
+                    and not PAGE_FRAGMENT.search(href)
+                ):
+                    bare.append((rel, href))
+    assert not bare, f"Bare SGG BO PDF URLs missing #page=N: {bare}"
+
+
+def test_dated_references_do_not_predate_parameter_values():
+    """Guard against misplaced dated reference hunks predating a parameter's values."""
+    problems = []
+
+    def _walk(node, rel, prefix=""):
+        if isinstance(node, dict):
+            md = node.get("metadata")
+            vals = node.get("values")
+            if (
+                isinstance(md, dict)
+                and isinstance(md.get("reference"), dict)
+                and isinstance(vals, dict)
+                and vals
+            ):
+                ref = md["reference"]
+                if "title" not in ref and "href" not in ref:
+                    earliest_val = min(str(k) for k in vals)
+                    for ref_date in sorted(str(k) for k in ref):
+                        if ref_date < earliest_val:
+                            problems.append((rel, prefix, ref_date, earliest_val))
+            for key, value in node.items():
+                if key != "metadata":
+                    _walk(value, rel, f"{prefix}.{key}" if prefix else str(key))
+
+    for path in sorted(PARAMETERS.rglob("*.yaml")):
+        rel = str(path.relative_to(PARAMETERS))
+        _walk(yaml.safe_load(path.read_text(encoding="utf-8")), rel)
+    assert not problems, f"Reference date key predates parameter values: {problems}"
 
 
 def test_legimaroc_host_is_limited_to_legimaroc_paths():
