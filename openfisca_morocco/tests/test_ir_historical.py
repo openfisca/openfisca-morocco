@@ -27,10 +27,10 @@ def _simulate(year, gross, dependents=0, cotisations=0):
 
 
 def test_2009_statutory_family_and_forfait_rate_effective_dates():
+    """Regression guard pinning 2009 statutory family and forfait dates already on main."""
     # LF n° 40-08 pour 2009 (BO n° 5695 bis, p. 1695) raised the family tax
     # credit to 360 DH (cap 2 160 DH = 6 dependents) and the flat professional
-    # expense rate to 20 % effective 2009-01-01, while the 30 000 DH cap and
-    # progressive scale modelled in the IR pipeline start on 2010-01-01.
+    # expense rate to 20 % effective 2009-01-01.
     params = _params(2009)
     assert params.deduction_charges_famille.montant_par_personne == 360
     assert params.deduction_charges_famille.nombre_maximum_personnes == 6

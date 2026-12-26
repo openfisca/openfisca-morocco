@@ -75,6 +75,7 @@ def test_duty_table_matches_article_73():
 
 
 def test_regimes_professionnels_statutory_history():
+    """Regression guard pinning statutory history dates already on main."""
     # Auto-entrepreneur: LF 2014 (BO 6217 bis) 1 % / 2 % -> LF 2019 (BO 6736 bis) 0.5 % / 1 %.
     ae_2014 = SYSTEM.parameters(
         "2014-01-01"
