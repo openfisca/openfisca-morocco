@@ -240,6 +240,11 @@ part_orphelins:
 
 taux_capitalisation_pecule:
   description: Taux annuel de capitalisation du pécule RCAR (4,75 %)
+  documentation: |-
+    Fixé par l'arrêté du ministre des finances n° 168-78 du 10 avril 1978, qui
+    ne précise pas de date d'effet particulière ; la date de publication au BO
+    (17 mai 1978) est retenue, ce qui laisse un écart d'environ quatre mois
+    après l'entrée en vigueur générale du RCAR (13 janvier 1978).
   unit: /1
   metadata:
     reference:
@@ -333,11 +338,12 @@ salaire_plafond_annuel:
   unit: currency-MAD
   metadata:
     reference:
-      1978-01-01:
+      1978-01-13:
         - title: >-
             Dahir portant loi n° 1-77-216 art. 17 et Décret n° 2-77-551 arts. 28
             et 35, BO n° 3389 bis du 13 octobre 1977, pp. 1247, 1253 et 1254
-            (plafond initial fixé à 36 000 DH/an pour le premier exercice 1978)
+            (plafond initial fixé à 36 000 DH/an pour le premier exercice 1978,
+            entrée en vigueur le 13 janvier 1978, arts. 63 et 68)
           href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=33
         - title: >-
             CNRA / RCAR, Évolution du salaire plafond du RCAR (série annuelle
@@ -355,7 +361,7 @@ salaire_plafond_annuel:
             1978-2025), portail national data.gov.ma
           href: https://data.gov.ma/data/fr/dataset/evolution-du-salaire-plafond-du-rcar
   values:
-    1978-01-01:
+    1978-01-13:
       value: 36000
     1982-01-01:
       value: 42000
@@ -449,11 +455,11 @@ salaire_plafond_mensuel:
   unit: currency-MAD
   metadata:
     reference:
-      1978-01-01:
+      1978-01-13:
         - title: >-
             Dahir portant loi n° 1-77-216 art. 17 et Décret n° 2-77-551 art. 28,
             BO n° 3389 bis du 13 octobre 1977, pp. 1247 et 1253 (3 000 DH/mois
-            en 1978)
+            en 1978, entrée en vigueur le 13 janvier 1978, arts. 63 et 68)
           href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=33
         - title: >-
             CNRA / RCAR, Évolution du salaire plafond du RCAR (série mensuelle
@@ -470,7 +476,7 @@ salaire_plafond_mensuel:
             1978-2025), portail national data.gov.ma
           href: https://data.gov.ma/data/fr/dataset/evolution-du-salaire-plafond-du-rcar
   values:
-    1978-01-01:
+    1978-01-13:
       value: 3000
     1982-01-01:
       value: 3500

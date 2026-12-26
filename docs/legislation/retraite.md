@@ -79,9 +79,10 @@ after the article 60-I abatement, and the withholding is computed in
   valid days or years; the statutes' averaging and validation rules are
   documented above but not computed.
 - **Revalorisation of pensions already in payment.** The RCAR annual rate
-  (two thirds of salary growth, capped by inflation, floor zero) and the CNSS
-  2020 increase are recorded as parameters, but a pension liquidated during
-  the simulation is computed from current salaries and does not need past
+  (two thirds of salary growth, capped by inflation, floor zero), the 2002
+  +100 DH CNSS supplement for pensions already in payment (Décret n° 2-01-2847),
+  and the CNSS 2020 increase are not applied automatically: a pension liquidated
+  during the simulation is computed from current salaries and does not need past
   indexation. Applying them to a pension in force would need the year the
   pension started and the annual index series; `pension_reference_survivants`
   lets the caller pass an already revalued amount instead.
