@@ -13,7 +13,7 @@ The package is pre-1.0: fixes land on `main` and in the next release.
 
 Please do **not** open a public issue for a security problem.
 
-Use GitHub's private reporting: [Security → Report a vulnerability](https://github.com/MasterSwords1/openfisca-morocco/security/advisories/new)
+Use GitHub's private reporting: [Security → Report a vulnerability](https://github.com/openfisca/openfisca-morocco/security/advisories/new)
 (or the "Report abuse" form if the advisory channel is unavailable). Include:
 
 - what is affected (the model rules, the Web API, the Explorer, the Docker images);

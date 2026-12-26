@@ -1,0 +1,1 @@
+- Update repository and documentation URLs from `MasterSwords1/openfisca-morocco` to `openfisca/openfisca-morocco` (`https://openfisca.github.io/openfisca-morocco/`) following transfer to the OpenFisca GitHub organization.

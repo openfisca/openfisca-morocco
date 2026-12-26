@@ -1,7 +1,7 @@
 # Licence
 
 The package is distributed under
-[AGPL-3.0-or-later](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE),
+[AGPL-3.0-or-later](https://github.com/openfisca/openfisca-morocco/blob/main/LICENSE),
 the same licence as OpenFisca Core, the engine it runs on.
 
 ## What it means in practice

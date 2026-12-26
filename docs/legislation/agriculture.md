@@ -1,6 +1,6 @@
 # Agricultural income and the agricultural exemption: decision note
 
-Issue: [#95](https://github.com/MasterSwords1/openfisca-morocco/issues/95).
+Issue: [#95](https://github.com/openfisca/openfisca-morocco/issues/95).
 Outcome: **excluded** from the package, with the reasons and sources below.
 
 ## What the law says

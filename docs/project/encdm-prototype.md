@@ -1,7 +1,7 @@
 # ENCDM prototype: microdata inventory and mapping
 
 Prototype for
-[#146](https://github.com/MasterSwords1/openfisca-morocco/issues/146),
+[#146](https://github.com/openfisca/openfisca-morocco/issues/146),
 run on 2026-12-16. It inventories the public ENCDM files and maps them to the
 model's inputs. It does not create a data package: the outcome is the mapping
 table and the documented gaps.

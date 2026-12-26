@@ -24,7 +24,7 @@ services:
     environment:
       SERVER_API_URL: ${SERVER_API_URL:-http://api:5000}
       API_URL: ${EXPLORER_API_URL:-http://localhost:5000}
-      CHANGELOG_URL: ${CHANGELOG_URL:-https://github.com/MasterSwords1/openfisca-morocco/blob/main/CHANGELOG.md}
+      CHANGELOG_URL: ${CHANGELOG_URL:-https://github.com/openfisca/openfisca-morocco/blob/main/CHANGELOG.md}
       PATHNAME: /
       HOST: 0.0.0.0
       PORT: 2020

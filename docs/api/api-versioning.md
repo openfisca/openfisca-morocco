@@ -12,7 +12,7 @@ The public contract of the package is everything a downstream user can name:
 ## Version number
 
 The package follows [SemVer](https://semver.org) for this contract only, as
-described in [CONTRIBUTING](https://github.com/MasterSwords1/openfisca-morocco/blob/main/CONTRIBUTING.md):
+described in [CONTRIBUTING](https://github.com/openfisca/openfisca-morocco/blob/main/CONTRIBUTING.md):
 
 - **Patch (`0.18.x`)**: a calculation fix, a documentation or packaging change.
 - **Minor (`0.x`.0)**: a new variable or domain, **or any breaking change**

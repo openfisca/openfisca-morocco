@@ -23,7 +23,7 @@
   - The pre-2008 wage condition was a fixed amount (80 DH in 1979, 500 DH from 21 March 2002, décret 2-01-2722, BO 4988 p. 159), not a share of the SMIG; it is documented but not modelled, so `part_smig_minimale` and `plafond_enfants` still start on 2008-07-01 and `allocations_familiales` before that date still raises `ParameterNotFoundError`.
   - All texts read on the page images of the French edition (édition de traduction officielle) of the Bulletin officiel.
 
-## 0.24.3 - [#205](https://github.com/MasterSwords1/openfisca-morocco/issues/205)
+## 0.24.3 - [#205](https://github.com/openfisca/openfisca-morocco/issues/205)
 
 * Patch release (reorganize `docs/` into structured subdirectories, modernize `README.md`/`README.fr.md`/`docs/index.md`, remove stale `ROADMAP.md` and legacy `.github/ISSUE_TEMPLATE.md`, and upgrade `mkdocs.yml`).
 * Impacted areas: `docs/`, `mkdocs.yml`, `scripts/`, `README.md`, `README.fr.md`,
@@ -37,7 +37,7 @@
   - Remove redundant `ROADMAP.md` and `docs/project/roadmap.md` (work is tracked directly in GitHub Issues and Milestones).
   - Merge duplicate `- Project:` sections in `mkdocs.yml`, enable Material `navigation.tabs` / `navigation.top` / `search.highlight`, and delete legacy duplicate `.github/ISSUE_TEMPLATE.md`.
 
-## 0.24.2 - [#204](https://github.com/MasterSwords1/openfisca-morocco/issues/204)
+## 0.24.2 - [#204](https://github.com/openfisca/openfisca-morocco/issues/204)
 
 * Patch release (replace remaining non-authoritative source URLs with official BO/DGI sources and delete obsolete scratchpad/vendor docs).
 * Impacted areas: `openfisca_morocco/variables/ir_patrimoine.py`,
@@ -55,7 +55,7 @@
   - Delete obsolete vendor/scratchpad docs (`docs/tva-source-review.md`, `docs/aide-sociale-directe-notes/`, `docs/work-packages/`, `docs/evidence/`).
   - Enrich `public_anchors.yaml` worked examples with official BO / CGI primary-source citations.
 
-## 0.24.1 - [#203](https://github.com/MasterSwords1/openfisca-morocco/issues/203)
+## 0.24.1 - [#203](https://github.com/openfisca/openfisca-morocco/issues/203)
 
 * Patch release (CNSS contributions: align effective date to `2002-04-01` and add BO n° 4988 pp. 159–160 folios and 7.50 % 2002 employer family-allowance rate from Décret n° 2-01-2723).
 * Impacted areas: `openfisca_morocco/parameters/prestations_sociales/cotisations/cnss.yaml`,
@@ -65,7 +65,7 @@
   - Move `plafond_mensuel`, `court_terme.{salarie,employeur}`, and `long_terme.{salarie,employeur}` start date from `2002-07-11` (left over from the nonexistent Décret n° 2-02-175) to `2002-04-01` (Décret n° 2-01-2723 art. 6, BO n° 4988 du 21 mars 2002, pp. 159–160).
   - Add the `2002-04-01` employer family-allowance contribution rate (`7.50 %`, Décret n° 2-01-2723 art. 1er, BO n° 4988 p. 159) before the `2009-01-01` reduction to `6.40 %` (Décret n° 2-08-359).
 
-## 0.24.0 - [#196](https://github.com/MasterSwords1/openfisca-morocco/issues/196)
+## 0.24.0 - [#196](https://github.com/openfisca/openfisca-morocco/issues/196)
 
 * Minor release (pensions: fix CGI art. 60-I abattement history and implement CNSS Loi n° 02-24 / Décret n° 2-25-265).
 * Impacted areas: `openfisca_morocco/parameters/impot_revenu/pensions.yaml`,
@@ -81,7 +81,7 @@
   - CGI art. 60-I (`impot_revenu/pensions.yaml`): replace erroneous LF 48-09 (2010) and LF 70-15 (2016) citations with primary-source BO-verified history (LF 43-06 for 2007: 40%; LF 115-12 for 2013: 55%; LF 110-13 for 2014 & LF 100-14 for 2015: 168 000 DH threshold and 40% surplus; LF 70-19 for 2020: 60%; LF 50-22 for 2023: 70%).
   - CNSS pensions (`prestations_sociales/retraites/cnss.yaml`, `variables/retraite.py`): implement Loi n° 02-24 (BO n° 7383) and Décret n° 2-25-265 (BO n° 7399) from 2023-01-01: proportional old-age pension from 1 320 days (`round_(0.5 * jours / 3240, 4)`), tiered old-age minimum (600 / 700 / 800 / 900 / 1 000 DH), 1 000 DH invalidity minimum, and art. 13 exclusion for insured persons born before 1963-01-01.
 
-## 0.23.2 - [#195](https://github.com/MasterSwords1/openfisca-morocco/pull/195)
+## 0.23.2 - [#195](https://github.com/openfisca/openfisca-morocco/pull/195)
 
 * Patch release (taxes locales: align taxe de séjour, TNB effective date and BO folios with Loi n° 07-20 and Loi n° 14-25).
 * Impacted areas: `openfisca_morocco/parameters/taxes_locales/taxe_sejour.yaml`,
@@ -109,7 +109,7 @@
   - `maladie.delai_carence_jours`: the 1972 reference cited art. 34 of BO n° 3121 for « 4ème jour », but the 1972 text leaves the starting point to a decree (« Le point de départ du début de la période ouvrant droit à l'indemnité est déterminé par décret », p. 1153). Now `0` from `1992-12-30` (Loi n° 2-91 : « à compter du premier jour de l'incapacité », BO n° 4183 bis, p. 678) and `3` from `2004-11-18` (Loi n° 17-02 : « à partir du quatrième jour », BO n° 5266, p. 2056); the 1972 value is left undefined.
   - `maternite.duree_maximale_jours`: add `70` from `1972-08-23` (art. 37 : dix semaines dont six après l'accouchement, BO n° 3121, p. 1153) and `84` from `1992-12-30` (Loi n° 2-91 : douze semaines dont six après, BO n° 4183 bis, p. 678), before `98` from `2004-11-18`.
 
-## 0.23.0 - [#191](https://github.com/MasterSwords1/openfisca-morocco/issues/191)
+## 0.23.0 - [#191](https://github.com/openfisca/openfisca-morocco/issues/191)
 
 * Minor release (bounded AMO reimbursement calculator — Loi n° 65-00 & Décret n° 2-05-737 / 2-05-733).
 * Impacted areas: `openfisca_morocco/parameters/prestations_sociales/remboursement_amo.yaml`,
@@ -125,7 +125,7 @@
   - Register all 9 new variables in `explorer/patches/legislation-explorer.patch`.
   - Add YAML and Python adversarial tests (`remboursement_amo.yaml`, `test_remboursement_amo.py`).
 
-## 0.22.2 - [#190](https://github.com/MasterSwords1/openfisca-morocco/issues/190)
+## 0.22.2 - [#190](https://github.com/openfisca/openfisca-morocco/issues/190)
 
 * Patch release (replace remaining secondary parameter/variable references with verified SGG BO PDFs, add `code_travail` folios, and sync `ROADMAP.md` / `README.md` / `README.fr.md`).
 * Impacted areas: `openfisca_morocco/parameters/prestations_sociales/aide_sociale_directe.yaml`,
@@ -146,7 +146,7 @@
   - Replace secondary `anss.gov.ma`, `cnss.ma`, and `rcar.ma` `reference` URLs across 7 variable modules with verified official SGG BO PDF URLs.
   - Sync `ROADMAP.md`, `README.md`, and `README.fr.md` to reflect modeled CNSS short-term benefits (IJM, IJMat, death grant) and local indirect taxes (*taxe de séjour*, *taxe sur les débits de boissons*).
 
-## 0.22.1 - [#188](https://github.com/MasterSwords1/openfisca-morocco/issues/188)
+## 0.22.1 - [#188](https://github.com/openfisca/openfisca-morocco/issues/188)
 
 * Patch release (verified BO folios for CNSS short-term benefits and coverage matrix refresh).
 * Impacted areas: `openfisca_morocco/parameters/prestations_sociales/prestations_court_terme.yaml`,
@@ -157,7 +157,7 @@
     - **Décret n° 2-91-52** du 20 février 1991 (BO n° 4088 du 6 mars 1991, p. 106, `#page=8`): fixes the `allocation au décès` minimum (Décret 2-72-541 art. 12) at 10 000 DH effective `1991-01-01`.
   - Refresh `docs/coverage-matrix.md` to reflect IS `2023+`, CNSS short-term benefits (`modeled`), and local indirect taxes (`taxe_debits_boissons`, `taxe_sejour`).
 
-## 0.22.0 - [#184](https://github.com/MasterSwords1/openfisca-morocco/issues/184)
+## 0.22.0 - [#184](https://github.com/openfisca/openfisca-morocco/issues/184)
 
 * Minor change (new local indirect taxes: *taxe de séjour* and *taxe sur les débits de boissons*).
 * Impacted periods: 2008-01-01 onwards.
@@ -174,7 +174,7 @@
   - Model **taxe de séjour** (Loi n° 47-06, arts. 70–76, BO n° 5584 pp. 1273–1274, mod. Loi n° 07-20 BO n° 7014) on `Company` (`YEAR`) across all art. 73 accommodation brackets (`luxe` 15–30 DH, `5★`/clubs privés 10–25 DH, `4★`/villages de vacances 5–10 DH, `3★`/résidences touristiques 3–7 DH, `1–2★`/autres 2–5 DH), with art. 71 exemptions (unclassified/exempt establishments and children under 12).
   - Register all 8 new variables in the Legislation Explorer patch and record both parameter files in `parameter_vintage.json`.
 
-## 0.21.0 - [#183](https://github.com/MasterSwords1/openfisca-morocco/issues/183)
+## 0.21.0 - [#183](https://github.com/openfisca/openfisca-morocco/issues/183)
 
 * CNSS short-term benefits (*prestations à court terme*): IJM, IJMat, and death grant (*allocation au décès*).
 * Impacted areas: `openfisca_morocco/parameters/prestations_sociales/prestations_court_terme.yaml`,
@@ -188,7 +188,7 @@
   - **IJMat (`indemnite_journaliere_maternite`):** 54-day affiliation in 10 months, 14-week (98-day) duration (Loi 17-02, BO 5266), 100% of capped SJM (arts. 37–38).
   - **Allocation au décès (`allocation_deces`):** 60× capped SJM with 10,000 DH floor (12,000 DH cap) for dependents, or actual funeral expenses capped at 30× SJM for third parties without dependents (arts. 43–46).
 
-## 0.20.3 - [#182](https://github.com/MasterSwords1/openfisca-morocco/issues/182)
+## 0.20.3 - [#182](https://github.com/openfisca/openfisca-morocco/issues/182)
 
 * IS 2023–2026 convergence trajectory and BO page-fragment verifications.
 * Impacted areas: `openfisca_morocco/parameters/impot_societes/taux.yaml`,
@@ -213,7 +213,7 @@
   - **TIC (`tic.yaml`):** Add verified `#page=6` to `BO_4287-bis_Fr.pdf` and
     `#page=3` to `BO_4400_Fr.pdf`.
 
-## 0.20.2 - [#176](https://github.com/MasterSwords1/openfisca-morocco/issues/176), [#177](https://github.com/MasterSwords1/openfisca-morocco/issues/177), [#178](https://github.com/MasterSwords1/openfisca-morocco/issues/178), [#179](https://github.com/MasterSwords1/openfisca-morocco/issues/179)
+## 0.20.2 - [#176](https://github.com/openfisca/openfisca-morocco/issues/176), [#177](https://github.com/openfisca/openfisca-morocco/issues/177), [#178](https://github.com/openfisca/openfisca-morocco/issues/178), [#179](https://github.com/openfisca/openfisca-morocco/issues/179)
 
 * Legislation metadata and effective-date audit (Legimaroc + official BO PDF verification).
 * Impacted areas: `openfisca_morocco/parameters/autres_droits/`,
@@ -251,7 +251,7 @@
     BO n° 4988, and citing `bo_3870-bis_fr.pdf#page=29` for TFP 1.60%,
     `bo_5266_fr.pdf#page=5` for Loi 17-02, and `BO_7321_Ar.pdf#page=4` for Décret 2-24-706).
 
-## 0.20.1 - [#175](https://github.com/MasterSwords1/openfisca-morocco/pull/175)
+## 0.20.1 - [#175](https://github.com/openfisca/openfisca-morocco/pull/175)
 
 * Minor change (source policy and reference allowlist).
 * Impacted areas: `docs/annual-update.md`, `docs/explorer-links.md`,
@@ -268,7 +268,7 @@
   - Update the annual-update runbook, explorer link policy, TVA source review
     and roadmap accordingly.
 
-## 0.20.0 - [#171](https://github.com/MasterSwords1/openfisca-morocco/pull/171)
+## 0.20.0 - [#171](https://github.com/openfisca/openfisca-morocco/pull/171)
 
 * Technical change (parameter metadata).
 * Breaking change: `metadata.reference` of the 306 parameters that carry one is
@@ -329,7 +329,7 @@
   - Include `units.yaml` in the installed package data.
   - No change to parameter values or computations.
 
-## 0.19.2 - [#166](https://github.com/MasterSwords1/openfisca-morocco/issues/166)
+## 0.19.2 - [#166](https://github.com/openfisca/openfisca-morocco/issues/166)
 
 * Tax and benefit system evolution.
 * Periods concerned: from 2008-07-01.
@@ -345,7 +345,7 @@
     the Bulletin officiel (point à vérifier). The regime before July 2008
     (Décret 2-79-691) is not encoded.
 
-## 0.19.1 - [#163](https://github.com/MasterSwords1/openfisca-morocco/issues/163)
+## 0.19.1 - [#163](https://github.com/openfisca/openfisca-morocco/issues/163)
 
 * Tax and benefit system evolution.
 * Impacted periods: from 2023-12 (start of the ASD scheme).
@@ -366,7 +366,7 @@
   - The regulatory look-back period for the CNSS declaration and the article 7
     second paragraph (child scholarship) are not modelled.
 
-## 0.19.0 - [#162](https://github.com/MasterSwords1/openfisca-morocco/issues/162)
+## 0.19.0 - [#162](https://github.com/openfisca/openfisca-morocco/issues/162)
 
 * Calculation change and new variables.
 * Breaking change: callers computing `allocations_familiales` without a
@@ -390,7 +390,7 @@
     wage now expect 0. Document the modelled condition and remaining
     eligibility gaps.
 
-## 0.18.48 - [#149](https://github.com/MasterSwords1/openfisca-morocco/issues/149)
+## 0.18.48 - [#149](https://github.com/openfisca/openfisca-morocco/issues/149)
 
 * Documentation.
 * Impacted areas: `ROADMAP.md`, `docs/coverage-matrix.md`, `docs/development.md`
@@ -406,7 +406,7 @@
   - Development docs: test counts refreshed from a real run (828 OpenFisca,
     505 pytest).
 
-## 0.18.47 - [#146](https://github.com/MasterSwords1/openfisca-morocco/issues/146) follow-up
+## 0.18.47 - [#146](https://github.com/openfisca/openfisca-morocco/issues/146) follow-up
 
 * Technical improvement.
 * Impacted areas: `scripts/encdm_prototype.py`, `docs/encdm-prototype.md`, `Makefile`, `.github/workflows/ci.yaml`
@@ -426,7 +426,7 @@
     rounding.
   - Run the mapping self-check in CI (`make check-prototype`).
 
-## 0.18.46 - [#147](https://github.com/MasterSwords1/openfisca-morocco/issues/147)
+## 0.18.46 - [#147](https://github.com/openfisca/openfisca-morocco/issues/147)
 
 * Documentation.
 * Impacted areas: `docs/microsimulation-assessment.md`
@@ -441,7 +441,7 @@
   - Re-evaluate the recommendation explicitly: unchanged, no-go for a full
     CEQ study, TVA-only incidence still feasible.
 
-## 0.18.45 - [#146](https://github.com/MasterSwords1/openfisca-morocco/issues/146)
+## 0.18.45 - [#146](https://github.com/openfisca/openfisca-morocco/issues/146)
 
 * Technical improvement.
 * Impacted areas: `scripts/`, `docs/`
@@ -459,7 +459,7 @@
   - No raw survey data is committed and no data package is created; the
     files are read from a local directory and identified by URL and SHA-256.
 
-## 0.18.44 - [#148](https://github.com/MasterSwords1/openfisca-morocco/issues/148)
+## 0.18.44 - [#148](https://github.com/openfisca/openfisca-morocco/issues/148)
 
 * Minor change.
 * Impacted areas: `openfisca_morocco/api.py`, `explorer/`, `docs/`
@@ -475,7 +475,7 @@
     `docs/api.md`, `docs/explorer.md`, `docs/explorer-accessibility.md` and
     `explorer/README.md`.
 
-## 0.18.43 - [#140](https://github.com/MasterSwords1/openfisca-morocco/issues/140)
+## 0.18.43 - [#140](https://github.com/openfisca/openfisca-morocco/issues/140)
 
 * Tax and benefit system evolution.
 * Impacted periods: from 1996-07-31.
@@ -488,7 +488,7 @@
     reprints dot the row out.
   - Updates `docs/accises.md` and `parameter_vintage.json`.
 
-## 0.18.42 - [#139](https://github.com/MasterSwords1/openfisca-morocco/issues/139)
+## 0.18.42 - [#139](https://github.com/openfisca/openfisca-morocco/issues/139)
 
 * Tax and benefit system evolution.
 * Impacted periods: from 2023-04-14 and from 2025-01-01.
@@ -506,7 +506,7 @@
     URL stays in the reference title.
   - Updates `docs/accises.md` and `parameter_vintage.json`.
 
-## 0.18.41 - [#145](https://github.com/MasterSwords1/openfisca-morocco/issues/145)
+## 0.18.41 - [#145](https://github.com/openfisca/openfisca-morocco/issues/145)
 
 * Technical improvement.
 * Details:
@@ -519,7 +519,7 @@
     benchmark measures time and memory so it changes per run, and the API
     surface snapshot is only regenerated on a breaking change.
 
-## 0.18.40 - [#144](https://github.com/MasterSwords1/openfisca-morocco/issues/144)
+## 0.18.40 - [#144](https://github.com/openfisca/openfisca-morocco/issues/144)
 
 * Minor change.
 * Details:
@@ -530,7 +530,7 @@
     year plus the `datetime64` epoch in demographics.
   - Readability only: no parameter is added and no calculation changes.
 
-## 0.18.39 - [#143](https://github.com/MasterSwords1/openfisca-morocco/issues/143)
+## 0.18.39 - [#143](https://github.com/openfisca/openfisca-morocco/issues/143)
 
 * Technical improvement.
 * Details:
@@ -541,7 +541,7 @@
     documentation. The API surface (variables, parameters, endpoints) is
     unchanged.
 
-## 0.18.38 - [#142](https://github.com/MasterSwords1/openfisca-morocco/issues/142)
+## 0.18.38 - [#142](https://github.com/openfisca/openfisca-morocco/issues/142)
 
 * Minor change.
 * Details:
@@ -559,7 +559,7 @@
   - Declares the `numpy` dependency the variables import directly
     (`numpy>=1.25,<3`, within the range openfisca-core allows).
 
-## 0.18.37 - [#140](https://github.com/MasterSwords1/openfisca-morocco/issues/140)
+## 0.18.37 - [#140](https://github.com/openfisca/openfisca-morocco/issues/140)
 
 * Minor change.
 * Details:
@@ -572,7 +572,7 @@
   - Updates `docs/accises.md` to distinguish the 1995 anchor from the
     still-missing current quotités.
 
-## 0.18.36 - [#74](https://github.com/MasterSwords1/openfisca-morocco/issues/74)
+## 0.18.36 - [#74](https://github.com/openfisca/openfisca-morocco/issues/74)
 
 * Minor change.
 * Details:
@@ -585,7 +585,7 @@
   - Extends `docs/accises.md` with the compensation perimeter, the remaining
     gaps and why household incidence needs consumption data.
 
-## 0.18.35 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
+## 0.18.35 - [#131](https://github.com/openfisca/openfisca-morocco/issues/131)
 
 * Minor change.
 * Details:
@@ -593,7 +593,7 @@
     2004 (article 589 of Loi 65-99, BO n° 5167) and why the model starts in
     July 2004: the first full month, and the start of the SMIG series.
 
-## 0.18.34 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
+## 0.18.34 - [#131](https://github.com/openfisca/openfisca-morocco/issues/131)
 
 * Minor change.
 * Details:
@@ -608,7 +608,7 @@
     (p. 2989 and 2986); the rental 20 % option and the 40 000 DH threshold are
     dated 1 January 2025, their legal effective date.
 
-## 0.18.33 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
+## 0.18.33 - [#131](https://github.com/openfisca/openfisca-morocco/issues/131)
 
 * Minor change.
 * Details:
@@ -620,7 +620,7 @@
   - Reference article 184 of the Labour Code for the working time behind
     `heures_mensuelles` and document 191 as the rounding of 2 288 / 12.
 
-## 0.18.32 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
+## 0.18.32 - [#131](https://github.com/openfisca/openfisca-morocco/issues/131)
 
 * Minor change.
 * Details:
@@ -639,7 +639,7 @@
     the 1,60 % rate of article 3 as amended by 2-86-820, the basis (article 4),
     the employer charge (article 5) and CNSS collection (article 6).
 
-## 0.18.31 - [#92](https://github.com/MasterSwords1/openfisca-morocco/issues/92)
+## 0.18.31 - [#92](https://github.com/openfisca/openfisca-morocco/issues/92)
 
 * Minor change.
 * Details:
@@ -654,7 +654,7 @@
     pension/salary/rental household in `impot_pensions.yaml`, and gate
     pre-2026 pension income, whose rules are not encoded.
 
-## 0.18.30 - [#91](https://github.com/MasterSwords1/openfisca-morocco/issues/91)
+## 0.18.30 - [#91](https://github.com/openfisca/openfisca-morocco/issues/91)
 
 * Minor change.
 * Details:
@@ -671,7 +671,7 @@
     collect the AMO with the tax, which the documentation now states.
   - Add `parameters/prestations_sociales/cotisations/independants.yaml` with
     dated, cited rates, and a YAML test per regime.
-## 0.18.29 - [#70](https://github.com/MasterSwords1/openfisca-morocco/issues/70)
+## 0.18.29 - [#70](https://github.com/openfisca/openfisca-morocco/issues/70)
 
 * Minor change.
 * Details:
@@ -684,7 +684,7 @@
     normal, proportional, early, disability and the 50/50 death split.
   - Document the perimeter in `docs/retraite.md` and record the decision to
     keep both schemes in the core package rather than an extension.
-## 0.18.27 - [#90](https://github.com/MasterSwords1/openfisca-morocco/issues/90)
+## 0.18.27 - [#90](https://github.com/openfisca/openfisca-morocco/issues/90)
 
 * Minor change.
 * Details:
@@ -703,7 +703,7 @@
   - Document which base each pay item enters (gross, IR forfait, CNSS) in
     `docs/code-travail.md`, and test a worked payslip with overtime, an
     allowance and a benefit in kind.
-## 0.18.26 - [#95](https://github.com/MasterSwords1/openfisca-morocco/issues/95)
+## 0.18.26 - [#95](https://github.com/openfisca/openfisca-morocco/issues/95)
 
 * Minor change.
 * Details:
@@ -718,7 +718,7 @@
   - Decision: exclude the agricultural tax from the package, because the
     decisive base is not publicly available and a threshold-only proxy would
     mislead. The coverage matrix records it as `excluded`.
-## 0.18.25 - [#94](https://github.com/MasterSwords1/openfisca-morocco/issues/94)
+## 0.18.25 - [#94](https://github.com/openfisca/openfisca-morocco/issues/94)
 
 * Minor change.
 * Details:
@@ -737,7 +737,7 @@
     family; guard tests cover the months before January 2026.
   - Explain in `docs/autres-droits.md` that these are indirect taxes and fees,
     not IR, and state the perimeter and its gaps.
-## 0.18.24 - [#66](https://github.com/MasterSwords1/openfisca-morocco/issues/66)
+## 0.18.24 - [#66](https://github.com/openfisca/openfisca-morocco/issues/66)
 
 * Minor change.
 * Details:
@@ -754,7 +754,7 @@
   - 14 YAML scenarios cover eligibility, the cap and the end of the
     entitlement; guard tests cover the months before December 2014.
   - Document the modelled perimeter and its gaps in `docs/indemnite-perte-emploi.md`.
-## 0.18.23 - [#67](https://github.com/MasterSwords1/openfisca-morocco/issues/67)
+## 0.18.23 - [#67](https://github.com/openfisca/openfisca-morocco/issues/67)
 
 * Minor change.
 * Details:
@@ -773,7 +773,7 @@
     beneficiary, the partition, the inventory, a legacy, a testament and
     family or third-party donations.
 
-## 0.18.22 - [#93](https://github.com/MasterSwords1/openfisca-morocco/issues/93)
+## 0.18.22 - [#93](https://github.com/openfisca/openfisca-morocco/issues/93)
 
 * Minor change.
 * Details:
@@ -789,7 +789,7 @@
   - 11 YAML scenarios cover a built and an unbuilt plot, the old and new zones,
     the franchise and an out-of-range tariff.
 
-## 0.18.21 - [#71](https://github.com/MasterSwords1/openfisca-morocco/issues/71)
+## 0.18.21 - [#71](https://github.com/openfisca/openfisca-morocco/issues/71)
 
 * Minor change.
 * Details:
@@ -806,7 +806,7 @@
     the urban-perimeter classification and the activity class are caller
     inputs; no commune rate or sample valuation is embedded.
 
-## 0.18.20 - [#62](https://github.com/MasterSwords1/openfisca-morocco/issues/62)
+## 0.18.20 - [#62](https://github.com/openfisca/openfisca-morocco/issues/62)
 
 * Minor change.
 * Details:
@@ -818,7 +818,7 @@
     `openfisca-morocco==0.18.19`, then the YAML scenarios, 625 OpenFisca
     checks passed.
 
-## 0.18.19 - [#75](https://github.com/MasterSwords1/openfisca-morocco/issues/75)
+## 0.18.19 - [#75](https://github.com/openfisca/openfisca-morocco/issues/75)
 
 * Minor change.
 * Details:
@@ -831,7 +831,7 @@
     no-go for a full CEQ-style exercise; a TVA-only pilot would cost 15–20
     person-days.
 
-## 0.18.18 - [#77](https://github.com/MasterSwords1/openfisca-morocco/issues/77)
+## 0.18.18 - [#77](https://github.com/openfisca/openfisca-morocco/issues/77)
 
 * Minor change.
 * Details:
@@ -845,7 +845,7 @@
   - Folios are written in the title, never as a `#page=` URL fragment, and
     every href is unchanged.
 
-## 0.18.17 - [#82](https://github.com/MasterSwords1/openfisca-morocco/issues/82)
+## 0.18.17 - [#82](https://github.com/openfisca/openfisca-morocco/issues/82)
 
 * Minor change.
 * Details:
@@ -860,7 +860,7 @@
     `docs/explorer-accessibility.md`: RTL is out of scope for now, with the
     cost listed.
 
-## 0.18.16 - [#65](https://github.com/MasterSwords1/openfisca-morocco/issues/65)
+## 0.18.16 - [#65](https://github.com/openfisca/openfisca-morocco/issues/65)
 
 * Minor change.
 * Details:
@@ -869,7 +869,7 @@
     results come from published worked examples, each with its source and date.
   - Document the fixture set in `docs/development.md` and refresh the test counts.
 
-## 0.18.15 - [#83](https://github.com/MasterSwords1/openfisca-morocco/issues/83)
+## 0.18.15 - [#83](https://github.com/openfisca/openfisca-morocco/issues/83)
 
 * Documentation.
 * Details:
@@ -878,7 +878,7 @@
     `docs/licensing.md`.
   - State the practical consequence of the licence in both READMEs.
 
-## 0.18.14 - [#84](https://github.com/MasterSwords1/openfisca-morocco/issues/84)
+## 0.18.14 - [#84](https://github.com/openfisca/openfisca-morocco/issues/84)
 
 * Minor change.
 * Details:
@@ -888,7 +888,7 @@
     Explorer API container.
   - Test that the stamp is stable and changes when a parameter changes.
 
-## 0.18.13 - [#80](https://github.com/MasterSwords1/openfisca-morocco/issues/80)
+## 0.18.13 - [#80](https://github.com/openfisca/openfisca-morocco/issues/80)
 
 * Minor change.
 * Details:
@@ -905,7 +905,7 @@
   - Remove the personal demo URL from the documentation: no public demo is
     hosted at the moment.
 
-## 0.18.11 - [#85](https://github.com/MasterSwords1/openfisca-morocco/issues/85)
+## 0.18.11 - [#85](https://github.com/openfisca/openfisca-morocco/issues/85)
 
 * Minor change.
 * Details:
@@ -915,7 +915,7 @@
     `openfisca_morocco/tests/api_surface.json`; a test fails when a name
     disappears without a minor version bump.
 
-## 0.18.10 - [#81](https://github.com/MasterSwords1/openfisca-morocco/issues/81)
+## 0.18.10 - [#81](https://github.com/openfisca/openfisca-morocco/issues/81)
 
 * Minor change.
 * Details:
@@ -926,7 +926,7 @@
   - Fix the lint errors in `scripts/benchmark.py` that #111 merged with a red
     `test` job.
 
-## 0.18.9 - [#86](https://github.com/MasterSwords1/openfisca-morocco/issues/86)
+## 0.18.9 - [#86](https://github.com/openfisca/openfisca-morocco/issues/86)
 
 * Minor change.
 * Details:
@@ -937,7 +937,7 @@
   - Add a scheduled uptime workflow reading `DEMO_EXPLORER_URL` /
     `DEMO_API_URL` from repository variables.
 
-## 0.18.8 - [#105](https://github.com/MasterSwords1/openfisca-morocco/issues/105)
+## 0.18.8 - [#105](https://github.com/openfisca/openfisca-morocco/issues/105)
 
 * Minor change.
 * Details:
@@ -948,7 +948,7 @@
   - Add `--refresh` to `build_article99_attribution.py`: it prints each
     changed quote or rate before adopting it, instead of refusing.
 
-## 0.18.7 - [#73](https://github.com/MasterSwords1/openfisca-morocco/issues/73)
+## 0.18.7 - [#73](https://github.com/openfisca/openfisca-morocco/issues/73)
 
 * Minor change.
 * Details:
@@ -956,7 +956,7 @@
     `docs/notebooks/`, generated by `scripts/build_notebooks.py`.
   - Link them from the README files and `docs/development.md`.
 
-## 0.18.6 - [#72](https://github.com/MasterSwords1/openfisca-morocco/issues/72)
+## 0.18.6 - [#72](https://github.com/openfisca/openfisca-morocco/issues/72)
 
 * Minor change.
 * Details:
@@ -965,7 +965,7 @@
   - Document the individual TVA rate parameters so the Explorer shows the text
     next to the value (the API does not expose scale documentation).
 
-## 0.18.5 - [#68](https://github.com/MasterSwords1/openfisca-morocco/issues/68)
+## 0.18.5 - [#68](https://github.com/openfisca/openfisca-morocco/issues/68)
 
 * Minor change.
 * Details:
@@ -975,7 +975,7 @@
   - A test keeps the Explorer category map in sync with the tax and benefit
     system: a new variable fails until it is categorised.
 
-## 0.18.4 - [#78](https://github.com/MasterSwords1/openfisca-morocco/issues/78)
+## 0.18.4 - [#78](https://github.com/openfisca/openfisca-morocco/issues/78)
 
 * Technical improvement.
 * Details:
@@ -986,7 +986,7 @@
   - Generate an SBOM in the release workflow.
   - Document the Explorer container posture.
 
-## 0.18.3 - [#69](https://github.com/MasterSwords1/openfisca-morocco/issues/69), [#79](https://github.com/MasterSwords1/openfisca-morocco/issues/79), [#88](https://github.com/MasterSwords1/openfisca-morocco/issues/88)
+## 0.18.3 - [#69](https://github.com/openfisca/openfisca-morocco/issues/69), [#79](https://github.com/openfisca/openfisca-morocco/issues/79), [#88](https://github.com/openfisca/openfisca-morocco/issues/88)
 
 * Minor change.
 * Details:
@@ -995,19 +995,19 @@
   - Add a French contributor guide (`CONTRIBUTING.fr.md`).
   - Document the release cadence and the templates in `docs/releasing.md`.
 
-## 0.18.2 - [#64](https://github.com/MasterSwords1/openfisca-morocco/issues/64)
+## 0.18.2 - [#64](https://github.com/openfisca/openfisca-morocco/issues/64)
 
 * Minor change.
 * Technical note: add a parameter schema test (description, unit, ISO dates,
   reference shape, scale brackets) and the missing descriptions it found.
 
-## 0.18.1 - [#63](https://github.com/MasterSwords1/openfisca-morocco/issues/63)
+## 0.18.1 - [#63](https://github.com/openfisca/openfisca-morocco/issues/63)
 
 * Minor change.
 * Technical note: bound `openfisca-core` below 47 and run the suite against the
   minimum and maximum allowed versions on Python 3.11 and 3.13.
 
-## 0.18.0 - [#48](https://github.com/MasterSwords1/openfisca-morocco/issues/48)
+## 0.18.0 - [#48](https://github.com/openfisca/openfisca-morocco/issues/48)
 
 * Technical deployment and documentation improvement.
 * Details:
@@ -1020,7 +1020,7 @@
     flat list.
   - Document the split-horizon API URLs and public hosting setup.
 
-## 0.17.1 - [#48](https://github.com/MasterSwords1/openfisca-morocco/issues/48)
+## 0.17.1 - [#48](https://github.com/openfisca/openfisca-morocco/issues/48)
 
 * Minor change.
 * Technical note: normalize parameter and variable references for the public
@@ -1028,7 +1028,7 @@
   before consolidated-CGI ordering, printed-page citations where known, and
   removal of private corpus links from variable references.
 
-## 0.17.0 - [#47](https://github.com/MasterSwords1/openfisca-morocco/issues/47)
+## 0.17.0 - [#47](https://github.com/openfisca/openfisca-morocco/issues/47)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2004-01-01 onwards; the year-N prorata applies to year N+1.
@@ -1047,7 +1047,7 @@
     has no positive declared turnover total.
   - Document the formula, inputs, timing and limits in `docs/tva-prorata.md`.
 
-## 0.16.0 - [#45](https://github.com/MasterSwords1/openfisca-morocco/issues/45)
+## 0.16.0 - [#45](https://github.com/openfisca/openfisca-morocco/issues/45)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2004-07-01 onwards.
@@ -1066,7 +1066,7 @@
     to 2026 (191 hours per month), including 17.10/3 266.10 DH in 2025 and
     17.92/3 422.72 DH in 2026.
 
-## 0.15.0 - [#44](https://github.com/MasterSwords1/openfisca-morocco/issues/44)
+## 0.15.0 - [#44](https://github.com/openfisca/openfisca-morocco/issues/44)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2016-01-01 onwards.
@@ -1094,7 +1094,7 @@
     Python 3.12, 3.13 and 3.14 with `openfisca-core` 46.1.0, including the
     Web API.
 
-## 0.14.0 - [#43](https://github.com/MasterSwords1/openfisca-morocco/issues/43)
+## 0.14.0 - [#43](https://github.com/openfisca/openfisca-morocco/issues/43)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2026-01-01 onwards.
@@ -1179,7 +1179,7 @@
     belongs to the benefit amounts, not the rate. The employer CNSS/AMO chain
     is therefore usable from 2016-01, like the employee chain.
 
-## 0.12.0 - [#46](https://github.com/MasterSwords1/openfisca-morocco/issues/46)
+## 0.12.0 - [#46](https://github.com/openfisca/openfisca-morocco/issues/46)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2010-01-01 onwards.
@@ -1209,7 +1209,7 @@
     professional income; rental, capital, property and foreign income are
     still 2026-only.
 
-## 0.11.0 - [#42](https://github.com/MasterSwords1/openfisca-morocco/issues/42)
+## 0.11.0 - [#42](https://github.com/openfisca/openfisca-morocco/issues/42)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2026-01-01 onwards.
@@ -1258,7 +1258,7 @@
   - The parameter explorer deployed from this package can now render usable
     "Références législatives" links; no parameter value changed.
 
-## 0.10.0 - [#10](https://github.com/MasterSwords1/openfisca-morocco/issues/10) [#11](https://github.com/MasterSwords1/openfisca-morocco/issues/11)
+## 0.10.0 - [#10](https://github.com/openfisca/openfisca-morocco/issues/10) [#11](https://github.com/openfisca/openfisca-morocco/issues/11)
 
 * Tax and benefit system evolution.
 * Impacted periods: all; the examples use 2025 and 2026.
@@ -1276,7 +1276,7 @@
     JSON examples, and pytest coverage for the examples and both reforms.
   - No template demo situations or reforms remained to remove.
 
-## 0.9.0 - [#33](https://github.com/MasterSwords1/openfisca-morocco/issues/33) [#34](https://github.com/MasterSwords1/openfisca-morocco/issues/34) [#35](https://github.com/MasterSwords1/openfisca-morocco/issues/35)
+## 0.9.0 - [#33](https://github.com/openfisca/openfisca-morocco/issues/33) [#34](https://github.com/openfisca/openfisca-morocco/issues/34) [#35](https://github.com/openfisca/openfisca-morocco/issues/35)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2026-01-01 onwards for the new rules; professional net income
@@ -1307,7 +1307,7 @@
     coefficients and the art. 73-II-B-6° duty table, and 3 unit tests for the
     art. 28-III-A retirement-premium election.
 
-## 0.8.0 - [#15](https://github.com/MasterSwords1/openfisca-morocco/issues/15)
+## 0.8.0 - [#15](https://github.com/openfisca/openfisca-morocco/issues/15)
 
 * Tax and benefit system evolution.
 * Impacted periods: professional income from 2025-01-01; rental and capital
@@ -1333,7 +1333,7 @@
     `docs/impot-revenu-categories.md`.
 
 
-## 0.7.0 - [#24](https://github.com/MasterSwords1/openfisca-morocco/pull/24)
+## 0.7.0 - [#24](https://github.com/openfisca/openfisca-morocco/pull/24)
 
 * Tax and benefit system evolution.
 * Impacted periods: Salary input conventions for all periods; IR calculations
@@ -1353,7 +1353,7 @@
     salary bases, missing-month defaults and the limits of evenly distributing
     contribution salaries. Monthly withholding is still not modelled.
 
-## 0.6.0 - [#6](https://github.com/MasterSwords1/openfisca-morocco/issues/6)
+## 0.6.0 - [#6](https://github.com/openfisca/openfisca-morocco/issues/6)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2007-01-01 onwards (Article 99 effective dates).
@@ -1380,7 +1380,7 @@
   - Keep `abrogated` rows and label them: `TVAExemptionItem.is_abrogated` reports the status the consolidated text prints, so a repeal stub is visible rather than dropped or mislabelled as in force.
   - Re-project each Article 99 item's `conditions` from its corpus row. Six clauses had lost their `exclusion` qualifier when first packaged, which silently widened the exemption; quote and rate are now asserted identical to the corpus at the same time.
 
-## 0.5.0 - [#7](https://github.com/MasterSwords1/openfisca-morocco/issues/7)
+## 0.5.0 - [#7](https://github.com/openfisca/openfisca-morocco/issues/7)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2019-07-01 onwards.
@@ -1401,7 +1401,7 @@
     - `allocations_familiales`: computed for `Household` over `MONTH` using the statutory tiered scale and legal 6-child cap.
   - Tested across 0, 1, 2, 3, 4, 6, 8, and 10 children scenarios in YAML (`allocations_familiales.yaml`) and pytest (`test_allocations_familiales.py`), including salary-independence and input override validation.
 
-## 0.4.0 - [#5](https://github.com/MasterSwords1/openfisca-morocco/issues/5)
+## 0.4.0 - [#5](https://github.com/openfisca/openfisca-morocco/issues/5)
 
 * Tax and benefit system evolution.
 * Impacted periods: all.
@@ -1420,7 +1420,7 @@
   - Provide a formula for `cotisations_sociales_obligatoires` on `YEAR` in the IR pipeline that aggregates monthly employee social contributions (CNSS + AMO), allowing gross-to-net salary and income tax simulations without requiring hand-entered social contributions.
   - Verified across monthly income levels below, at, and above the 6 000 MAD ceiling in `tests/cotisations_sociales.yaml` and `tests/test_cotisations_sociales.py`.
 
-## 0.3.0 - [#6](https://github.com/MasterSwords1/openfisca-morocco/issues/6)
+## 0.3.0 - [#6](https://github.com/openfisca/openfisca-morocco/issues/6)
 
 * Tax and benefit system evolution.
 * Impacted periods: 2004-01-01 onwards.
@@ -1447,7 +1447,7 @@
   - Add exact Article 91 and 92 exemption lookups for consolidated snapshots 2007, 2010, 2014, 2018, 2021, 2024 and 2026. Preserve quoted clauses and deduction rights while removing snapshot-date markers that could be mistaken for continuous validity.
   - Add CGI Article 100 per-unit rates for 2007–2019, including the 2011 metal-rate change and the 2020 repeal. Calculate monthly output TVA from explicitly supplied hectolitres/grams, include it in the company declaration total, and flag non-zero quantities outside the verified period.
 
-## 0.2.2 - [#4](https://github.com/MasterSwords1/openfisca-morocco/issues/4)
+## 0.2.2 - [#4](https://github.com/openfisca/openfisca-morocco/issues/4)
 
 * Tax and benefit system evolution.
 * Impacted periods: all.
@@ -1459,7 +1459,7 @@
   - Move the article 59 and article 74 references from the file roots to the four and two leaf parameters that actually carry the figures, so `parameters(...).impot_revenu.frais_professionnels.plafond.metadata` now names its article.
   - Accept the date-keyed reference form used when a figure's source changes over time.
 
-## 0.2.1 - [#4](https://github.com/MasterSwords1/openfisca-morocco/issues/4)
+## 0.2.1 - [#4](https://github.com/openfisca/openfisca-morocco/issues/4)
 
 * Tax and benefit system evolution.
 * Impacted periods: all.
@@ -1469,7 +1469,7 @@
   - Add `tests/test_parameter_provenance.py`: every parameter value must resolve a `metadata.reference` (title + href), declared on the value or on its closest ancestor. A parameter file with an untraceable number now fails `make test` and therefore CI.
   - The gate loads each file with the OpenFisca parameter loader, so a malformed parameter file fails here as well.
 
-## 0.2.0 - [#16](https://github.com/MasterSwords1/openfisca-morocco/pull/16)
+## 0.2.0 - [#16](https://github.com/openfisca/openfisca-morocco/pull/16)
 
 * Tax and benefit system evolution.
 * Impacted periods: all.
@@ -1486,7 +1486,7 @@
   - Replace the demo situation examples with a single Moroccan salaried example, used by the OpenFisca Web API specification.
   - Keep `birth` and `age` as factual demographics (no legal reference), since Moroccan age-based provisions will need them.
 
-## 0.1.0 - [#1](https://github.com/MasterSwords1/openfisca-morocco/pull/1)
+## 0.1.0 - [#1](https://github.com/openfisca/openfisca-morocco/pull/1)
 
 * Tax and benefit system evolution.
 * Impacted periods: from 2025-01-01.

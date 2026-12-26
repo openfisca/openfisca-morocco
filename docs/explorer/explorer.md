@@ -42,7 +42,7 @@ Two URLs are needed because they serve different network contexts:
 
 ## Public hosting
 
-The [`explorer/README.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/explorer/README.md)
+The [`explorer/README.md`](https://github.com/openfisca/openfisca-morocco/blob/main/explorer/README.md)
 covers a VPS with Docker Compose and Caddy (TLS), or Fly/Render with the same
 two services, and a Tailscale Funnel demo. A permanent deployment needs a
 domain, a TLS certificate and host credentials, which this repository does not

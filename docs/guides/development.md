@@ -14,7 +14,7 @@ Install the published package with `uv add openfisca-morocco` (or
 from source:
 
 ```sh
-git clone https://github.com/MasterSwords1/openfisca-morocco.git
+git clone https://github.com/openfisca/openfisca-morocco.git
 cd openfisca-morocco
 uv sync --locked --all-extras --dev
 ```
@@ -64,7 +64,7 @@ uvx --from mkdocs-material --with pymdown-extensions mkdocs build --strict
 
 The `Documentation site` workflow builds it on every pull request touching
 `docs/` and deploys it to GitHub Pages on `main`
-(<https://masterswords1.github.io/openfisca-morocco/>).
+(<https://openfisca.github.io/openfisca-morocco/>).
 
 The published package installs with `uv add openfisca-morocco` (or
 `pip install openfisca-morocco`).

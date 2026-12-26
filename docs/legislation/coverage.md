@@ -447,7 +447,7 @@ chain audit and acquisition caveats alongside the quoted lists.
 The Article 15 lists document two historical snapshots but do not provide a
 continuous history. The absence of continuous validity and the other corpus
 gaps are recorded in the now-closed issue
-[#6](https://github.com/MasterSwords1/openfisca-morocco/issues/6) and in
+[#6](https://github.com/openfisca/openfisca-morocco/issues/6) and in
 the consolidated legal corpus.
 
 ### Separate 2006 LAR Article 101 snapshot
@@ -700,7 +700,7 @@ Stated plainly, because they determine what you may conclude from a simulation:
   separate Article 15 snapshots cover 2004 and 2005, and the LAR Article 101
   snapshot covers 2006. These sources do not establish a continuous
   transaction-to-category history for every month from 2004 onward. See the
-  now-closed [#6](https://github.com/MasterSwords1/openfisca-morocco/issues/6)
+  now-closed [#6](https://github.com/openfisca/openfisca-morocco/issues/6)
   and the consolidated legal corpus.
 - **Article 100 has bounded coverage.** The model applies its verified specific
   rates from 2007 through 2019. Its pre-2007 predecessor regime is not encoded:
@@ -727,7 +727,7 @@ Stated plainly, because they determine what you may conclude from a simulation:
 - **No import or export VAT.** Domestic VAT is modelled; import/export
   procedures are not. Registration duties and the Article 100 specific rates
   are modelled, with the coverage limits stated above. See the now-closed
-  issue [#6](https://github.com/MasterSwords1/openfisca-morocco/issues/6).
+  issue [#6](https://github.com/openfisca/openfisca-morocco/issues/6).
 - **Aide sociale directe models published rules, not registry membership.** The
   package takes the RSU index and the administrative conditions as inputs; it
   does not compute the index, decide RNP/RSU registration, or reproduce an ANSS
@@ -740,5 +740,5 @@ Stated plainly, because they determine what you may conclude from a simulation:
   [microsimulation-assessment.md](../project/microsimulation-assessment.md).
 - **Pre-1.0 API.** The package is published on PyPI as `openfisca-morocco`; the
   API may still change until 1.0
-  ([#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12)). See
+  ([#12](https://github.com/openfisca/openfisca-morocco/issues/12)). See
   [development](../guides/development.md) for installation.

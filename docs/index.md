@@ -6,7 +6,7 @@ CGI).
 
 - **Package on PyPI:** [`openfisca-morocco`](https://pypi.org/project/openfisca-morocco/)
 - **Live Parameters Explorer:** <https://parameters.ma.tax-benefit.org/>
-- **Source repository:** [MasterSwords1/openfisca-morocco](https://github.com/MasterSwords1/openfisca-morocco)
+- **Source repository:** [openfisca/openfisca-morocco](https://github.com/openfisca/openfisca-morocco)
 
 ## Quick start
 
@@ -54,5 +54,5 @@ openfisca serve --country-package openfisca_morocco
 | [Project](project/contributing.md) | Contributing guide, licence notes and microsimulation assessments. |
 
 Work in progress and planned domains are tracked in
-[GitHub Issues](https://github.com/MasterSwords1/openfisca-morocco/issues) and
-[Milestones](https://github.com/MasterSwords1/openfisca-morocco/milestones).
+[GitHub Issues](https://github.com/openfisca/openfisca-morocco/issues) and
+[Milestones](https://github.com/openfisca/openfisca-morocco/milestones).

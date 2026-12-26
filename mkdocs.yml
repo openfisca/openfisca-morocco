@@ -1,8 +1,8 @@
 site_name: OpenFisca Morocco
 site_description: Moroccan tax and benefit rules as code
-site_url: https://masterswords1.github.io/openfisca-morocco/
-repo_url: https://github.com/MasterSwords1/openfisca-morocco
-repo_name: MasterSwords1/openfisca-morocco
+site_url: https://openfisca.github.io/openfisca-morocco/
+repo_url: https://github.com/openfisca/openfisca-morocco
+repo_name: openfisca/openfisca-morocco
 edit_uri: edit/main/docs/
 
 theme:
@@ -66,9 +66,9 @@ nav:
       - Microsimulation assessment: project/microsimulation-assessment.md
       - Candidate domains evaluation: project/candidate-domains.md
       - ENCDM prototype: project/encdm-prototype.md
-      - Changelog: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CHANGELOG.md
-      - Code of conduct: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CODE_OF_CONDUCT.md
-      - Security: https://github.com/MasterSwords1/openfisca-morocco/blob/main/SECURITY.md
+      - Changelog: https://github.com/openfisca/openfisca-morocco/blob/main/CHANGELOG.md
+      - Code of conduct: https://github.com/openfisca/openfisca-morocco/blob/main/CODE_OF_CONDUCT.md
+      - Security: https://github.com/openfisca/openfisca-morocco/blob/main/SECURITY.md
 
 markdown_extensions:
   - admonition

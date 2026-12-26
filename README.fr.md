@@ -1,17 +1,17 @@
 # OpenFisca Maroc
 
-[![CI](https://github.com/MasterSwords1/openfisca-morocco/actions/workflows/ci.yaml/badge.svg)](https://github.com/MasterSwords1/openfisca-morocco/actions/workflows/ci.yaml)
+[![CI](https://github.com/openfisca/openfisca-morocco/actions/workflows/ci.yaml/badge.svg)](https://github.com/openfisca/openfisca-morocco/actions/workflows/ci.yaml)
 [![PyPI](https://img.shields.io/pypi/v/openfisca-morocco)](https://pypi.org/project/openfisca-morocco/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Docs](https://img.shields.io/badge/docs-mkdocs-teal.svg)](https://masterswords1.github.io/openfisca-morocco/)
-[![Licence : AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue.svg)](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE)
+[![Docs](https://img.shields.io/badge/docs-mkdocs-teal.svg)](https://openfisca.github.io/openfisca-morocco/)
+[![Licence : AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue.svg)](https://github.com/openfisca/openfisca-morocco/blob/main/LICENSE)
 
 [English](README.md) · **Français**
 
 Modèle [OpenFisca](https://openfisca.org) du système socio-fiscal marocain,
 fondé sur les sources primaires officielles (*Bulletin officiel* et CGI).
 
-- **Documentation :** <https://masterswords1.github.io/openfisca-morocco/>
+- **Documentation :** <https://openfisca.github.io/openfisca-morocco/>
 - **Explorateur des paramètres :** <https://parameters.ma.tax-benefit.org/>
 
 ## Législation couverte
@@ -46,7 +46,7 @@ uv add openfisca-morocco
 Installation pour le développement :
 
 ```sh
-git clone https://github.com/MasterSwords1/openfisca-morocco.git
+git clone https://github.com/openfisca/openfisca-morocco.git
 cd openfisca-morocco
 uv sync --locked --all-extras --dev
 ```
@@ -80,7 +80,7 @@ openfisca serve --country-package openfisca_morocco
 ```
 
 Les tutoriels, notebooks et endpoints de l'API sont décrits dans la
-[documentation](https://masterswords1.github.io/openfisca-morocco/) et dans
+[documentation](https://openfisca.github.io/openfisca-morocco/) et dans
 [`docs/guides/notebooks/`](docs/guides/notebooks/).
 
 ## Tests
@@ -104,8 +104,8 @@ l'API sur `http://localhost:5000/spec`. Voir
 Les contributions sont bienvenues. Consulter [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md),
 puis exécuter `make test` et `uv run pre-commit run --all-files` avant d'ouvrir
 une pull request. Le travail prévu est suivi dans les
-[issues](https://github.com/MasterSwords1/openfisca-morocco/issues) et
-[jalons GitHub](https://github.com/MasterSwords1/openfisca-morocco/milestones).
+[issues](https://github.com/openfisca/openfisca-morocco/issues) et
+[jalons GitHub](https://github.com/openfisca/openfisca-morocco/milestones).
 
 ## Licence
 

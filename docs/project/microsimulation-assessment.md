@@ -1,9 +1,9 @@
 # Survey-based microsimulation (CEQ-style): assessment
 
 Decision note for
-[#75](https://github.com/MasterSwords1/openfisca-morocco/issues/75),
+[#75](https://github.com/openfisca/openfisca-morocco/issues/75),
 checked on 2026-12-14 and updated for
-[#147](https://github.com/MasterSwords1/openfisca-morocco/issues/147) on
+[#147](https://github.com/openfisca/openfisca-morocco/issues/147) on
 2026-12-16.
 
 **Recommendation: no-go for a full CEQ-style microsimulation at this time.**
@@ -98,7 +98,7 @@ Not supported without imputation:
   `DAM_G911` "Paiements fiscaux" is an expenditure category, not a reported
   income-tax bill.
 - **Excise incidence for tobacco:** the model does not cover tobacco duties
-  ([#74](https://github.com/MasterSwords1/openfisca-morocco/issues/74)).
+  ([#74](https://github.com/openfisca/openfisca-morocco/issues/74)).
   Alcohol and tobacco are recorded only as expenditure, not as the physical
   quantities Article 100 needs.
 - **Any post-2014 analysis.**

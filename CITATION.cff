@@ -4,8 +4,8 @@ title: "OpenFisca Morocco: Moroccan tax and benefit rules as code"
 type: software
 authors:
   - name: "OpenFisca Morocco contributors"
-url: "https://github.com/MasterSwords1/openfisca-morocco"
-repository-code: "https://github.com/MasterSwords1/openfisca-morocco"
+url: "https://github.com/openfisca/openfisca-morocco"
+repository-code: "https://github.com/openfisca/openfisca-morocco"
 license: AGPL-3.0-or-later
 abstract: >-
   An OpenFisca model of Moroccan tax and benefit law (income tax, corporate

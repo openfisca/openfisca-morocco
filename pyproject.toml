@@ -45,11 +45,11 @@ dev = [
 ]
 
 [project.urls]
-Changelog = "https://github.com/MasterSwords1/openfisca-morocco/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/openfisca/openfisca-morocco/blob/main/CHANGELOG.md"
 Documentation = "https://openfisca.org/doc"
-Homepage = "https://github.com/MasterSwords1/openfisca-morocco"
-Issues = "https://github.com/MasterSwords1/openfisca-morocco/issues"
-Repository = "https://github.com/MasterSwords1/openfisca-morocco"
+Homepage = "https://github.com/openfisca/openfisca-morocco"
+Issues = "https://github.com/openfisca/openfisca-morocco/issues"
+Repository = "https://github.com/openfisca/openfisca-morocco"
 
 [tool.ruff]
 target-version = "py311"
