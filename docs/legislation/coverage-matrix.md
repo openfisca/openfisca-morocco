@@ -42,7 +42,7 @@ Statuses:
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
 | VAT rates, taxable base and deduction prorata | `modeled` | `tva_*` (2004–2026) | CGI arts. 88–106 | — |
-| Excise duties (tobacco, alcohol, fuel) and price compensation | `partial` | `accises.tic` parameters (cigarettes, drinks, selected energy products) and `accises.compensation` (dated butane, sugar and flour subsidies) | Dahir 1-77-340 art. 9; finance laws; Cour des comptes compensation report | no open issue: TIC lines without a published table are not modelled |
+| Excise duties (tobacco, alcohol, fuel) and price compensation | `partial` | `fiscalite_indirecte.accises.tic` parameters (cigarettes, drinks, selected energy products) and `produits_subventionnes.compensation` (dated butane, sugar and flour subsidies) | Dahir 1-77-340 art. 9; finance laws; Cour des comptes compensation report | no open issue: TIC lines without a published table are not modelled |
 | Stamp duties and insurance premium tax | `modeled` | `droit_timbre`, `taxe_assurance` (2026+) | CGI arts. 249–253 and 283–284 | — |
 
 ## Social contributions and benefits

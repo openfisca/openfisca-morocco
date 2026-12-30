@@ -22,7 +22,7 @@ et la **taxe de séjour** (loi n° 47-06, articles 70 à 76 ; loi n° 30-89,
 articles 119 à 125, avant 2008).
 
 Les taux, barèmes, planchers, fourchettes et franchises sont fixés par la loi :
-ils sont encodés dans `openfisca_morocco/parameters/taxes_locales/`, avec leur
+ils sont encodés dans `openfisca_morocco/parameters/fiscalite_locale/`, avec leur
 date d'application et leur source au Bulletin Officiel. La valeur locative et
 le tarif communal de la TUB, eux, sont fixés localement : ce sont des
 **entrées** du modèle, jamais des paramètres nationaux.
@@ -31,7 +31,7 @@ le tarif communal de la TUB, eux, sont fixés localement : ce sont des
 
 | Élément | Qui le fixe | Dans le package |
 |---|---|---|
-| Taux, barèmes, planchers, franchises | La loi (47-06, modifiée par 07-20 et 14-25) | `parameters/taxes_locales/*.yaml`, valeurs datées |
+| Taux, barèmes, planchers, franchises | La loi (47-06, modifiée par 07-20 et 14-25) | `parameters/fiscalite_locale/*.yaml`, valeurs datées |
 | Valeur locative du logement | Commission de recensement de la commune (art. 23 et 32), d'après les loyers moyens du quartier, révisée de 2 % tous les 5 ans | Entrée `valeur_locative_logement` |
 | Valeur locative professionnelle | Mêmes règles pour les immeubles, le matériel et l'outillage (art. 8) | Entrée `valeur_locative_professionnelle` |
 | Périmètre urbain, zone périphérique | Délimitation du ressort de la commune | Booléens `commune_avec_perimetre_urbain`, `bien_situe_zone_peripherique` |

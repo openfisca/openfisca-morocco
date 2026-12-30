@@ -32,23 +32,23 @@ def test_2009_statutory_family_and_forfait_rate_effective_dates():
     # credit to 360 DH (cap 2 160 DH = 6 dependents) and the flat professional
     # expense rate to 20 % effective 2009-01-01.
     params = _params(2009)
-    assert params.deduction_charges_famille.montant_par_personne == 360
-    assert params.deduction_charges_famille.nombre_maximum_personnes == 6
-    assert params.frais_professionnels.taux_2010_2022 == pytest.approx(0.20)
+    assert params.deductions.charges_famille.montant_par_personne == 360
+    assert params.deductions.charges_famille.nombre_maximum_personnes == 6
+    assert params.deductions.frais_professionnels.taux_2010_2022 == pytest.approx(0.20)
 
 
 def test_2010_scale_and_deductions():
     params = _params(2010)
     assert params.bareme.thresholds == [0, 30_000, 50_000, 60_000, 80_000, 180_000]
     assert params.bareme.rates == [0, 0.10, 0.20, 0.30, 0.34, 0.38]
-    assert params.frais_professionnels.taux_2010_2022 == pytest.approx(0.20)
-    assert params.frais_professionnels.plafond == pytest.approx(30_000)
-    assert params.deduction_charges_famille.montant_par_personne == 360
-    assert params.deduction_charges_famille.nombre_maximum_personnes == 6
+    assert params.deductions.frais_professionnels.taux_2010_2022 == pytest.approx(0.20)
+    assert params.deductions.frais_professionnels.plafond == pytest.approx(30_000)
+    assert params.deductions.charges_famille.montant_par_personne == 360
+    assert params.deductions.charges_famille.nombre_maximum_personnes == 6
 
 
 def test_2023_professional_expense_switch():
-    params = _params(2023).frais_professionnels
+    params = _params(2023).deductions.frais_professionnels
     assert params.taux_basse_remuneration == pytest.approx(0.35)
     assert params.taux_haute_remuneration == pytest.approx(0.25)
     assert params.seuil_taux_basse_remuneration == pytest.approx(78_000)
@@ -59,8 +59,8 @@ def test_2025_scale_and_family_amounts():
     params = _params(2025)
     assert params.bareme.thresholds == [0, 40_000, 60_000, 80_000, 100_000, 180_000]
     assert params.bareme.rates == [0, 0.10, 0.20, 0.30, 0.34, 0.37]
-    assert params.deduction_charges_famille.montant_par_personne == 500
-    assert _params(2026).deduction_charges_famille.montant_par_personne == 600
+    assert params.deductions.charges_famille.montant_par_personne == 500
+    assert _params(2026).deductions.charges_famille.montant_par_personne == 600
 
 
 def test_2027_lf60_26_schedules_deductions_and_forfait():
@@ -101,15 +101,17 @@ def test_2027_lf60_26_schedules_deductions_and_forfait():
         assert params.bareme.rates == rates
         assert params.bareme_mensuel.thresholds == monthly_thresholds
         assert params.bareme_mensuel.rates == rates
-        assert params.frais_professionnels.taux_basse_remuneration == pytest.approx(
-            0.45
+        assert (
+            params.deductions.frais_professionnels.taux_basse_remuneration
+            == pytest.approx(0.45)
         )
-        assert params.frais_professionnels.taux_haute_remuneration == pytest.approx(
-            0.45
+        assert (
+            params.deductions.frais_professionnels.taux_haute_remuneration
+            == pytest.approx(0.45)
         )
-        assert params.frais_professionnels.plafond == pytest.approx(35_000)
-        assert params.deduction_charges_famille.montant_par_personne == 700
-        assert params.deduction_charges_famille.nombre_maximum_personnes == 6
+        assert params.deductions.frais_professionnels.plafond == pytest.approx(35_000)
+        assert params.deductions.charges_famille.montant_par_personne == 700
+        assert params.deductions.charges_famille.nombre_maximum_personnes == 6
 
     # The 2026 rules are unchanged.
     params_2026 = _params(2026)
@@ -122,13 +124,15 @@ def test_2027_lf60_26_schedules_deductions_and_forfait():
         180_000,
     ]
     assert params_2026.bareme.rates == [0, 0.10, 0.20, 0.30, 0.34, 0.37]
-    assert params_2026.frais_professionnels.taux_basse_remuneration == pytest.approx(
-        0.35
+    assert (
+        params_2026.deductions.frais_professionnels.taux_basse_remuneration
+        == pytest.approx(0.35)
     )
-    assert params_2026.frais_professionnels.taux_haute_remuneration == pytest.approx(
-        0.25
+    assert (
+        params_2026.deductions.frais_professionnels.taux_haute_remuneration
+        == pytest.approx(0.25)
     )
-    assert params_2026.deduction_charges_famille.montant_par_personne == 600
+    assert params_2026.deductions.charges_famille.montant_par_personne == 600
 
 
 def test_forfait_base_is_gross_before_social_contributions():
@@ -160,10 +164,12 @@ def test_2007_and_2008_scale_deductions_and_ir():
         params = _params(year)
         assert params.bareme.thresholds == [0, 24_000, 30_000, 45_000, 60_000, 120_000]
         assert params.bareme.rates == [0, 0.15, 0.25, 0.35, 0.40, 0.42]
-        assert params.frais_professionnels.taux_2010_2022 == pytest.approx(0.17)
-        assert params.frais_professionnels.plafond == pytest.approx(24_000)
-        assert params.deduction_charges_famille.montant_par_personne == 180
-        assert params.deduction_charges_famille.nombre_maximum_personnes == 6
+        assert params.deductions.frais_professionnels.taux_2010_2022 == pytest.approx(
+            0.17
+        )
+        assert params.deductions.frais_professionnels.plafond == pytest.approx(24_000)
+        assert params.deductions.charges_famille.montant_par_personne == 180
+        assert params.deductions.charges_famille.nombre_maximum_personnes == 6
 
     # 2007 salary 200,000 DH, 7 dependents (capped at 6 -> 1,080 DH):
     # frais_pro = min(200k * 17% = 34k, 24k) = 24,000 -> net = 176,000
@@ -187,10 +193,10 @@ def test_2009_scale_deductions_and_ir():
     params = _params(2009)
     assert params.bareme.thresholds == [0, 28_000, 40_000, 50_000, 60_000, 150_000]
     assert params.bareme.rates == [0, 0.12, 0.24, 0.34, 0.38, 0.40]
-    assert params.frais_professionnels.taux_2010_2022 == pytest.approx(0.20)
-    assert params.frais_professionnels.plafond == pytest.approx(28_000)
-    assert params.deduction_charges_famille.montant_par_personne == 360
-    assert params.deduction_charges_famille.nombre_maximum_personnes == 6
+    assert params.deductions.frais_professionnels.taux_2010_2022 == pytest.approx(0.20)
+    assert params.deductions.frais_professionnels.plafond == pytest.approx(28_000)
+    assert params.deductions.charges_famille.montant_par_personne == 360
+    assert params.deductions.charges_famille.nombre_maximum_personnes == 6
 
     # 2009 salary 200,000 DH, 2 dependents (720 DH):
     # frais_pro = min(200k * 20% = 40k, 28k) = 28,000 -> net = 172,000
@@ -231,10 +237,10 @@ def _simulate_person(year, **inputs):
 def test_2007_non_salary_parameter_anchors():
     """First verified year of each non-salarial rule, from LF 43-06 (BO 5487 bis)."""
     params = _params(2007)
-    fonciers = params.revenus_categories.revenus_fonciers
-    mobiliers = params.revenus_categories.capitaux_mobiliers
-    patrimoine = params.patrimoine
-    deductions = params.deductions_globales
+    fonciers = params.revenus_categoriels.taux_et_seuils.revenus_fonciers
+    mobiliers = params.revenus_categoriels.taux_et_seuils.capitaux_mobiliers
+    patrimoine = params.revenus_categoriels.patrimoine
+    deductions = params.deductions.globales
 
     assert fonciers.abattement == pytest.approx(0.40)
     assert mobiliers.taux_dividendes == pytest.approx(0.10)
@@ -255,16 +261,16 @@ def test_2007_non_salary_parameter_anchors():
 
 def test_historical_non_salary_parameter_transitions():
     def mobiliers(year):
-        return _params(year).revenus_categories.capitaux_mobiliers
+        return _params(year).revenus_categoriels.taux_et_seuils.capitaux_mobiliers
 
     def patrimoine(year):
-        return _params(year).patrimoine
+        return _params(year).revenus_categoriels.patrimoine
 
     def deductions(year):
-        return _params(year).deductions_globales
+        return _params(year).deductions.globales
 
     def fonciers(year):
-        return _params(year).revenus_categories.revenus_fonciers
+        return _params(year).revenus_categoriels.taux_et_seuils.revenus_fonciers
 
     # Listed securities gains: 10 % in 2007, 15 % from 2008.
     assert mobiliers(2007).taux_plus_values_cotees == pytest.approx(0.10)
@@ -280,12 +286,18 @@ def test_historical_non_salary_parameter_transitions():
 
     # Annual cession threshold: 60 000 DH in 2007, 140 000 DH from 17 May 2012.
     assert patrimoine(2007).seuil_exoneration_cessions == pytest.approx(60_000)
-    assert SYSTEM.parameters(
-        "2012-05-16"
-    ).impot_revenu.patrimoine.seuil_exoneration_cessions == pytest.approx(60_000)
-    assert SYSTEM.parameters(
-        "2012-05-17"
-    ).impot_revenu.patrimoine.seuil_exoneration_cessions == pytest.approx(140_000)
+    assert (
+        SYSTEM.parameters(
+            "2012-05-16"
+        ).impot_revenu.revenus_categoriels.patrimoine.seuil_exoneration_cessions
+        == pytest.approx(60_000)
+    )
+    assert (
+        SYSTEM.parameters(
+            "2012-05-17"
+        ).impot_revenu.revenus_categoriels.patrimoine.seuil_exoneration_cessions
+        == pytest.approx(140_000)
+    )
     # Yearly model: 2012 resolves to 1 January, 2013 to the new threshold.
     assert patrimoine(2012).seuil_exoneration_cessions == pytest.approx(60_000)
     assert patrimoine(2013).seuil_exoneration_cessions == pytest.approx(140_000)

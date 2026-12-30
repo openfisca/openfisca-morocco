@@ -286,7 +286,7 @@ def _revaloriser_pension_cnss(
         period.start.month,
     ) < DEBUT_REVALORISATION_CNSS_2002:
         return montant
-    cnss = parameters(period).prestations_sociales.retraites.cnss
+    cnss = parameters(period).retraite.cnss
     base = where(
         avant_2002 & (montant > 0),
         montant + cnss.revalorisation_2002.montant_mensuel,
@@ -337,7 +337,7 @@ class pension_vieillesse_cnss(Variable):
 
     def formula_1972_10_01(person, period, parameters):
         """Before 1996-01-01: no statutory minimum (loi n° 18-96)."""
-        parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
+        parametres = parameters(period).retraite.cnss.vieillesse
         age = person("age", period)
         jours = max_(person("duree_assurance_retraite", period.start.year), 0)
         salaire = max_(person("salaire_moyen_reference_retraite", period), 0)
@@ -356,11 +356,11 @@ class pension_vieillesse_cnss(Variable):
 
     def formula_1996_01_01(person, period, parameters):
         """From 1996-01-01: statutory minimum (loi n° 18-96, décret 2-96-318)."""
-        parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
+        parametres = parameters(period).retraite.cnss.vieillesse
         age = person("age", period)
         jours = max_(person("duree_assurance_retraite", period.start.year), 0)
         salaire = max_(person("salaire_moyen_reference_retraite", period), 0)
-        minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
+        minimum = parameters(period).retraite.cnss.minimum_mensuel
         eligible = (age >= parametres.age_legal) & (
             jours >= parametres.seuil_majoration_jours
         )
@@ -382,7 +382,7 @@ class pension_vieillesse_cnss(Variable):
         Note : la limite d'âge de 55 ans pour les mineurs de fond (art. 13 de
         la loi n° 02-24) n'est pas modélisée, conformément à docs/legislation/retraite.md.
         """
-        parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
+        parametres = parameters(period).retraite.cnss.vieillesse
         age = person("age", period)
         birth = person("birth", period)
         jours = max_(person("duree_assurance_retraite", period.start.year), 0)
@@ -455,12 +455,12 @@ class pension_invalidite_cnss(Variable):
 
     def formula_1996_01_01(person, period, parameters):
         """From 1996-01-01: statutory minimum (loi n° 18-96, décret 2-96-318)."""
-        minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
+        minimum = parameters(period).retraite.cnss.minimum_mensuel
         return _formule_invalidite_cnss(person, period, parameters, minimum)
 
 
 def _formule_invalidite_cnss(person, period, parameters, minimum=None):
-    parametres = parameters(period).prestations_sociales.retraites.cnss.invalidite
+    parametres = parameters(period).retraite.cnss.invalidite
     jours = person("duree_assurance_retraite", period.start.year)
     jours_douze_mois = person(
         "jours_assurance_douze_mois_invalidite", period.start.year
@@ -523,7 +523,7 @@ class pension_survivants_cnss(Variable):
         Shares are per orphan; the total may not exceed the deceased's pension
         (art. 61), each category being reduced proportionally.
         """
-        parametres = parameters(period).prestations_sociales.retraites.cnss.survivants
+        parametres = parameters(period).retraite.cnss.survivants
         conjoints = max_(person("nombre_conjoints_survivants", period), 0)
         doubles = max_(person("nombre_orphelins_pere_et_mere", period), 0)
         simples = max_(person("nombre_orphelins_pere_ou_mere", period), 0)
@@ -548,7 +548,7 @@ class pension_survivants_cnss(Variable):
         So 50 % if there is at least one orphan of father and mother, else
         25 % if there is at least one orphan of father or mother, else 0.
         """
-        parametres = parameters(period).prestations_sociales.retraites.cnss.survivants
+        parametres = parameters(period).retraite.cnss.survivants
         conjoints = max_(person("nombre_conjoints_survivants", period), 0)
         doubles = max_(person("nombre_orphelins_pere_et_mere", period), 0)
         simples = max_(person("nombre_orphelins_pere_ou_mere", period), 0)
@@ -677,9 +677,7 @@ class taux_revalorisation_annuel_rcar(Variable):
         # au millésime partiel 2021 est un point à vérifier, on retient 2022.
         if period.start.year < DEBUT_TAUX_REVALORISATION_RCAR:
             return person.filled_array(0.0)
-        parametres = parameters(
-            period
-        ).prestations_sociales.retraites.rcar.revalorisation
+        parametres = parameters(period).retraite.rcar.revalorisation
         taux = min_(parametres.fraction_salaire * croissance, inflation)
         return max_(parametres.plancher, taux)
 
@@ -693,7 +691,7 @@ class pension_retraite_rcar(Variable):
     reference = RCAR
 
     def formula(person, period, parameters):
-        parametres = parameters(period).prestations_sociales.retraites.rcar
+        parametres = parameters(period).retraite.rcar
         samcr = max_(
             person("salaire_annuel_moyen_carriere_rcar", period.start.year), 0.0
         )

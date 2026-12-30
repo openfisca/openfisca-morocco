@@ -34,7 +34,7 @@ benefit is served from the month of the job loss, for six months.
 Article 46 ter sets the benefit at **70 %** of the average monthly declared
 salary over the 36 months preceding the loss
 (`salaire_moyen_ipe_36_mois`), **capped at the legal minimum wage**
-(`smig_mensuel`, the non-agricultural SMIG from `code_travail/smig.yaml`):
+(`smig_mensuel`, the non-agricultural SMIG from `marche_travail/smig.yaml`):
 
 ```
 salaire_reference_ipe = min(0.70 × salaire_moyen_ipe_36_mois, smig_mensuel)

@@ -282,23 +282,3 @@ prestations_familiales:
         value: 0.075
       2009-01-01:
         value: 0.064
-
-taxe_formation_professionnelle:
-  description: Taxe finançant les programmes de formation professionnelle continue (OFPPT)
-  metadata:
-    label_ar: الرسم الممول لبرامج التكوين المهني المستمر (مكتب التكوين المهني وإنعاش الشغل)
-  employeur:
-    description: Part patronale taxe de formation professionnelle (1,60 % sans plafond)
-    unit: /1
-    metadata:
-      label_ar: حصة المشغل في رسم التكوين المهني (1,60 % دون سقف)
-      reference:
-        1997-01-01:
-          - title: >-
-              Décret n° 2-86-820 du 31 décembre 1986 modifiant le décret n° 2-73-633,
-              BO n° 3870 bis du 31 décembre 1986, p. 459 (taux 1,60 % à compter du
-              1er janvier 1987 ; date 1997-01-01 conservée pour la série modélisée)
-            href: https://www.sgg.gov.ma/BO/bo_fr/1986/bo_3870-bis_fr.pdf#page=29
-    values:
-      1997-01-01:
-        value: 0.016

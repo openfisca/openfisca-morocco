@@ -17,7 +17,7 @@ the caller must supply, and what is out of scope.
 The two schemes stay in the core package rather than an extension. They are two
 statutory base regimes of the same country, like the IR and the IS already
 shipped here, and their parameters live in separate files
-(`prestations_sociales/retraites/cnss.yaml` and `rcar.yaml`). An extension
+(`retraite/cnss.yaml` and `rcar.yaml`). An extension
 package would add an installation step for a household calculation that
 already needs the IR pipeline. The decision is recorded here; if the pension
 model later grows a career reconstruction engine, it can move to
@@ -55,7 +55,7 @@ over the best 3 or 5 years (old age, art. 55) or the best 1 or 5 years
 (invalidity, art. 50), with each salary capped by the CNSS contribution
 ceiling. The package does **not** clamp `salaire_moyen_reference_retraite`:
 the caller supplies it already capped. The encoded contribution ceiling
-(6 000 DH per month, `prestations_sociales/cotisations/cnss.yaml`) starts on
+(6 000 DH per month, `prelevements_sociaux/cotisations_sociales/cnss.yaml`) starts on
 `2002-04-01`; the pre-2002 ceiling history is a `point à vérifier` and
 6 000 DH is not applied backwards.
 

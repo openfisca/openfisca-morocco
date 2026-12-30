@@ -1,0 +1,34 @@
+ancien,nouveau,motif
+accises,fiscalite_indirecte.accises,dossier (index) ; TIC seule reste sous accises
+accises.tic,fiscalite_indirecte.accises.tic,TIC sous fiscalite_indirecte/accises
+accises.compensation,produits_subventionnes.compensation,butane / farine / sucre : produits_subventionnes
+autres_droits,,dossier supprimé (index uniquement)
+autres_droits.timbre,fiscalite_indirecte.droit_timbre,droit de timbre
+autres_droits.taxe_assurance,fiscalite_indirecte.taxe_assurances,taxe sur les contrats d'assurances
+code_travail,marche_travail,dossier code_travail -> marche_travail
+code_travail.conge_paye,marche_travail.temps_travail.conge_paye,temps de travail
+code_travail.heures_supplementaires,marche_travail.temps_travail.heures_supplementaires,temps de travail
+code_travail.dommages_interets,marche_travail.rupture_contrat.dommages_interets,rupture du contrat
+code_travail.indemnite_licenciement,marche_travail.rupture_contrat.indemnite_licenciement,rupture du contrat
+code_travail.preavis,marche_travail.rupture_contrat.preavis,rupture du contrat
+enregistrement,fiscalite_indirecte.droits_enregistrement,dossier enregistrement
+enregistrement.droits,,fichier droits.yaml supprimé : ses deux nœuds sont extraits (lignes suivantes)
+enregistrement.droits.enregistrement,fiscalite_indirecte.droits_enregistrement.enregistrement,nœud extrait de droits.yaml (devient un fichier)
+enregistrement.droits.conservation_fonciere,fiscalite_indirecte.droits_enregistrement.conservation_fonciere,décision 22/12 : sous-dossier de droits_enregistrement ; nœud extrait de droits.yaml
+enregistrement.transmissions_gratuites,fiscalite_indirecte.droits_enregistrement.transmissions_gratuites,droits d'enregistrement
+impot_revenu.deduction_charges_famille,impot_revenu.deductions.charges_famille,déductions
+impot_revenu.deductions_globales,impot_revenu.deductions.globales,déductions
+impot_revenu.frais_professionnels,impot_revenu.deductions.frais_professionnels,déductions
+impot_revenu.patrimoine,impot_revenu.revenus_categoriels.patrimoine,revenus catégoriels
+impot_revenu.revenus_categories,impot_revenu.revenus_categoriels.taux_et_seuils,revenus catégoriels
+prestations_sociales,,dossier supprimé (index uniquement)
+prestations_sociales.cotisations,prelevements_sociaux.cotisations_sociales,cotisations sociales (CNSS AMO indépendants)
+prestations_sociales.cotisations.cnss.taxe_formation_professionnelle,prelevements_sociaux.autres.taxe_formation_professionnelle,TFP : nœud extrait de cnss.yaml (devient un fichier)
+prestations_sociales.allocations_familiales,prestations.contributives.allocations_familiales,prestations contributives
+prestations_sociales.indemnite_perte_emploi,prestations.contributives.indemnite_perte_emploi,prestations contributives
+prestations_sociales.prestations_court_terme,prestations.contributives.prestations_court_terme,prestations contributives
+prestations_sociales.remboursement_amo,prestations.contributives.remboursement_amo,prestations contributives
+prestations_sociales.aide_sociale_directe,prestations.non_contributives.aide_sociale_directe,prestations non contributives
+prestations_sociales.retraites,retraite,dossier retraite de premier niveau (décision 22/12)
+taxes_locales,fiscalite_locale,fiscalité locale
+tva,fiscalite_indirecte.tva,TVA sous fiscalite_indirecte

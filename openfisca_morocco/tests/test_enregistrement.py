@@ -769,13 +769,15 @@ def test_registration_duties_backdated_2021_2025_without_2026_surcharge():
 
 
 def test_terrain_nu_historical_2012_to_2017_bo_dates():
-    enr_2012 = SYSTEM.parameters("2012-05-17").enregistrement.droits.enregistrement
+    enr_2012 = SYSTEM.parameters(
+        "2012-05-17"
+    ).fiscalite_indirecte.droits_enregistrement.enregistrement
     enr_2017_before = SYSTEM.parameters(
         "2017-06-11"
-    ).enregistrement.droits.enregistrement
+    ).fiscalite_indirecte.droits_enregistrement.enregistrement
     enr_2017_after = SYSTEM.parameters(
         "2017-06-12"
-    ).enregistrement.droits.enregistrement
+    ).fiscalite_indirecte.droits_enregistrement.enregistrement
     assert enr_2012.terrain_nu == pytest.approx(0.04)
     assert enr_2017_before.terrain_nu == pytest.approx(0.04)
     assert enr_2017_after.terrain_nu == pytest.approx(0.05)
@@ -878,16 +880,16 @@ def test_2008_rates_stock_and_capital():
 def test_mid_year_rate_boundaries_are_dated_in_parameters():
     enr_2012_before = SYSTEM.parameters(
         "2012-05-16"
-    ).enregistrement.droits.enregistrement
+    ).fiscalite_indirecte.droits_enregistrement.enregistrement
     enr_2012_after = SYSTEM.parameters(
         "2012-05-17"
-    ).enregistrement.droits.enregistrement
+    ).fiscalite_indirecte.droits_enregistrement.enregistrement
     enr_2017_before = SYSTEM.parameters(
         "2017-06-11"
-    ).enregistrement.droits.enregistrement
+    ).fiscalite_indirecte.droits_enregistrement.enregistrement
     enr_2017_after = SYSTEM.parameters(
         "2017-06-12"
-    ).enregistrement.droits.enregistrement
+    ).fiscalite_indirecte.droits_enregistrement.enregistrement
     assert enr_2012_before.immeuble_bati == pytest.approx(0.03)
     assert enr_2012_after.immeuble_bati == pytest.approx(0.04)
     assert enr_2012_before.terrain_nu == pytest.approx(0.03)

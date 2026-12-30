@@ -312,13 +312,13 @@ def _titulaire_pension_cnss(person, period):
 
 
 def _condition_salaire_forfait(person, period, parameters):
-    cnss = parameters(period).prestations_sociales.allocations_familiales.cnss
+    cnss = parameters(period).prestations.contributives.allocations_familiales.cnss
     return person("salaire_brut", period) >= cnss.salaire_minimum_mensuel
 
 
 def _condition_salaire_forfait_saisonnier(person, period, parameters):
     """Condition de salaire fixe, avec moyenne annuelle pour les saisonniers."""
-    cnss = parameters(period).prestations_sociales.allocations_familiales.cnss
+    cnss = parameters(period).prestations.contributives.allocations_familiales.cnss
     moyenne = maximum(0.0, person("salaire_moyen_saisonnier_12_mois_af", period))
     return where(
         person("travailleur_saisonnier_af", period),
@@ -328,9 +328,9 @@ def _condition_salaire_forfait_saisonnier(person, period, parameters):
 
 
 def _condition_salaire_smig(person, period, parameters):
-    cnss = parameters(period).prestations_sociales.allocations_familiales.cnss
-    smig_mensuel = parameters(period).code_travail.smig.smig_mensuel
-    smag_mensuel = parameters(period).code_travail.smag.smag_mensuel
+    cnss = parameters(period).prestations.contributives.allocations_familiales.cnss
+    smig_mensuel = parameters(period).marche_travail.smig.smig_mensuel
+    smag_mensuel = parameters(period).marche_travail.smag.smag_mensuel
     salaire_minimum = where(
         person("secteur_agricole", period), smag_mensuel, smig_mensuel
     )
@@ -342,9 +342,9 @@ def _condition_salaire_smig(person, period, parameters):
 
 def _condition_salaire_smig_saisonnier(person, period, parameters):
     """60 % du SMIG/SMAG, avec moyenne sur six mois pour les saisonniers."""
-    cnss = parameters(period).prestations_sociales.allocations_familiales.cnss
-    smig_mensuel = parameters(period).code_travail.smig.smig_mensuel
-    smag_mensuel = parameters(period).code_travail.smag.smag_mensuel
+    cnss = parameters(period).prestations.contributives.allocations_familiales.cnss
+    smig_mensuel = parameters(period).marche_travail.smig.smig_mensuel
+    smag_mensuel = parameters(period).marche_travail.smag.smag_mensuel
     salaire_minimum = where(
         person("secteur_agricole", period), smag_mensuel, smig_mensuel
     )
@@ -636,7 +636,9 @@ class allocations_familiales(Variable):
         (dahir 1-72-184, art. 40) et remplit les conditions de salaire et
         d'affiliation de 108 jours.
         """
-        params = parameters(period).prestations_sociales.allocations_familiales.cnss
+        params = parameters(
+            period
+        ).prestations.contributives.allocations_familiales.cnss
         nb_enfants = household("nombre_enfants", period)
 
         condition_remplie = (

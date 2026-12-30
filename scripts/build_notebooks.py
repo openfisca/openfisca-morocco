@@ -209,7 +209,7 @@ API = notebook(
     code(
         "parameters = get('/parameters')",
         "print(len(parameters), 'parameters')",
-        "for name in ('impot_revenu.bareme', 'tva.taux.normal.taux'):",
+        "for name in ('impot_revenu.bareme', 'fiscalite_indirecte.tva.taux.normal.taux'):",
         "    parameter = get(f'/parameter/{name}')",
         "    print(f'{name}: {parameter[\"description\"]}')",
     ),

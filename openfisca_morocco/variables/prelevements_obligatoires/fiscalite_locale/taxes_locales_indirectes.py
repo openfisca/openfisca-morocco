@@ -70,7 +70,7 @@ class taxe_debits_boissons(Variable):
     def formula(entreprise, period, parameters):
         if period.start.year < DEBUT_TAXE_DEBITS_BOISSONS:
             return entreprise.filled_array(0.0)
-        p = parameters(period).taxes_locales.taxe_debits_boissons
+        p = parameters(period).fiscalite_locale.taxe_debits_boissons
         recettes = max_(entreprise("recettes_boissons_hors_tva", period), 0.0)
         taux_saisi = entreprise("taux_communal_debits_boissons", period)
         taux_effectif = where(
@@ -195,7 +195,7 @@ class taxe_sejour(Variable):
         # enfants de moins de 10 ans exonérés ; plafond de 10 % du prix de la
         # nuitée par personne pour les catégories luxe et 5 étoiles/clubs
         # privés ; les motels relèvent de la catégorie des hôtels 3 étoiles.
-        p = parameters(period).taxes_locales.taxe_sejour.tarif_communal
+        p = parameters(period).fiscalite_locale.taxe_sejour.tarif_communal
         categorie = entreprise("categorie_etablissement_sejour", period)
         categories = [
             (CategorieEtablissementSejour.luxe, p.luxe),
@@ -211,7 +211,7 @@ class taxe_sejour(Variable):
         # Texte de 2007 : les établissements de la catégorie « exonere » ne
         # paient pas (article 71 initial) ; les motels relèvent de la
         # catégorie des hôtels 1-2 étoiles.
-        p = parameters(period).taxes_locales.taxe_sejour.tarif_communal
+        p = parameters(period).fiscalite_locale.taxe_sejour.tarif_communal
         categorie = entreprise("categorie_etablissement_sejour", period)
         categories = [
             (CategorieEtablissementSejour.luxe, p.luxe),
@@ -229,7 +229,7 @@ class taxe_sejour(Variable):
         # catégorie résiduelle g) « établissements et autres formes
         # d'hébergement touristique » ; les riads et maisons loués aux
         # touristes forment la catégorie d) (article 73).
-        p = parameters(period).taxes_locales.taxe_sejour.tarif_communal
+        p = parameters(period).fiscalite_locale.taxe_sejour.tarif_communal
         categorie = entreprise("categorie_etablissement_sejour", period)
         categories = [
             (CategorieEtablissementSejour.luxe, p.luxe),

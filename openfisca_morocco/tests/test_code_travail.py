@@ -216,7 +216,7 @@ def test_labor_code_before_july_2004_raises():
     "period", ["2004-07", "2015-07", "2022-09", "2025-01", "2026-01"]
 )
 def test_monthly_smig_is_the_hourly_rate_times_191(period):
-    params = TBS.parameters(period).code_travail.smig
+    params = TBS.parameters(period).marche_travail.smig
     assert params.smig_mensuel == pytest.approx(
         round(params.smig_horaire * params.heures_mensuelles, 2), abs=0.01
     )
@@ -244,7 +244,7 @@ def test_monthly_smig_is_the_hourly_rate_times_191(period):
     ],
 )
 def test_smag_schedule_and_26_day_monthly_equivalent(period, expected_daily):
-    params = TBS.parameters(period).code_travail.smag
+    params = TBS.parameters(period).marche_travail.smag
     assert params.jours_mensuels == 26
     assert params.smag_journalier == pytest.approx(expected_daily, abs=0.001)
     assert params.smag_mensuel == pytest.approx(round(expected_daily * 26, 2), abs=0.01)
@@ -274,12 +274,12 @@ def test_smig_textile_historical_series_and_convergence():
     assert (
         TBS.parameters(
             "2008-07-01"
-        ).code_travail.smig_textile.regime_derogatoire_en_vigueur
+        ).marche_travail.smig_textile.regime_derogatoire_en_vigueur
         == 1
     )
     assert TBS.parameters(
         "2008-07-01"
-    ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(9.90)
+    ).marche_travail.smig_textile.smig_textile_horaire == pytest.approx(9.90)
     # Decree 2-08-292 art. 3: annual steps on 1 July; decree 2.11.247 art. 3:
     # steps on 1 July and 1 December 2011-2013.
     for date, rate in (
@@ -296,15 +296,15 @@ def test_smig_textile_historical_series_and_convergence():
     ):
         assert TBS.parameters(
             date
-        ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(rate)
+        ).marche_travail.smig_textile.smig_textile_horaire == pytest.approx(rate)
     assert (
         TBS.parameters(
             "2014-07-01"
-        ).code_travail.smig_textile.regime_derogatoire_en_vigueur
+        ).marche_travail.smig_textile.regime_derogatoire_en_vigueur
         == 0
     )
     assert (
-        TBS.parameters("2014-07-01").code_travail.smig_textile.smig_textile_horaire
+        TBS.parameters("2014-07-01").marche_travail.smig_textile.smig_textile_horaire
         == 0.0
     )
 
@@ -708,7 +708,9 @@ def test_severance_minimum_is_prorated_for_part_time():
 
 
 def test_agricultural_overtime_uses_208_hour_month_and_bands():
-    params = TBS.parameters("2026-01").code_travail.heures_supplementaires
+    params = TBS.parameters(
+        "2026-01"
+    ).marche_travail.temps_travail.heures_supplementaires
     assert params.majoration_agricole_jour == pytest.approx(0.25)
     assert params.majoration_agricole_nuit == pytest.approx(0.50)
     assert params.majoration_agricole_repos_jour == pytest.approx(0.50)

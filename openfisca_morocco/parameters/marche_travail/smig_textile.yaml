@@ -14,7 +14,7 @@ documentation: |-
   l'habillement entre le 1er juillet 2008 et le 30 juin 2014 (Décrets
   n° 2-08-292 art. 3 et n° 2-11-247 art. 3). Le régime dérogatoire est éteint à
   compter du 1er juillet 2014 (Décret n° 2-14-343) : le secteur applique le
-  SMIG général (`code_travail.smig.smig_horaire`).
+  SMIG général (`marche_travail.smig.smig_horaire`).
 
 regime_derogatoire_en_vigueur:
   description: >-

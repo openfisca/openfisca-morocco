@@ -105,7 +105,7 @@ class droit_timbre(Variable):
                 raise ValueError("Stamp duties are only modelled from 2026.")
             return menage.filled_array(0.0)
 
-        timbre = parameters(period).autres_droits.timbre.documents
+        timbre = parameters(period).fiscalite_indirecte.droit_timbre.documents
         document = menage("type_document_timbre", period)
         valeur = max_(menage("valeur_document_timbre", period), 0)
         chevaux = max_(menage("puissance_fiscale_vehicule", period), 0)
@@ -192,7 +192,7 @@ class taxe_assurance(Variable):
                 )
             return menage.filled_array(0.0)
 
-        taux = parameters(period).autres_droits.taxe_assurance.taux
+        taux = parameters(period).fiscalite_indirecte.taxe_assurances.taux
         branche = menage("branche_assurance", period)
         prime = max_(menage("prime_assurance", period), 0)
         tarif = where(

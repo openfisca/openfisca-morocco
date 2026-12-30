@@ -234,7 +234,7 @@ class enfant_a_charge_ir(Variable):
     def formula(person, period, parameters):
         if period.start.year < DEBUT_BAREME_IR:
             return person.filled_array(False)
-        params = parameters(period).impot_revenu.deduction_charges_famille
+        params = parameters(period).impot_revenu.deductions.charges_famille
         bareme = parameters(period).impot_revenu.bareme
         plafond_revenu = _plafond_tranche_exoneree(bareme)
         du_foyer = person.has_role(Household.CHILD) | person(
@@ -332,7 +332,7 @@ class frais_professionnels(Variable):
     def formula(person, period, parameters):
         if period.start.year < DEBUT_FRAIS_PROFESSIONNELS:
             raise ValueError("The IR pipeline is only modelled from 2007.")
-        params = parameters(period).impot_revenu.frais_professionnels
+        params = parameters(period).impot_revenu.deductions.frais_professionnels
         # Art. 59-I: the forfait applies to the gross art. 56 income less the
         # art. 57 exempt elements, excluding benefits in cash or in kind.
         # Social contributions are deducted separately (art. 59-II), not from
@@ -410,7 +410,9 @@ class revenu_foncier_net(Variable):
                     "rules are encoded."
                 )
             return person.filled_array(0.0)
-        params = parameters(period).impot_revenu.revenus_categories.revenus_fonciers
+        params = parameters(
+            period
+        ).impot_revenu.revenus_categoriels.taux_et_seuils.revenus_fonciers
         return max_(brut.astype(float64) * (1 - params.abattement), 0)
 
 
@@ -431,7 +433,9 @@ class retenue_fonciere(Variable):
                     "threshold is encoded."
                 )
             return person.filled_array(0.0)
-        params = parameters(period).impot_revenu.revenus_categories.revenus_fonciers
+        params = parameters(
+            period
+        ).impot_revenu.revenus_categoriels.taux_et_seuils.revenus_fonciers
         brut = brut.astype(float64)
         return where(
             brut <= params.seuil_exoneration_retenue,
@@ -545,7 +549,7 @@ class impot_dividendes(Variable):
             return person.filled_array(0.0)
         taux = parameters(
             period
-        ).impot_revenu.revenus_categories.capitaux_mobiliers.taux_dividendes
+        ).impot_revenu.revenus_categoriels.taux_et_seuils.capitaux_mobiliers.taux_dividendes
         return max_(person("dividendes_bruts", period).astype(float64), 0) * taux
 
 
@@ -567,7 +571,7 @@ class impot_interets(Variable):
             return person.filled_array(0.0)
         taux = parameters(
             period
-        ).impot_revenu.revenus_categories.capitaux_mobiliers.taux_interets
+        ).impot_revenu.revenus_categoriels.taux_et_seuils.capitaux_mobiliers.taux_interets
         return max_(person("interets_bruts", period).astype(float64), 0) * taux
 
 
@@ -589,7 +593,9 @@ class impot_plus_values(Variable):
                     "rates are encoded."
                 )
             return person.filled_array(0.0)
-        params = parameters(period).impot_revenu.revenus_categories.capitaux_mobiliers
+        params = parameters(
+            period
+        ).impot_revenu.revenus_categoriels.taux_et_seuils.capitaux_mobiliers
         impot_actions = max_(actions, 0) * params.taux_plus_values_cotees
         if period.start.year < DEBUT_PLUS_VALUES_NON_COTEES:
             if (titres != 0).any():
@@ -646,10 +652,10 @@ class deduction_charges_famille(Variable):
     def formula(person, period, parameters):
         montant = parameters(
             period
-        ).impot_revenu.deduction_charges_famille.montant_par_personne
+        ).impot_revenu.deductions.charges_famille.montant_par_personne
         maximum = parameters(
             period
-        ).impot_revenu.deduction_charges_famille.nombre_maximum_personnes
+        ).impot_revenu.deductions.charges_famille.nombre_maximum_personnes
         personnes = min_(person("nombre_personnes_a_charge", period), maximum)
         return personnes * montant
 
@@ -848,7 +854,7 @@ class frais_professionnels_mensuel(Variable):
     def formula(person, period, parameters):
         if period.start.year < DEBUT_FRAIS_PROFESSIONNELS:
             raise ValueError("The IR pipeline is only modelled from 2007.")
-        params = parameters(period).impot_revenu.frais_professionnels
+        params = parameters(period).impot_revenu.deductions.frais_professionnels
         # Art. 59-I: benefits in cash or in kind are outside the forfait base.
         base = person("salaire_brut_imposable_mensuel", period) - person(
             "avantages_en_nature", period
@@ -909,7 +915,7 @@ class deduction_charges_famille_mensuelle(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 74
 
     def formula(person, period, parameters):
-        params = parameters(period).impot_revenu.deduction_charges_famille
+        params = parameters(period).impot_revenu.deductions.charges_famille
         personnes = min_(
             person("nombre_personnes_a_charge", period.this_year),
             params.nombre_maximum_personnes,

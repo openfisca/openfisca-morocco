@@ -123,7 +123,7 @@ class plus_value_immobiliere_imposable(Variable):
             if provided.any():
                 raise ValueError("Property gains are only modelled from 2007.")
             return person.filled_array(0.0)
-        params = parameters(period).impot_revenu.patrimoine
+        params = parameters(period).impot_revenu.revenus_categoriels.patrimoine
         prix = max_(person("prix_cession_immobilier", period), 0)
         frais = max_(person("frais_cession_immobilier", period), 0)
         acquisition = max_(person("prix_acquisition_immobilier", period), 0)
@@ -157,7 +157,9 @@ class impot_plus_value_immobiliere(Variable):
             # only when the base itself is zero.
             person("plus_value_immobiliere_imposable", period)
             return person.filled_array(0.0)
-        taux = parameters(period).impot_revenu.patrimoine.taux_plus_value_immobiliere
+        taux = parameters(
+            period
+        ).impot_revenu.revenus_categoriels.patrimoine.taux_plus_value_immobiliere
         return person("plus_value_immobiliere_imposable", period) * taux
 
 
@@ -206,7 +208,7 @@ class impot_capitaux_etrangers(Variable):
                     "earlier rates are encoded."
                 )
             return person.filled_array(0.0)
-        params = parameters(period).impot_revenu.patrimoine
+        params = parameters(period).impot_revenu.revenus_categoriels.patrimoine
         return (
             max_(revenus, 0) * params.taux_revenus_capitaux_etrangers
             + max_(profits, 0) * params.taux_profits_capitaux_etrangers

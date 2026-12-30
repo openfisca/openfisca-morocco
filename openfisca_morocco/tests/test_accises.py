@@ -9,11 +9,11 @@ SYSTEM = CountryTaxBenefitSystem()
 
 
 def _tic(period):
-    return SYSTEM.parameters(period).accises.tic
+    return SYSTEM.parameters(period).fiscalite_indirecte.accises.tic
 
 
 def _compensation(period):
-    return SYSTEM.parameters(period).accises.compensation
+    return SYSTEM.parameters(period).produits_subventionnes.compensation
 
 
 def test_cigarette_schedule_is_dated():

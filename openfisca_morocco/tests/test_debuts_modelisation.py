@@ -29,11 +29,11 @@ LIES_A_UN_PARAMETRE = [
     ("DEBUT_BAREME_IR", "impot_revenu.bareme"),
     (
         "DEBUT_FRAIS_PROFESSIONNELS",
-        "impot_revenu.frais_professionnels.taux_2010_2022",
+        "impot_revenu.deductions.frais_professionnels.taux_2010_2022",
     ),
     (
         "DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES",
-        "impot_revenu.frais_professionnels.taux_basse_remuneration",
+        "impot_revenu.deductions.frais_professionnels.taux_basse_remuneration",
     ),
     (
         "DEBUT_RETENUE_MENSUELLE",
@@ -41,37 +41,37 @@ LIES_A_UN_PARAMETRE = [
     ),
     (
         "DEBUT_REVENUS_FONCIERS",
-        "impot_revenu.revenus_categories.revenus_fonciers.abattement",
+        "impot_revenu.revenus_categoriels.taux_et_seuils.revenus_fonciers.abattement",
     ),
     (
         "DEBUT_RETENUE_FONCIERE",
-        "impot_revenu.revenus_categories.revenus_fonciers.seuil_exoneration_retenue",
+        "impot_revenu.revenus_categoriels.taux_et_seuils.revenus_fonciers.seuil_exoneration_retenue",
     ),
     (
         "DEBUT_OPTION_FONCIER_LIBERATOIRE",
-        "impot_revenu.deductions_globales.taux_foncier_liberatoire",
+        "impot_revenu.deductions.globales.taux_foncier_liberatoire",
     ),
     (
         "DEBUT_CAPITAUX_MOBILIERS",
-        "impot_revenu.revenus_categories.capitaux_mobiliers.taux_interets",
+        "impot_revenu.revenus_categoriels.taux_et_seuils.capitaux_mobiliers.taux_interets",
     ),
     (
         "DEBUT_PLUS_VALUES_NON_COTEES",
-        "impot_revenu.revenus_categories.capitaux_mobiliers.taux_plus_values_non_cotees",
+        "impot_revenu.revenus_categoriels.taux_et_seuils.capitaux_mobiliers.taux_plus_values_non_cotees",
     ),
     (
         "DEBUT_PROFITS_CAPITAUX_ETRANGERS",
-        "impot_revenu.patrimoine.taux_profits_capitaux_etrangers",
+        "impot_revenu.revenus_categoriels.patrimoine.taux_profits_capitaux_etrangers",
     ),
     (
         "DEBUT_REVENUS_CAPITAUX_ETRANGERS",
-        "impot_revenu.patrimoine.taux_revenus_capitaux_etrangers",
+        "impot_revenu.revenus_categoriels.patrimoine.taux_revenus_capitaux_etrangers",
     ),
     (
         "DEBUT_DEDUCTIONS_GLOBALES",
-        "impot_revenu.deductions_globales.taux_plafond_logement",
+        "impot_revenu.deductions.globales.taux_plafond_logement",
     ),
-    ("DEBUT_PATRIMOINE", "impot_revenu.patrimoine"),
+    ("DEBUT_PATRIMOINE", "impot_revenu.revenus_categoriels.patrimoine"),
     ("DEBUT_IMPOSITION_PENSIONS", "impot_revenu.pensions"),
     (
         "DEBUT_ABATTEMENT_PENSIONS_SEUIL",
@@ -115,11 +115,11 @@ LIES_A_UN_PARAMETRE = [
     ),
     (
         "DEBUT_COTISATIONS_INDEPENDANTS",
-        "prestations_sociales.cotisations.independants.amo.taux_forfaitaire",
+        "prelevements_sociaux.cotisations_sociales.independants.amo.taux_forfaitaire",
     ),
     (
         "DEBUT_RETRAITE_DROITS_INDEPENDANTS",
-        "prestations_sociales.cotisations.independants.retraite.coefficient_droits",
+        "prelevements_sociaux.cotisations_sociales.independants.retraite.coefficient_droits",
     ),
     (
         "DEBUT_SERVICES_CLIENT_UNIQUE",
@@ -127,59 +127,62 @@ LIES_A_UN_PARAMETRE = [
     ),
     (
         "DEBUT_ENREGISTREMENT",
-        "enregistrement.droits.enregistrement.constitution_societe",
+        "fiscalite_indirecte.droits_enregistrement.enregistrement.constitution_societe",
     ),
     (
         "DEBUT_CONSERVATION_FONCIERE",
-        "enregistrement.droits.conservation_fonciere.taux",
+        "fiscalite_indirecte.droits_enregistrement.conservation_fonciere.taux",
     ),
     (
         "DEBUT_DROIT_FIXE_CONSTITUTION",
-        "enregistrement.droits.enregistrement.droit_fixe_constitution",
+        "fiscalite_indirecte.droits_enregistrement.enregistrement.droit_fixe_constitution",
     ),
-    ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
-    ("DEBUT_CODE_TRAVAIL", "code_travail.smig.smig_mensuel"),
-    ("DEBUT_PREAVIS", "code_travail.preavis.cadre_moins_1_an"),
+    (
+        "DEBUT_TRANSMISSIONS_GRATUITES",
+        "fiscalite_indirecte.droits_enregistrement.transmissions_gratuites",
+    ),
+    ("DEBUT_CODE_TRAVAIL", "marche_travail.smig.smig_mensuel"),
+    ("DEBUT_PREAVIS", "marche_travail.rupture_contrat.preavis.cadre_moins_1_an"),
     (
         "DEBUT_PLAFOND_HEURES_SUPPLEMENTAIRES",
-        "code_travail.heures_supplementaires.plafond_annuel",
+        "marche_travail.temps_travail.heures_supplementaires.plafond_annuel",
     ),
-    ("DEBUT_TAUX_TRANSITOIRES_TVA", "tva.transitoires"),
+    ("DEBUT_TAUX_TRANSITOIRES_TVA", "fiscalite_indirecte.tva.transitoires"),
     (
         "DEBUT_TAXE_URBAINE",
-        "taxes_locales.taxe_habitation.bareme_taxe_urbaine",
+        "fiscalite_locale.taxe_habitation.bareme_taxe_urbaine",
     ),
     (
         "DEBUT_TAXE_EDILITE",
-        "taxes_locales.taxe_services_communaux.taux_urbain",
+        "fiscalite_locale.taxe_services_communaux.taux_urbain",
     ),
     (
         "DEBUT_TAXE_DEBITS_BOISSONS",
-        "taxes_locales.taxe_debits_boissons.taux_maximum",
+        "fiscalite_locale.taxe_debits_boissons.taux_maximum",
     ),
     (
         "DEBUT_TAXE_SEJOUR",
-        "taxes_locales.taxe_sejour.tarif_communal",
+        "fiscalite_locale.taxe_sejour.tarif_communal",
     ),
     (
         "DEBUT_TAXE_TERRAINS_URBAINS_NON_BATIS",
-        "taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble.minimum",
+        "fiscalite_locale.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble.minimum",
     ),
     (
         "DEBUT_PATENTE",
-        "taxes_locales.patente.taux.tableau_a_hors_classe",
+        "fiscalite_locale.patente.taux.tableau_a_hors_classe",
     ),
     (
         "DEBUT_REVALORISATION_CNSS_2002",
-        "prestations_sociales.retraites.cnss.revalorisation_2002",
+        "retraite.cnss.revalorisation_2002",
     ),
     (
         "DEBUT_REVALORISATION_CNSS_2006",
-        "prestations_sociales.retraites.cnss.revalorisation_2006",
+        "retraite.cnss.revalorisation_2006",
     ),
     (
         "DEBUT_REVALORISATION_CNSS_2020",
-        "prestations_sociales.retraites.cnss.revalorisation_2020",
+        "retraite.cnss.revalorisation_2020",
     ),
 ]
 

@@ -446,7 +446,9 @@ class amo_independant(Variable):
     reference = "https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf"
 
     def formula(person, period, parameters):
-        params = parameters(period).prestations_sociales.cotisations.independants
+        params = parameters(
+            period
+        ).prelevements_sociaux.cotisations_sociales.independants
         regime = person("regime_professionnel", period)
         liberal = _regime_liberal(regime)
         base = max_(person("revenu_forfaitaire_independant", period), 0)
@@ -470,7 +472,9 @@ class retraite_independant(Variable):
     reference = "https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf"
 
     def formula(person, period, parameters):
-        params = parameters(period).prestations_sociales.cotisations.independants
+        params = parameters(
+            period
+        ).prelevements_sociaux.cotisations_sociales.independants
         regime = person("regime_professionnel", period)
         liberal = _regime_liberal(regime)
         base = max_(person("revenu_forfaitaire_independant", period), 0)

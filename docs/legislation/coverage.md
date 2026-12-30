@@ -150,31 +150,31 @@ withholdings (including the single-client service withholding) are excluded.
 
 | CGI article | Provision | Variables | Parameters | From |
 |---|---|---|---|---|
-| 56 | Salaries, wages, benefits in cash or in kind | `salaire_brut_global` (input, or `salaire_de_base` + seniority bonus + overtime + `avantages_en_nature` + expense allowance) | `code_travail.prime_anciennete`, `code_travail.heures_supplementaires` | 2007-01-01 |
+| 56 | Salaries, wages, benefits in cash or in kind | `salaire_brut_global` (input, or `salaire_de_base` + seniority bonus + overtime + `avantages_en_nature` + expense allowance) | `marche_travail.prime_anciennete`, `marche_travail.temps_travail.heures_supplementaires` | 2007-01-01 |
 | 57 | Exempt elements of pay | `elements_exoneres` and `indemnite_frais_professionnels` (inputs) | — | 2007-01-01 |
 | 58 | Compulsory social contributions borne by the employee | `cotisations_sociales_obligatoires` (sum of monthly CNSS/AMO contributions, or an explicit override) | — | 2007-01-01 |
 | 56–58 | Gross taxable pay | `salaire_brut_imposable` | — | 2007-01-01 |
-| 59 | Forfaitary professional-expense deduction | `frais_professionnels` | `impot_revenu.frais_professionnels` | 2007-01-01 |
+| 59 | Forfaitary professional-expense deduction | `frais_professionnels` | `impot_revenu.deductions.frais_professionnels` | 2007-01-01 |
 | 58–59 | Net taxable pay (the scale's base) | `salaire_net_imposable` | — | 2007-01-01 |
 | 73-I | Progressive annual scale (art. 73-I and 247-XXXXVII) | `ir_brut` | `impot_revenu.bareme` | 2007-01-01 |
-| 74 | Family-charge deduction | `deduction_charges_famille` | `impot_revenu.deduction_charges_famille` | 2007-01-01 |
-| 74-II | Dependent eligibility: spouse, children in the household or legally taken in, age 21 or 25 in studies, disability waiver, exempt-bracket income ceiling | `conjoint_a_charge`, `enfant_legalement_recueilli`, `enfant_poursuit_etudes`, `enfant_handicape_ir`, `enfant_a_charge_ir`, `nombre_enfants_a_charge_ir`, `nombre_personnes_a_charge` (legacy input override) | `impot_revenu.deduction_charges_famille.age_max_enfant`, `age_max_enfant_etudes` | 2007-01-01 |
+| 74 | Family-charge deduction | `deduction_charges_famille` | `impot_revenu.deductions.charges_famille` | 2007-01-01 |
+| 74-II | Dependent eligibility: spouse, children in the household or legally taken in, age 21 or 25 in studies, disability waiver, exempt-bracket income ceiling | `conjoint_a_charge`, `enfant_legalement_recueilli`, `enfant_poursuit_etudes`, `enfant_handicape_ir`, `enfant_a_charge_ir`, `nombre_enfants_a_charge_ir`, `nombre_personnes_a_charge` (legacy input override) | `impot_revenu.deductions.charges_famille.age_max_enfant`, `age_max_enfant_etudes` | 2007-01-01 |
 | 74 | Net income tax payable | `impot_sur_le_revenu` | — | 2007-01-01 |
 | 56–58 | Monthly gross taxable pay | `salaire_brut_imposable_mensuel` | — | 2007-01-01 |
-| 59 | Monthly professional-expense deduction | `frais_professionnels_mensuel` | `impot_revenu.frais_professionnels` | 2007-01-01 |
+| 59 | Monthly professional-expense deduction | `frais_professionnels_mensuel` | `impot_revenu.deductions.frais_professionnels` | 2007-01-01 |
 | 58–59 | Monthly net taxable pay | `salaire_net_imposable_mensuel` | — | 2007-01-01 |
 | 73-I | Monthly progressive scale | `ir_brut_mensuel` | `impot_revenu.bareme_mensuel` | 2007-01-01 |
-| 74 | Monthly family-charge deduction | `deduction_charges_famille_mensuelle` | `impot_revenu.deduction_charges_famille` | 2007-01-01 |
+| 74 | Monthly family-charge deduction | `deduction_charges_famille_mensuelle` | `impot_revenu.deductions.charges_famille` | 2007-01-01 |
 | 73-I–74 | Monthly withholding | `ir_prelevement_source_mensuel` | — | 2007-01-01 |
 | 241 bis-I | Annual reconciliation and refund of creditable salary and rental withholdings | `impot_revenu_annuel_avant_retenues`, `ir_prelevement_source_annuel`, `retenue_fonciere_imputable`, `total_retenues_ir_imputables`, `credit_retenues_ir`, `remboursement_retenues_ir`, `solde_ir_annuel_apres_retenues` | — | 2007-01-01 (salary); 2025 (rental) |
 | 40-I, 42 bis, 45 bis-II, 73-II-G-8° / 73-II-F-17° | Single-client service surplus withholding (80,000 DH and 30 % in 2023–2026; 100,000 DH and 20 % from 2027) | `chiffre_affaires_services_clients_depassant_seuil`, `nombre_clients_services_depassant_seuil` (inputs), `surplus_services_client_unique`, `retenue_surplus_services_client_unique` | `impot_revenu.regimes_professionnels.services_client_unique` | 2023-01-01 |
 | 56–74 | Monthly net pay | `salaire_net_a_payer` | — | 2007-01-01 |
 | 25 | Global income; foreign income at gross | `revenu_global_imposable`, `revenu_etranger_imposable` | — | 2008-01-01 (foreign) |
-| 28 | Article 28 deductions (donations, housing interest, retirement premiums) | `deductions_revenu_global` | `impot_revenu.deductions_globales` | 2007-01-01 |
-| 61-II, 63, 65 | Property gains (profit, forfait, exemptions, 20 % rate) | `plus_value_immobiliere_imposable`, `impot_plus_value_immobiliere` | `impot_revenu.patrimoine` | 2007-01-01 |
-| 64-II, 64-IV | Rental net income and 20 % liberatory option | `revenu_foncier_net`, `impot_foncier_liberatoire` | `impot_revenu.revenus_categories.revenus_fonciers`, `impot_revenu.deductions_globales` | 2007-01-01 (option 2025-01-01) |
-| 66, 69, 73-II | Capital income and net gains (liberatory rates) | `impot_capitaux_mobiliers`, `impot_capitaux_etrangers` | `impot_revenu.revenus_categories.capitaux_mobiliers`, `impot_revenu.patrimoine` | 2007-01-01 (non-listed 2010; foreign capital 2008) |
-| 160 bis | Rental withholding (10 %/15 %, exemption threshold 40,000 DH in 2025–2026 and 60,000 DH from 2027) applied to aggregate rents | `retenue_fonciere` | `impot_revenu.revenus_categories.revenus_fonciers` | 2025-01-01 |
+| 28 | Article 28 deductions (donations, housing interest, retirement premiums) | `deductions_revenu_global` | `impot_revenu.deductions.globales` | 2007-01-01 |
+| 61-II, 63, 65 | Property gains (profit, forfait, exemptions, 20 % rate) | `plus_value_immobiliere_imposable`, `impot_plus_value_immobiliere` | `impot_revenu.revenus_categoriels.patrimoine` | 2007-01-01 |
+| 64-II, 64-IV | Rental net income and 20 % liberatory option | `revenu_foncier_net`, `impot_foncier_liberatoire` | `impot_revenu.revenus_categoriels.taux_et_seuils.revenus_fonciers`, `impot_revenu.deductions.globales` | 2007-01-01 (option 2025-01-01) |
+| 66, 69, 73-II | Capital income and net gains (liberatory rates) | `impot_capitaux_mobiliers`, `impot_capitaux_etrangers` | `impot_revenu.revenus_categoriels.taux_et_seuils.capitaux_mobiliers`, `impot_revenu.revenus_categoriels.patrimoine` | 2007-01-01 (non-listed 2010; foreign capital 2008) |
+| 160 bis | Rental withholding (10 %/15 %, exemption threshold 40,000 DH in 2025–2026 and 60,000 DH from 2027) applied to aggregate rents | `retenue_fonciere` | `impot_revenu.revenus_categoriels.taux_et_seuils.revenus_fonciers` | 2025-01-01 |
 
 The figures, for reference:
 
@@ -249,18 +249,18 @@ jours pris × assiette / 26 = indemnite_conges_payes      (arts. 238, 249, 250)
 
 | Labour Code article | Provision | Variables | Parameters | From |
 |---|---|---|---|---|
-| 350, 353 | Seniority bonus and its base | `prime_anciennete_legale`, `salaire_de_base` (input) | `code_travail.prime_anciennete` | 2004-07-01 |
+| 350, 353 | Seniority bonus and its base | `prime_anciennete_legale`, `salaire_de_base` (input) | `marche_travail.prime_anciennete` | 2004-07-01 |
 | 351, 352 | Seniority reconstruction from hire date and assimilated periods | `anciennete_annees` (formula or input), `date_embauche`, `periodes_assimilees_anciennete_annees` | — | 2004-07-01 |
-| 52–53, 55–57 | Severance after six months, 96/144/192/240 hours per year, 52-week average approximated by 12 months, article 57 base, statutory minimum floor | `indemnite_licenciement_legale`, `assiette_indemnite_licenciement`, `salaire_moyen_52_semaines`, `licenciement_sans_faute` (inputs) | `code_travail.indemnite_licenciement` | 2004-07-01 |
-| 58 | 100 % severance increase for staff delegates and union representatives during their mandate | `representant_salaries_en_mandat` (input), `indemnite_licenciement_legale` | `code_travail.indemnite_licenciement.majoration_representant_salaires` | 2004-07-01 |
-| 41, 60, 61 | Abusive-dismissal damages (1.5 months per year/fraction, 36-month cap), retirement exclusion, gross-misconduct exclusion | `dommages_interets_licenciement_abusif`, `licenciement_abusif`, `exclusion_article_60`, `droit_pension_vieillesse_art526`, `regime_plus_favorable_art60` | `code_travail.dommages_interets` | 2004-07-01 |
-| 43, 51 ; décret 2-04-469 | Notice indemnity and notice periods (8 days to 3 months) | `indemnite_preavis`, `salarie_cadre`, `preavis_respecte` (inputs) | `code_travail.preavis` | 2005-01-01 |
+| 52–53, 55–57 | Severance after six months, 96/144/192/240 hours per year, 52-week average approximated by 12 months, article 57 base, statutory minimum floor | `indemnite_licenciement_legale`, `assiette_indemnite_licenciement`, `salaire_moyen_52_semaines`, `licenciement_sans_faute` (inputs) | `marche_travail.rupture_contrat.indemnite_licenciement` | 2004-07-01 |
+| 58 | 100 % severance increase for staff delegates and union representatives during their mandate | `representant_salaries_en_mandat` (input), `indemnite_licenciement_legale` | `marche_travail.rupture_contrat.indemnite_licenciement.majoration_representant_salaires` | 2004-07-01 |
+| 41, 60, 61 | Abusive-dismissal damages (1.5 months per year/fraction, 36-month cap), retirement exclusion, gross-misconduct exclusion | `dommages_interets_licenciement_abusif`, `licenciement_abusif`, `exclusion_article_60`, `droit_pension_vieillesse_art526`, `regime_plus_favorable_art60` | `marche_travail.rupture_contrat.dommages_interets` | 2004-07-01 |
+| 43, 51 ; décret 2-04-469 | Notice indemnity and notice periods (8 days to 3 months) | `indemnite_preavis`, `salarie_cadre`, `preavis_respecte` (inputs) | `marche_travail.rupture_contrat.preavis` | 2005-01-01 |
 | 59 | Loss-of-employment allowance (not quantified by the Code; served by the CNSS IPE under loi 03-14) | `eligible_ipe`, `indemnite_perte_emploi_mensuelle` in [`indemnite-perte-emploi.md`](indemnite-perte-emploi.md) | `indemnite_perte_emploi` | 2014-12-01 |
-| 356–358 | SMIG floor, compliance check and part-time prorating | `salaire_conforme_smig`, `heures_travail_mensuelles` | `code_travail.smig` | 2004-07-01 |
-| 356–358 | SMAG floor, compliance check and part-time prorating (daily cash wage, benefits in kind excluded; 26-day monthly reference) | `salaire_conforme_smag`, `secteur_agricole`, `jours_travail_mensuels` | `code_travail.smag` | 2004-07-01 |
-| 196–202 | Overtime increases by band (including agricultural bands), article 202 base, 191 h/208 h divisor | `heures_supplementaires_*`, `taux_horaire_heures_supplementaires`, `majoration_heures_supplementaires`, `remuneration_heures_supplementaires`, `assiette_heures_supplementaires` (input) | `code_travail.heures_supplementaires` | 2004-07-01 |
-| Décret 2-04-570, art. 2 | Annual overtime cap (80 h or 100 h with delegates) enforced on retained hours from 2005-01-01 and reported; no cap enforced before 2005 | `heures_supplementaires_annuelles`, `heures_supplementaires_excedees`, `heures_supplementaires_retenues`, `heures_supplementaires_conformes`, `accord_delegues_heures_supplementaires` (input) | `code_travail.heures_supplementaires` | 2005-01-01 |
-| 231, 232, 238, 249–252, 254 | Paid-leave accrual, five-year increase, 30-day cap, days taken, leave indemnity and end-of-contract balance | `conges_jours_acquis`, `jours_conges_pris`, `jours_conges_pris_annee`, `conges_jours_restants`, `assiette_indemnite_conges_payes`, `indemnite_conges_payes`, `indemnite_conges_payes_solde_contrat`, `fin_contrat`, `date_embauche` and `birth` (inputs) | `code_travail.conge_paye` | 2004-07-01 |
+| 356–358 | SMIG floor, compliance check and part-time prorating | `salaire_conforme_smig`, `heures_travail_mensuelles` | `marche_travail.smig` | 2004-07-01 |
+| 356–358 | SMAG floor, compliance check and part-time prorating (daily cash wage, benefits in kind excluded; 26-day monthly reference) | `salaire_conforme_smag`, `secteur_agricole`, `jours_travail_mensuels` | `marche_travail.smag` | 2004-07-01 |
+| 196–202 | Overtime increases by band (including agricultural bands), article 202 base, 191 h/208 h divisor | `heures_supplementaires_*`, `taux_horaire_heures_supplementaires`, `majoration_heures_supplementaires`, `remuneration_heures_supplementaires`, `assiette_heures_supplementaires` (input) | `marche_travail.temps_travail.heures_supplementaires` | 2004-07-01 |
+| Décret 2-04-570, art. 2 | Annual overtime cap (80 h or 100 h with delegates) enforced on retained hours from 2005-01-01 and reported; no cap enforced before 2005 | `heures_supplementaires_annuelles`, `heures_supplementaires_excedees`, `heures_supplementaires_retenues`, `heures_supplementaires_conformes`, `accord_delegues_heures_supplementaires` (input) | `marche_travail.temps_travail.heures_supplementaires` | 2005-01-01 |
+| 231, 232, 238, 249–252, 254 | Paid-leave accrual, five-year increase, 30-day cap, days taken, leave indemnity and end-of-contract balance | `conges_jours_acquis`, `jours_conges_pris`, `jours_conges_pris_annee`, `conges_jours_restants`, `assiette_indemnite_conges_payes`, `indemnite_conges_payes`, `indemnite_conges_payes_solde_contrat`, `fin_contrat`, `date_embauche` and `birth` (inputs) | `marche_travail.temps_travail.conge_paye` | 2004-07-01 |
 
 The bonus, overtime pay, benefits in kind and the expense allowance are
 included in `salaire_brut_global` unless the caller supplies that variable
@@ -567,7 +567,7 @@ One naming hazard is recorded in the artifact: the 2006 text numbers the TVA
 rate articles 99 (base by prior agreement), 100 (20% normal rate), 101
 (reduced rates) and 102 (specific rates), whereas the 2007 and later editions
 number the same four articles 97, 98, 99 and 100. A 2006 "Article 100" is
-therefore *not* the specific-rate article exposed by `tva.article100`.
+therefore *not* the specific-rate article exposed by `fiscalite_indirecte.tva.article100`.
 
 ```python
 from openfisca_morocco.tva.article101 import (

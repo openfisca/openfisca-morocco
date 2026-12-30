@@ -319,11 +319,15 @@ openfisca_morocco/
 │   ├── tva_article99_catalog.json # quoted Article 99 snapshots, provenance and effective dates
 │   └── tva_lar_2006_article101.json # separate LAR Article 101 snapshot
 ├── parameters/
-│   ├── impot_revenu/           # barème, frais professionnels, charges de famille
-│   ├── prestations_sociales/   # cotisations CNSS, AMO, allocations familiales, ASD
-│   ├── enregistrement/         # registration and conservation duties
+│   ├── impot_revenu/           # barème, deductions (frais professionnels, charges de famille, déductions globales), revenus_categoriels, pensions, regimes_professionnels, cotisation_minimale
 │   ├── impot_societes/         # IS rates and cotisation minimale
-│   └── tva/                    # dated rates 2004-2026, transitional schedules
+│   ├── fiscalite_indirecte/    # tva (dated rates 2004-2026, transitional schedules), accises/TIC, droits_enregistrement (registration and conservation duties), droit_timbre, taxe_assurances
+│   ├── fiscalite_locale/       # patente, taxe d'habitation, taxe professionnelle, taxe de séjour, TUB, taxes indirectes locales
+│   ├── prelevements_sociaux/   # cotisations_sociales (CNSS, AMO, indépendants), autres (taxe de formation professionnelle)
+│   ├── prestations/            # contributives (allocations familiales, IPE, court terme, AMO) et non_contributives (ASD, allocation de rentrée scolaire, enfants placés, prime exceptionnelle)
+│   ├── retraite/               # CNSS and RCAR pensions
+│   ├── marche_travail/         # SMIG, SMAG, prime d'ancienneté, temps_travail, rupture_contrat
+│   └── produits_subventionnes/ # compensation (butane, farine, sucre)
 ├── variables/
 │   ├── caracteristiques_socio_demographiques/
 │   │   └── demographics.py     # birth, age

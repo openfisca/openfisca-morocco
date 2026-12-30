@@ -99,7 +99,7 @@ class deductions_revenu_global(Variable):
             if provided.any():
                 raise ValueError("Article 28 deductions are only modelled from 2007.")
             return person.filled_array(0.0)
-        params = parameters(period).impot_revenu.deductions_globales
+        params = parameters(period).impot_revenu.deductions.globales
         base = person("revenu_global_imposable", period)
 
         logement = min_(
@@ -171,7 +171,7 @@ class impot_foncier_liberatoire(Variable):
                     "earlier rules are not encoded."
                 )
             return person.filled_array(0.0)
-        params = parameters(period).impot_revenu.deductions_globales
+        params = parameters(period).impot_revenu.deductions.globales
         brut = max_(person("revenus_fonciers_bruts", period), 0)
         return where(
             person("option_foncier_liberatoire", period),

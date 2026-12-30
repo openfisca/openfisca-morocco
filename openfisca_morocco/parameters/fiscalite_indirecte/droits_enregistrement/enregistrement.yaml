@@ -1,0 +1,341 @@
+# Droits d'enregistrement et droits de conservation foncière.
+#
+# Sources : Code Général des Impôts (BO n° 5487 bis du 1er janvier 2007),
+# articles 129 à 135, et lois de finances :
+# - n° 38-07 pour 2008 (BO n° 5591 bis), taux applicables au 1er janvier 2008 ;
+# - n° 22-12 pour 2012 (BO n° 6048), taux de 4 % pour les immeubles bâtis et
+#   les terrains nus, actes à compter du 17 mai 2012 ;
+# - n° 115-12 pour 2013 (BO n° 6113 bis), droit fixe de 1 000 DH et seuil de
+#   500 000 DH (date d'effet non confirmée, point à vérifier) ;
+# - n° 73-16 pour 2017 (BO n° 6577 bis), taux de 5 % pour les terrains nus,
+#   actes à compter du 12 juin 2017 (folios imprimés à vérifier) ;
+# - n° 68-17 pour 2018 (BO n° 6633 bis), exonération des apports en numéraire,
+#   taux de 1 % pour les apports en capital et exonérations hôtelières,
+#   applicables au 1er janvier 2018 ;
+# - n° 65-20 pour 2021 (BO n° 6944 bis), taux de 0,5 % pour les apports en
+#   capital, applicable au 1er janvier 2021 ;
+# - n° 50-25 pour 2026 (BO n° 7465 bis), supplément de 2 % pour prix non
+#   acquitté par un moyen traçable, actes à compter du 1er juillet 2026.
+# Décret n° 2-16-375 (BO n° 6484 du 21 juillet 2016) pour la conservation
+# foncière (date d'effet et folios imprimés à vérifier).
+#
+# Taux 2026 : 4 % pour les locaux construits (133-I-F-1°), 5 % pour les
+# terrains nus (133-I-G-1°), 6 % pour les fonds de commerce (133-I-A-1°),
+# 0,5 % pour les apports non exonérés (133-I-H). Les apports en numéraire purs
+# et simples sont exonérés à compter de 2018 par l'article 129-IV-23° ; les
+# constitutions dont le capital souscrit total n'excède pas 500 000 DH et qui
+# comportent un apport non exonéré paient un droit fixe de 1 000 DH (article
+# 135-I-1°) depuis 2013.
+
+
+documentation: |-
+  Droits d'enregistrement (CGI, articles 133 et 135) sur les acquisitions
+  immobilières, la cession de fonds de commerce et la constitution de sociétés,
+  avec le supplément de 2 % pour prix non acquitté par un moyen traçable
+  (article 133-III, à partir du 1er juillet 2026) et les tarifs de conservation
+  foncière (décret 2-16-375). Une opération est modélisée à la fois ; les
+  exonérations propres à certains actes ou acquéreurs ne sont couvertes que
+  lorsqu'elles sont encodées. Les taux et droits sont datés de 2007 à 2026.
+
+description: Droits proportionnels et droits fixes d'enregistrement
+metadata:
+  label_ar: واجبات التسجيل النسبية والثابتة
+
+immeuble_bati:
+  description: >-
+    Taux applicable à l'acquisition de locaux construits, à usage
+    d'habitation, commercial, professionnel ou administratif
+  unit: /1
+  metadata:
+    label_ar: السعر المطبق على اقتناء المحلات المبنية المعدة للسكنى أو للاستعمال التجاري أو المهني أو الإداري
+    reference:
+      2007-01-01:
+        - title: >-
+            Code Général des Impôts, article 133-I-B-3° et 4° — taux de 2,5 %
+            pour les immeubles bâtis et les terrains nus, BO n° 5487 bis du
+            1er janvier 2007, p. 64
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=64
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+            133-I-B (taux de 3 % pour les immeubles bâtis, applicable au
+            1er janvier 2008), p. 1757
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+      2012-05-17:
+        - title: >-
+            Loi de finances n° 22-12 pour 2012, art. 7-I et 7-III-8, BO n° 6048
+            du 17 mai 2012 — article 133-I-F-1° (taux de 4 %, applicable aux
+            actes conclus à compter de la publication au BO), pp. 1996 et 1999
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf#page=10
+  values:
+    2007-01-01:
+      value: 0.025
+    2008-01-01:
+      value: 0.03
+    2012-05-17:
+      value: 0.04
+
+terrain_nu:
+  description: Taux applicable à l'acquisition de terrains nus ou de constructions destinées à être démolies
+  unit: /1
+  metadata:
+    label_ar: السعر المطبق على اقتناء الأراضي العارية أو البنايات المعدة للهدم
+    reference:
+      2007-01-01:
+        - title: >-
+            Code Général des Impôts, article 133-I-B-3° et 4° — taux de 2,5 %
+            pour les terrains nus, BO n° 5487 bis du 1er janvier 2007, p. 64
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=64
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+            133-I-B (taux de 3 % pour les terrains nus, applicable au
+            1er janvier 2008), p. 1757
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+      2012-05-17:
+        - title: >-
+            Loi de finances n° 22-12 pour 2012, art. 7-I et 7-III-8, BO n° 6048
+            du 17 mai 2012 — article 133-I-F-2° (taux de 4 % pour les terrains
+            nus réservés à la construction ou au lotissement, art. 134-I),
+            pp. 1996 et 1999
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf#page=10
+      2017-06-12:
+        - title: >-
+            Loi de finances n° 73-16 pour 2017, art. 6-I et 6-V-15, BO n° 6577
+            bis du 12 juin 2017 — abrogation de l'art. 133-I-F-2° et création
+            de l'art. 133-I-G (taux de 5 % applicable aux actes conclus à
+            compter de la publication au BO), pp. 693 et 713 — folios
+            imprimés à vérifier (point à vérifier)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6577-bis_Fr.pdf#page=21
+  values:
+    2007-01-01:
+      value: 0.025
+    2008-01-01:
+      value: 0.03
+    2012-05-17:
+      value: 0.04
+    2017-06-12:
+      value: 0.05
+
+fonds_commerce:
+  description: Taux applicable à la cession d'un fonds de commerce ou d'une clientèle
+  unit: /1
+  metadata:
+    label_ar: السعر المطبق على تفويت أصل تجاري أو زبناء
+    reference:
+      2007-01-01:
+        - title: >-
+            Code Général des Impôts, article 133-I-A-1° — taux de 5 % pour les
+            fonds de commerce, BO n° 5487 bis du 1er janvier 2007, p. 63
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=63
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article 133-I-A
+            (taux de 6 %, applicable au 1er janvier 2008), p. 1757
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+  values:
+    2007-01-01:
+      value: 0.05
+    2008-01-01:
+      value: 0.06
+
+marchandises_stock:
+  description: >-
+    Taux applicable aux marchandises en stock cédées avec un fonds de
+    commerce, lorsqu'elles font l'objet d'un inventaire détaillé et d'une
+    estimation séparée (CGI art. 133-I-C-10°)
+  unit: /1
+  metadata:
+    label_ar: السعر المطبق على البضائع المخزنة المفوتة مع أصل تجاري عندما تكون موضوع جرد مفصل وتقدير مستقل (المدونة العامة للضرائب، المادة 133-I-C-10°)
+    reference:
+      2007-01-01:
+        - title: >-
+            Code Général des Impôts, article 133-I-C-10° — taux de 1 % pour
+            les marchandises en stock, BO n° 5487 bis du 1er janvier 2007,
+            p. 64
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=64
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+            133-I-C-10° (taux de 1,5 %, applicable au 1er janvier 2008),
+            p. 1757
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+  values:
+    2007-01-01:
+      value: 0.01
+    2008-01-01:
+      value: 0.015
+
+biens_meubles:
+  description: >-
+    Taux applicable aux biens meubles (part du passif affectant les apports
+    correspondant à des biens meubles, CGI art. 133-I-H)
+  unit: /1
+  metadata:
+    label_ar: السعر المطبق على الأموال المنقولة (جزء الخصوم المتعلق بالحصص المقابلة للأموال المنقولة، المدونة العامة للضرائب، المادة 133-I-H)
+    reference:
+      2007-01-01:
+        - title: >-
+            Code Général des Impôts, article 133-I-B-5° — taux de 2,5 % pour
+            les biens meubles, BO n° 5487 bis du 1er janvier 2007, p. 64
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=64
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+            133-I-B-5° (taux de 3 %, applicable au 1er janvier 2008), p. 1757
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+  values:
+    2007-01-01:
+      value: 0.025
+    2008-01-01:
+      value: 0.03
+
+constitution_societe:
+  description: >-
+    Taux applicable aux apports en capital lors d'une constitution ou d'une
+    augmentation de capital ; minimum de perception de 1 000 DH (art. 133-II)
+  unit: /1
+  metadata:
+    label_ar: السعر المطبق على الحصص في رأس المال عند تأسيس الشركات أو الزيادة في رأس مالها؛ الحد الأدنى للاستخلاص 1000 درهم (المادة 133-II)
+    reference:
+      2007-01-01:
+        - title: >-
+            Code Général des Impôts, article 133-I-D-8° — taux de 0,5 % pour
+            les apports en capital, BO n° 5487 bis du 1er janvier 2007, p. 65
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+            133-I-D-8° (taux de 1,5 %, applicable au 1er janvier 2008),
+            p. 1757
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+      2018-01-01:
+        - title: >-
+            Loi de finances n° 68-17 pour 2018, BO n° 6633 bis du 28 décembre
+            2017 — articles 129-IV-23°, 133-I-D-10° et 133-I-H (taux de 1 %
+            pour les apports en capital et exonération des apports en
+            numéraire, applicables au 1er janvier 2018), pages PDF 17 à 19 et
+            entrée en vigueur page PDF 33 — folios imprimés à vérifier
+            (point à vérifier)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_Fr.pdf#page=17
+      2021-01-01:
+        - title: >-
+            Loi de finances n° 65-20 pour 2021, BO n° 6944 bis du 18 décembre
+            2020 — article 133-I-H (taux de 0,5 %, sous réserve de l'article
+            129-IV-23°, applicable au 1er janvier 2021), p. 2051
+          href: https://www.sgg.gov.ma/BO/bo_fr/2020/BO_6944-bis_Fr.pdf#page=27
+  values:
+    2007-01-01:
+      value: 0.005
+    2008-01-01:
+      value: 0.015
+    2018-01-01:
+      value: 0.01
+    2021-01-01:
+      value: 0.005
+
+droit_fixe_constitution:
+  description: >-
+    Droit fixe applicable lorsque le capital souscrit total (apports en
+    numéraire et apports non exonérés) n'excède pas 500 000 DH et qu'un
+    apport non exonéré est présent (article 135-I-1°) ; à partir de 2013
+  unit: currency-MAD
+  metadata:
+    label_ar: الواجب الثابت المطبق عندما لا يتجاوز مجموع رأس المال المكتتب (الحصص النقدية والحصص غير المعفاة) 500 000 درهم وتوجد حصة غير معفاة (المادة 135-I-1°)؛ ابتداء من 2013
+    reference:
+      2013-01-01:
+        - title: >-
+            Loi de finances n° 115-12 pour 2013, BO n° 6113 bis — droit fixe de
+            1 000 DH pour un capital souscrit total ≤ 500 000 DH (CGI, article
+            135-I-1°), p. 3028 — date d'entrée en vigueur non confirmée
+            (point à vérifier) ; date du 1er janvier 2013 retenue comme choix
+            de modélisation
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_Fr.pdf#page=66
+  values:
+    2013-01-01:
+      value: 1000.0
+
+seuil_droit_fixe_constitution:
+  description: Seuil de capital souscrit total sous lequel le droit fixe de constitution s'applique
+  unit: currency-MAD
+  metadata:
+    label_ar: عتبة رأس المال المكتتب الإجمالي التي يطبق دونها الواجب الثابت للتأسيس
+    reference:
+      2013-01-01:
+        - title: >-
+            Loi de finances n° 115-12 pour 2013, BO n° 6113 bis — seuil de
+            500 000 DH de capital souscrit total (CGI, article 135-I-1°),
+            p. 3028 — date d'entrée en vigueur non confirmée (point à
+            vérifier) ; date du 1er janvier 2013 retenue comme choix de
+            modélisation
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_Fr.pdf#page=66
+  values:
+    2013-01-01:
+      value: 500000.0
+
+minimum_constitution:
+  description: >-
+    Minimum de perception de 1 000 DH pour les actes de constitution et
+    d'augmentation de capital (article 133-II)
+  unit: currency-MAD
+  metadata:
+    label_ar: الحد الأدنى للاستخلاص البالغ 1000 درهم بالنسبة لعقود تأسيس الشركات والزيادة في رأس مالها (المادة 133-II)
+    reference:
+      2007-01-01:
+        - title: Code Général des Impôts, article 133-II — minimum de 1 000 DH pour les actes de constitution, BO n° 5487 bis du 1er janvier 2007, p. 65
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
+  values:
+    2007-01-01:
+      value: 1000.0
+
+minimum_proportionnel:
+  description: >-
+    Minimum de perception des droits proportionnels (article 133-II), porté
+    à 1 000 DH pour les actes de constitution et d'augmentation de capital
+  unit: currency-MAD
+  metadata:
+    label_ar: الحد الأدنى لاستخلاص الواجبات النسبية (المادة 133-II)، المرفوع إلى 1000 درهم بالنسبة لعقود تأسيس الشركات والزيادة في رأس مالها
+    reference:
+      2007-01-01:
+        - title: Code Général des Impôts, article 133-II — minimum de 100 DH, BO n° 5487 bis du 1er janvier 2007, p. 65
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
+  values:
+    2007-01-01:
+      value: 100.0
+
+supplement_non_tracable:
+  description: >-
+    Droit supplémentaire de 2 % applicable aux actes à compter du 1er juillet
+    2026 lorsque le prix n'est pas acquitté par un moyen traçable (article
+    133-III) ; pour les immeubles, seul le prix supérieur à 300 000 DH est
+    concerné, le fonds de commerce n'ayant pas de seuil
+  unit: /1
+  metadata:
+    label_ar: واجب إضافي بنسبة 2 % يطبق على العقود ابتداء من فاتح يوليوز 2026 عندما لا يؤدى الثمن بوسيلة قابلة للتتبع (المادة 133-III)؛ بالنسبة للعقارات لا يشمل إلا الثمن الذي يفوق 300 000 درهم، ولا حد بالنسبة للأصل التجاري
+    reference:
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-25 pour 2026, BO n° 7465 bis — supplément de
+            2 % applicable aux actes à compter du 1er juillet 2026 (CGI, article
+            133-III), p. 3836
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=28
+  values:
+    # The rate is stored from the 2026 annual anchor; the act-date gate in
+    # `_droits_enregistrement` applies it only to acts from 2026-07-01.
+    2026-01-01:
+      value: 0.02
+
+seuil_non_tracable:
+  description: Seuil de prix des immeubles au-delà duquel le supplément de l'article 133-III s'applique (sans seuil pour un fonds de commerce)
+  unit: currency-MAD
+  metadata:
+    label_ar: عتبة ثمن العقارات التي يطبق فوقها الواجب الإضافي المنصوص عليه في المادة 133-III (دون عتبة بالنسبة للأصل التجاري)
+    reference:
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-25 pour 2026, BO n° 7465 bis — seuil de
+            300 000 DH pour les immeubles (CGI, article 133-III), p. 3836
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=28
+  values:
+    2026-01-01:
+      value: 300000.0

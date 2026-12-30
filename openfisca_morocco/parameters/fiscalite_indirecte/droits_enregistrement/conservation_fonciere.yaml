@@ -1,0 +1,69 @@
+description: Droits de conservation foncière (Décret n° 2-16-375)
+metadata:
+  label_ar: وجيبات المحافظة العقارية (المرسوم رقم 2-16-375)
+
+taux:
+  description: Droit ad valorem applicable à l'inscription d'un droit réel
+  unit: /1
+  metadata:
+    label_ar: الوجيبة بحسب القيمة المطبقة على تقييد حق عيني
+    reference:
+      2016-07-21:
+        - title: >-
+            Décret n° 2-16-375, chapitre II-A — droit ad valorem de 1,5 %,
+            BO n° 6484 du 21 juillet 2016, p. 1223 — date d'effet et folio
+            imprimé à vérifier (point à vérifier)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
+  values:
+    2016-07-21:
+      value: 0.015
+
+droit_fixe:
+  description: Droit fixe par propriété pour l'inscription d'un droit réel
+  unit: currency-MAD
+  metadata:
+    label_ar: الوجيبة الثابتة عن كل عقار بالنسبة لتقييد حق عيني
+    reference:
+      2016-07-21:
+        - title: >-
+            Décret n° 2-16-375, chapitre II-A — droit fixe de 100 DH,
+            BO n° 6484 du 21 juillet 2016, p. 1223 — date d'effet et folio
+            imprimé à vérifier (point à vérifier)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
+  values:
+    2016-07-21:
+      value: 100.0
+
+minimum:
+  description: Minimum de perception de l'inscription (hors certificat)
+  unit: currency-MAD
+  metadata:
+    label_ar: الحد الأدنى للاستخلاص عن التقييد (باستثناء الشهادة)
+    reference:
+      2016-07-21:
+        - title: >-
+            Décret n° 2-16-375, chapitre II-A — minimum de 500 DH,
+            BO n° 6484 du 21 juillet 2016, p. 1223 — date d'effet et folio
+            imprimé à vérifier (point à vérifier)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
+  values:
+    2016-07-21:
+      value: 500.0
+
+certificat:
+  description: >-
+    Droit fixe du certificat de propriété, formalité distincte et optionnelle
+    (chapitre IV-H-1)
+  unit: currency-MAD
+  metadata:
+    label_ar: الوجيبة الثابتة لشهادة الملكية، إجراء مستقل واختياري (الفصل IV-H-1)
+    reference:
+      2016-07-21:
+        - title: >-
+            Décret n° 2-16-375, chapitre IV-H-1 — certificat de 100 DH,
+            BO n° 6484 du 21 juillet 2016, p. 1225 — date d'effet et folio
+            imprimé à vérifier (point à vérifier)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=47
+  values:
+    2016-07-21:
+      value: 100.0

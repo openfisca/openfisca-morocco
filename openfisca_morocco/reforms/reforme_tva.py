@@ -10,7 +10,7 @@ from openfisca_core.reforms import Reform
 
 
 def modifier_taux_normal(parameters):
-    taux = parameters.tva.taux.normal.taux
+    taux = parameters.fiscalite_indirecte.tva.taux.normal.taux
     # Keep the 2004-2024 history and add the 2025 rate after it.
     history = [value for value in taux.values_list if value.instant_str < "2025-01-01"]
     # values_list is in reverse chronological order.

@@ -662,12 +662,18 @@ def test_property_gain_annual_threshold_history():
             0
         ] == pytest.approx(8_500)
 
-    assert SYSTEM.parameters(
-        "2012-05-16"
-    ).impot_revenu.patrimoine.seuil_exoneration_cessions == pytest.approx(60_000)
-    assert SYSTEM.parameters(
-        "2012-05-17"
-    ).impot_revenu.patrimoine.seuil_exoneration_cessions == pytest.approx(140_000)
+    assert (
+        SYSTEM.parameters(
+            "2012-05-16"
+        ).impot_revenu.revenus_categoriels.patrimoine.seuil_exoneration_cessions
+        == pytest.approx(60_000)
+    )
+    assert (
+        SYSTEM.parameters(
+            "2012-05-17"
+        ).impot_revenu.revenus_categoriels.patrimoine.seuil_exoneration_cessions
+        == pytest.approx(140_000)
+    )
 
     for year in ("2013", "2018", "2025", "2026"):
         exempt = simulate(

@@ -180,8 +180,8 @@ class salaire_reference_ipe(Variable):
     def formula(person, period, parameters):
         if _guard_vigueur(person, period):
             return person.filled_array(0.0)
-        params = parameters(period).prestations_sociales.indemnite_perte_emploi
-        smig = parameters(period).code_travail.smig.smig_mensuel
+        params = parameters(period).prestations.contributives.indemnite_perte_emploi
+        smig = parameters(period).marche_travail.smig.smig_mensuel
         salaire_moyen = max_(person("salaire_moyen_ipe_36_mois", period), 0)
         return min_(salaire_moyen * params.taux_remplacement, smig)
 
@@ -196,7 +196,7 @@ class eligible_ipe(Variable):
     def formula(person, period, parameters):
         if _guard_vigueur(person, period):
             return person.filled_array(False)
-        params = parameters(period).prestations_sociales.indemnite_perte_emploi
+        params = parameters(period).prestations.contributives.indemnite_perte_emploi
         mois_depuis_perte = _mois_depuis_perte(person, period)
         return (
             person("perte_emploi_involontaire", period)
@@ -227,7 +227,7 @@ class mois_restants_ipe(Variable):
     def formula(person, period, parameters):
         if _guard_vigueur(person, period):
             return person.filled_array(0)
-        params = parameters(period).prestations_sociales.indemnite_perte_emploi
+        params = parameters(period).prestations.contributives.indemnite_perte_emploi
         mois_depuis_perte = _mois_depuis_perte(person, period)
         return where(
             person("eligible_ipe", period),

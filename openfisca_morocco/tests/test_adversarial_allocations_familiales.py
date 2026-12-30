@@ -424,7 +424,7 @@ def test_temporal_boundary_prior_to_decree():
     1963-11-29 the parameters are absent; before 1979 the simulation raises
     ParameterNotFoundError; in 2008-06 it uses 500 DH."""
     cnss = lambda period: (
-        TBS.parameters(period).prestations_sociales.allocations_familiales.cnss
+        TBS.parameters(period).prestations.contributives.allocations_familiales.cnss
     )
     with pytest.raises(ParameterNotFoundError):
         _ = cnss("1963-11-28").montant_enfants_1_a_3
@@ -443,7 +443,7 @@ def test_temporal_boundary_prior_to_decree():
     with pytest.raises(ParameterNotFoundError):
         _ = TBS.parameters(
             "2008-06"
-        ).prestations_sociales.allocations_familiales.cnss.part_smig_minimale
+        ).prestations.contributives.allocations_familiales.cnss.part_smig_minimale
 
     def build(period):
         return SimulationBuilder().build_from_dict(

@@ -37,7 +37,7 @@
 #   vieillesse (600 à 1 000 DH) et minimum de 1 000 DH (art. 2).
 #
 # Le plafond de l'assiette de cotisation (6 000 DH par mois) est encodé dans
-# prestations_sociales/cotisations/cnss.yaml à compter du 1er avril 2002.
+# prelevements_sociaux/cotisations_sociales/cnss.yaml à compter du 1er avril 2002.
 # Il n'est pas appliqué automatiquement à `salaire_moyen_reference_retraite`,
 # que l'appelant fournit déjà plafonné ; l'historique du plafond avant le
 # 1er avril 2002 reste un point à vérifier.

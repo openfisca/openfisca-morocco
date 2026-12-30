@@ -71,7 +71,7 @@ class prime_exceptionnelle_asd(Variable):
     def formula_2023_12_01(household, period, parameters):
         params = parameters(
             period
-        ).prestations_sociales.aide_sociale_directe.prime_exceptionnelle
+        ).prestations.non_contributives.aide_sociale_directe.prime_exceptionnelle
         remaining = household("mois_restants_prime_exceptionnelle", period)
         reference_amount = household("montant_asd_avant_perte", period)
         in_window = (remaining > 0) & (remaining <= params.mois_max)

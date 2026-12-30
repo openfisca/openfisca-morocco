@@ -35,7 +35,9 @@ def tbs():
 
 
 def test_family_allowance_grid_parameters(tbs):
-    params = tbs.parameters("2025-01").prestations_sociales.allocations_familiales.cnss
+    params = tbs.parameters(
+        "2025-01"
+    ).prestations.contributives.allocations_familiales.cnss
     assert params.plafond_enfants == 6
     assert params.montant_enfants_1_a_3 == 300.0
     assert params.montant_enfants_4_a_6 == 100.0
@@ -419,8 +421,8 @@ def test_child_born_on_last_day_of_month_eligible(tbs):
 def test_wage_condition_threshold_and_108_day_input(tbs):
     part = tbs.parameters(
         "2025-01"
-    ).prestations_sociales.allocations_familiales.cnss.part_smig_minimale
-    smig = tbs.parameters("2025-01").code_travail.smig.smig_mensuel
+    ).prestations.contributives.allocations_familiales.cnss.part_smig_minimale
+    smig = tbs.parameters("2025-01").marche_travail.smig.smig_mensuel
     threshold = float(part * smig)
 
     def allowance(salaire, jours=True):
@@ -465,7 +467,9 @@ def test_wage_condition_threshold_and_108_day_input(tbs):
     ],
 )
 def test_family_allowance_amounts_history(tbs, period, rangs_1_a_3, rangs_4_a_6):
-    params = tbs.parameters(period).prestations_sociales.allocations_familiales.cnss
+    params = tbs.parameters(
+        period
+    ).prestations.contributives.allocations_familiales.cnss
     assert params.montant_enfants_1_a_3 == rangs_1_a_3
     assert params.montant_enfants_4_a_6 == rangs_4_a_6
 
@@ -475,11 +479,11 @@ def test_agricultural_wage_condition_uses_60_percent_smag(tbs):
     # April 2026: SMAG = 97.44 * 26 = 2,533.44 -> 60% = 1,520.064 DH
     # (vs non-agricultural SMIG = 3,422.72 -> 60% = 2,053.632 DH).
     smag_threshold_apr = float(
-        0.6 * tbs.parameters("2026-04").code_travail.smag.smag_mensuel
+        0.6 * tbs.parameters("2026-04").marche_travail.smag.smag_mensuel
     )
     # March 2026 still uses April 2025 SMAG (93.00 * 26 = 2,418.00 -> 60% = 1,450.80 DH).
     smag_threshold_mar = float(
-        0.6 * tbs.parameters("2026-03").code_travail.smag.smag_mensuel
+        0.6 * tbs.parameters("2026-03").marche_travail.smag.smag_mensuel
     )
     assert smag_threshold_mar == pytest.approx(1450.80, abs=0.01)
     assert smag_threshold_apr == pytest.approx(1520.064, abs=0.01)
@@ -562,7 +566,7 @@ def test_family_allowance_fixed_wage_condition_before_2008(tbs, period, seuil):
     montant = float(
         tbs.parameters(
             period
-        ).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3
+        ).prestations.contributives.allocations_familiales.cnss.montant_enfants_1_a_3
     )
     assert allowance(seuil) == montant
     assert allowance(seuil - 0.01) == 0.0
@@ -937,8 +941,8 @@ def test_seasonal_salary_2002_to_2008(tbs, period, inputs, expected):
 
 
 def test_seasonal_salary_2008_thresholds_sector_and_fallback(tbs):
-    smig = float(tbs.parameters("2008-07").code_travail.smig.smig_mensuel)
-    smag = float(tbs.parameters("2008-07").code_travail.smag.smag_mensuel)
+    smig = float(tbs.parameters("2008-07").marche_travail.smig.smig_mensuel)
+    smag = float(tbs.parameters("2008-07").marche_travail.smag.smag_mensuel)
     seuil_smig = 0.6 * smig
     seuil_smag = 0.6 * smag
     assert seuil_smag < seuil_smig

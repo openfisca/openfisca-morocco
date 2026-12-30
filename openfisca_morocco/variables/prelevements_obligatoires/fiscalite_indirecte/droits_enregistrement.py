@@ -207,8 +207,10 @@ def _parametres_conservation(parameters, period):
     if period.start.year == DEBUT_CONSERVATION_FONCIERE:
         return parameters(
             f"{DEBUT_CONSERVATION_FONCIERE}-07-21"
-        ).enregistrement.droits.conservation_fonciere
-    return parameters(period).enregistrement.droits.conservation_fonciere
+        ).fiscalite_indirecte.droits_enregistrement.conservation_fonciere
+    return parameters(
+        period
+    ).fiscalite_indirecte.droits_enregistrement.conservation_fonciere
 
 
 def _droits_enregistrement(
@@ -354,7 +356,7 @@ def _acquisition_renseignee(entity, period, societe, suffixe=""):
 
 def _droits_acquisition_entite(entity, period, parameters, societe, suffixe=""):
     noms = _noms_acquisition(societe, suffixe)
-    params = parameters(period).enregistrement.droits.enregistrement
+    params = parameters(period).fiscalite_indirecte.droits_enregistrement.enregistrement
     nature = entity(noms["nature"], period)
     motif = entity(noms["motif"], period)
     _verifier_exonerations_datees(
@@ -1176,7 +1178,9 @@ class droits_enregistrement_constitution_societe(Variable):
             if provided.any():
                 raise ValueError("Registration duties are only modelled from 2007.")
             return company.filled_array(0.0)
-        params = parameters(period).enregistrement.droits.enregistrement
+        params = parameters(
+            period
+        ).fiscalite_indirecte.droits_enregistrement.enregistrement
         total = company("apport_capital_total", period)
         assiette = company("assiette_apport_capital", period)
         motif = company("motif_exoneration_enregistrement_societe", period)

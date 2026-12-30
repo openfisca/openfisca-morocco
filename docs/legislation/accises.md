@@ -1,12 +1,12 @@
 # Excise duties (TIC) and price compensation
 
-This page describes what the `accises.tic` parameters model, what they do
+This page describes what the `fiscalite_indirecte.accises.tic` parameters model, what they do
 not, and why household incidence of these taxes cannot be computed from the
 package alone.
 
 ## What is modelled
 
-The `accises.tic` parameter tree encodes quotités of the *taxe intérieure de
+The `fiscalite_indirecte.accises.tic` parameter tree encodes quotités of the *taxe intérieure de
 consommation* (TIC, dahir portant loi n° 1-77-340 of 9 October 1977, article 9)
 read in an official finance law. Every entry carries its unit of perception,
 its effective date, and the Bulletin Officiel reference that prints it.
@@ -75,7 +75,7 @@ decree, and leaves the rest out:
 ## Price compensation
 
 Price compensation for butane, sugar and flour is a State transfer to
-distributors and producers, not a tax rate. The `accises.compensation` tree
+distributors and producers, not a tax rate. The `produits_subventionnes.compensation` tree
 encodes the values published by the Cour des comptes in its 2014 thematic
 report *Le système de compensation au Maroc* (which cites the Caisse de
 compensation for the underlying figures):

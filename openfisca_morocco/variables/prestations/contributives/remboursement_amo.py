@@ -109,7 +109,7 @@ class taux_remboursement_amo(Variable):
         eligible = person("eligible_remboursement_amo", period)
         ald = person("affection_longue_duree", period)
         public = person("etablissement_sante_public", period)
-        p = parameters(period).prestations_sociales.remboursement_amo
+        p = parameters(period).prestations.contributives.remboursement_amo
 
         taux = where(ald & public, p.taux_ald_hopital_public, p.taux_standard)
         return where(eligible, taux, 0.0)

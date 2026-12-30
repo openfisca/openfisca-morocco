@@ -21,7 +21,7 @@ documentation: |-
   cadres et assimilés (1, 2 ou 3 mois selon l'ancienneté) et employés et
   ouvriers (8 jours, 1 mois ou 2 mois). Les montants en mois sont exprimés en
   mois de salaire ; les 8 jours sont rapportés au mois de 26 jours ouvrables de
-  l'article 238 du Code du travail (`code_travail.conge_paye.jours_mensuels`).
+  l'article 238 du Code du travail (`marche_travail.temps_travail.conge_paye.jours_mensuels`).
 cadre_moins_1_an:
   description: Préavis des cadres et assimilés ayant moins d'un an d'ancienneté
   unit: month

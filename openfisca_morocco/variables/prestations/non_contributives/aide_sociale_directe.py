@@ -257,7 +257,7 @@ class aide_sociale_directe(Variable):
     reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23; Décrets 2-23-1067 et 2-23-1068
 
     def formula_2023_12_01(household, period, parameters):
-        params = parameters(period).prestations_sociales.aide_sociale_directe
+        params = parameters(period).prestations.non_contributives.aide_sociale_directe
         score = household("score_rsu", period)
         admin_ok = household("conditions_administratives_asd_remplies", period)
         excluded = household("exclu_asd_article_7", period)

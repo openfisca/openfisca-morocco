@@ -22,11 +22,11 @@ DEBUT_BAREME_IR = 2007
 
 DEBUT_FRAIS_PROFESSIONNELS = 2007
 """First year of the article 59 forfait
-(``impot_revenu.frais_professionnels.taux_2010_2022``)."""
+(``impot_revenu.deductions.frais_professionnels.taux_2010_2022``)."""
 
 DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES = 2023
 """First year of the two article 59 rates by remuneration level
-(``impot_revenu.frais_professionnels.taux_basse_remuneration``)."""
+(``impot_revenu.deductions.frais_professionnels.taux_basse_remuneration``)."""
 
 DEBUT_RETENUE_MENSUELLE = 2007
 """First year of monthly IR withholding (``impot_revenu.bareme_mensuel``).
@@ -37,41 +37,41 @@ target scales."""
 
 DEBUT_REVENUS_FONCIERS = 2007
 """First year of the net rental income abatement
-(``impot_revenu.revenus_categories.revenus_fonciers.abattement``). The 2019
+(``impot_revenu.revenus_categoriels.taux_et_seuils.revenus_fonciers.abattement``). The 2019
 rates and the 2025 withholding/option parameters are later leaves of the same
 node."""
 
 DEBUT_RETENUE_FONCIERE = 2025
 """First year of the article 160 bis withholding threshold
-(``impot_revenu.revenus_categories.revenus_fonciers.seuil_exoneration_retenue``).
+(``impot_revenu.revenus_categoriels.taux_et_seuils.revenus_fonciers.seuil_exoneration_retenue``).
 No pre-2025 threshold is encoded, so a pre-2025 rental input raises when the
 withholding itself is requested."""
 
 DEBUT_OPTION_FONCIER_LIBERATOIRE = 2025
 """First year of the optional 20 % rental tax
-(``impot_revenu.deductions_globales.taux_foncier_liberatoire``)."""
+(``impot_revenu.deductions.globales.taux_foncier_liberatoire``)."""
 
 DEBUT_CAPITAUX_MOBILIERS = 2007
 """First year of the capital income rules
-(``impot_revenu.revenus_categories.capitaux_mobiliers.taux_interets``).
+(``impot_revenu.revenus_categoriels.taux_et_seuils.capitaux_mobiliers.taux_interets``).
 Dividends, interest and listed-securities gains start in 2007; the non-listed
 securities rate starts in 2010
 (``DEBUT_PLUS_VALUES_NON_COTEES``)."""
 
 DEBUT_PLUS_VALUES_NON_COTEES = 2010
 """First year of the non-listed securities gains rate
-(``impot_revenu.revenus_categories.capitaux_mobiliers.taux_plus_values_non_cotees``);
+(``impot_revenu.revenus_categoriels.taux_et_seuils.capitaux_mobiliers.taux_plus_values_non_cotees``);
 the pre-2010 rate is unverified and not encoded."""
 
 DEBUT_PROFITS_CAPITAUX_ETRANGERS = 2008
 """First year of the foreign capital profits rate
-(``impot_revenu.patrimoine.taux_profits_capitaux_etrangers``). The
+(``impot_revenu.revenus_categoriels.patrimoine.taux_profits_capitaux_etrangers``). The
 2008-01-01 date is a modelling choice because the entry-into-force article of
 LF 38-07 was not re-read."""
 
 DEBUT_REVENUS_CAPITAUX_ETRANGERS = 2008
 """First year of the foreign capital income rate
-(``impot_revenu.patrimoine.taux_revenus_capitaux_etrangers``): 30 % under
+(``impot_revenu.revenus_categoriels.patrimoine.taux_revenus_capitaux_etrangers``): 30 % under
 LF 38-07 art. 73-II-G-6° (the 2008-01-01 date is a modelling choice because
 the entry-into-force article was not re-read), 15 % from 1 January 2011
 under LF 43-10 art. 7."""
@@ -83,11 +83,11 @@ modelling choice because the 2007 foreign-income schedule was not verified."""
 
 DEBUT_DEDUCTIONS_GLOBALES = 2007
 """First year of the article 28 deductions
-(``impot_revenu.deductions_globales.taux_plafond_logement``)."""
+(``impot_revenu.deductions.globales.taux_plafond_logement``)."""
 
 DEBUT_PATRIMOINE = 2007
 """First year of the property gains rules and the foreign capital income node
-(``impot_revenu.patrimoine``). Foreign capital income and profits start in
+(``impot_revenu.revenus_categoriels.patrimoine``). Foreign capital income and profits start in
 2008 (later leaves of the node)."""
 
 DEBUT_IMPOSITION_PENSIONS = 2007
@@ -178,17 +178,17 @@ LF 50-22 pour 2023, 80 000 DH / 30 %; LF 60-26 pour 2027, 100 000 DH / 20 %)."""
 
 DEBUT_COTISATIONS_INDEPENDANTS = 2019
 """First year of the independent workers' AMO and pension contributions
-(``prestations_sociales.cotisations.independants.amo.taux_forfaitaire``)."""
+(``prelevements_sociaux.cotisations_sociales.independants.amo.taux_forfaitaire``)."""
 
 DEBUT_RETRAITE_DROITS_INDEPENDANTS = 2022
 """First year of the independent workers' pension rights coefficient
-(``prestations_sociales.cotisations.independants.retraite.coefficient_droits``)."""
+(``prelevements_sociaux.cotisations_sociales.independants.retraite.coefficient_droits``)."""
 
 # --- Enregistrement et transmissions ----------------------------------------
 
 DEBUT_ENREGISTREMENT = 2007
 """First year of the registration duties pipeline
-(``enregistrement.droits.enregistrement.constitution_societe``), with the
+(``fiscalite_indirecte.droits_enregistrement.enregistrement.constitution_societe``), with the
 BO-verified rate history: CGI 2007 (BO n° 5487 bis), LF n° 38-07 for 2008
 (BO n° 5591 bis), LF n° 22-12 for 2012 (BO n° 6048), LF n° 115-12 for 2013
 (BO n° 6113 bis; entry into force not confirmed, point à vérifier), LF n° 73-16
@@ -198,14 +198,14 @@ on 1 July 2026 (LF n° 50-25, BO n° 7465 bis)."""
 
 DEBUT_CONSERVATION_FONCIERE = 2016
 """First year of the land-conservation tariff
-(``enregistrement.droits.conservation_fonciere.taux``, Décret n° 2-16-375,
+(``fiscalite_indirecte.droits_enregistrement.conservation_fonciere.taux``, Décret n° 2-16-375,
 BO n° 6484, published on 21 July 2016; entry-into-force date and printed folio
 remain a point à vérifier). The annual model anchors the first year to 2016 and
 reads the tariff at its 21 July 2016 publication date."""
 
 DEBUT_DROIT_FIXE_CONSTITUTION = 2013
 """First year of the 1,000 DH fixed duty and 500,000 DH threshold for company
-formations (``enregistrement.droits.enregistrement.droit_fixe_constitution``,
+formations (``fiscalite_indirecte.droits_enregistrement.enregistrement.droit_fixe_constitution``,
 LF n° 115-12, BO n° 6113 bis). Its entry-into-force date is not confirmed
 (point à vérifier); 2013-01-01 is the modelling date retained here. Before 2013
 the proportional capital rate applies with the 1,000 DH minimum."""
@@ -224,53 +224,53 @@ back-projected silently."""
 
 DEBUT_TRANSMISSIONS_GRATUITES = 2026
 """First year of the gift and succession duties
-(``enregistrement.transmissions_gratuites``)."""
+(``fiscalite_indirecte.droits_enregistrement.transmissions_gratuites``)."""
 
 # --- Code du travail --------------------------------------------------------
 
 DEBUT_CODE_TRAVAIL = (2004, 7)
 """First month of the Code du travail and of the SMIG/SMAG series
-(``code_travail.smig`` and ``code_travail.smag``): the code entered into force
+(``marche_travail.smig`` and ``marche_travail.smag``): the code entered into force
 in June 2004 (article 589) and July 2004 is the first full month."""
 
 DEBUT_PREAVIS = (2005, 1)
 """First month of the notice-period schedule
-(``code_travail.preavis.cadre_moins_1_an``): décret n° 2-04-469 of
+(``marche_travail.rupture_contrat.preavis.cadre_moins_1_an``): décret n° 2-04-469 of
 29 December 2004 has no entry-into-force article; 1 January 2005 is a
 modelling choice aligned on décret n° 2-04-570."""
 
 DEBUT_PLAFOND_HEURES_SUPPLEMENTAIRES = 2005
 """First year of the annual overtime cap
-(``code_travail.heures_supplementaires.plafond_annuel``): décret n° 2-04-570 of
+(``marche_travail.temps_travail.heures_supplementaires.plafond_annuel``): décret n° 2-04-570 of
 29 December 2004 has no entry-into-force article; 1 January 2005 is a
 modelling choice. The cap is not enforced before that year."""
 
 # --- TVA -------------------------------------------------------------------
 
 DEBUT_TAUX_TRANSITOIRES_TVA = 2024
-"""First year of the transitional TVA rates (``tva.transitoires``)."""
+"""First year of the transitional TVA rates (``fiscalite_indirecte.tva.transitoires``)."""
 
 # --- Fiscalité locale -------------------------------------------------------
 
 DEBUT_TAXE_URBAINE = 1990
 """First year of the taxe urbaine (loi n° 37-89, article 27: 1 January 1990),
-encoded in ``taxes_locales.taxe_habitation.bareme_taxe_urbaine`` and applied
+encoded in ``fiscalite_locale.taxe_habitation.bareme_taxe_urbaine`` and applied
 before the 2008 taxe d'habitation."""
 
 DEBUT_TAXE_EDILITE = 1990
 """First year of the taxe d'édilité (loi n° 30-89, article 211-I: first day of
 the month following publication, i.e. 1 January 1990), encoded in
-``taxes_locales.taxe_services_communaux.taux_urbain``."""
+``fiscalite_locale.taxe_services_communaux.taux_urbain``."""
 
 DEBUT_TAXE_DEBITS_BOISSONS = 1990
 """First year of the taxe sur les débits de boissons (loi n° 30-89, article
 211-III: 1 January of the year following publication, i.e. 1 January 1990),
-encoded in ``taxes_locales.taxe_debits_boissons.taux_maximum``."""
+encoded in ``fiscalite_locale.taxe_debits_boissons.taux_maximum``."""
 
 DEBUT_TAXE_SEJOUR = (1990, 6)
 """First month of the taxe de séjour (loi n° 30-89, article 211-II: six months
 after publication of 6 December 1989, computed as 6 June 1990),
-encoded in ``taxes_locales.taxe_sejour.tarif_communal``. The tax is modelled
+encoded in ``fiscalite_locale.taxe_sejour.tarif_communal``. The tax is modelled
 annually, so the 1990 tax year (entry into force mid-year) returns zero and
 1991 is the first modelled tax year (modelling choice)."""
 
@@ -278,34 +278,34 @@ DEBUT_TAXE_TERRAINS_URBAINS_NON_BATIS = 1992
 """First year of the taxe sur les terrains urbains non bâtis (loi n° 30-89,
 article 211-IV: 1 January of the third year following publication, i.e.
 1 January 1992), encoded in
-``taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble.minimum``."""
+``fiscalite_locale.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble.minimum``."""
 
 DEBUT_PATENTE = 1976
 """First year of the encoded patente rate schedule (article 5 as modified by
 the 1976 finance law, in force on 1 January 1976),
-encoded in ``taxes_locales.patente.taux.tableau_a_hors_classe``. The droit
+encoded in ``fiscalite_locale.patente.taux.tableau_a_hors_classe``. The droit
 minimum and non-recouvrement parameters keep their 1964 consolidation dates."""
 
 # --- Retraites --------------------------------------------------------------
 
 DEBUT_REVALORISATION_CNSS_2002 = (2001, 7)
 """First month of the CNSS 2002 +100 DH supplement
-(``prestations_sociales.retraites.cnss.revalorisation_2002``, Décret
+(``retraite.cnss.revalorisation_2002``, Décret
 n° 2-01-2847 art. 4, effect 1 July 2001)."""
 
 DEBUT_REVALORISATION_CNSS_2006 = (2006, 1)
 """First month of the CNSS 2006 +4 % revalorisation
-(``prestations_sociales.retraites.cnss.revalorisation_2006``, Décret
+(``retraite.cnss.revalorisation_2006``, Décret
 n° 2-07-235 art. 1er, effect 1 January 2006)."""
 
 DEBUT_REVALORISATION_CNSS_2020 = 2020
 """First year of the CNSS 2020 +5 % / 100 DH revalorisation
-(``prestations_sociales.retraites.cnss.revalorisation_2020``, Décret
+(``retraite.cnss.revalorisation_2020``, Décret
 n° 2-22-910 art. 1er, effect 1 January 2020)."""
 
 DEBUT_TAUX_REVALORISATION_RCAR = 2022
 """First full year for which the RCAR annual revalorisation rate is computed
-(``prestations_sociales.retraites.rcar.revalorisation`` starts 2021-08-19;
+(``retraite.rcar.revalorisation`` starts 2021-08-19;
 application to the partial year 2021 is a ``point à vérifier``). A modelling
 choice: the parameter exists from 2021-08-19, so this constant is not bound
 to it."""

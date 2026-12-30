@@ -61,7 +61,7 @@ class aide_speciale_enfant_place(Variable):
     def formula_2023_12_01(person, period, parameters):
         params = parameters(
             period
-        ).prestations_sociales.aide_sociale_directe.aide_speciale_enfant_place
+        ).prestations.non_contributives.aide_sociale_directe.aide_speciale_enfant_place
         concerne = person.has_role(Household.CHILD) & person(
             "enfant_place_institution", period
         )

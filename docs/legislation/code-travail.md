@@ -168,7 +168,7 @@ for a staff delegate or union representative dismissed during their mandate
 
 ## Notice pay, damages and termination exclusions (arts. 41, 43, 51, 59–61)
 
-The `code_travail.preavis` parameters encode décret n° 2-04-469 (article 1):
+The `marche_travail.rupture_contrat.preavis` parameters encode décret n° 2-04-469 (article 1):
 
 | Category | Less than 1 year | 1 to 5 years | More than 5 years |
 |---|---|---|---|
@@ -224,7 +224,7 @@ allows a half-centime numerical tolerance: an annual amount divided by twelve
 can be stored a fraction below the published monthly SMIG in float32. The
 tolerance cannot flip a verdict at a whole centime.
 
-`code_travail.smag` encodes the agricultural minimum daily cash wage
+`marche_travail.smag` encodes the agricultural minimum daily cash wage
 (`smag_journalier`, 2004–2026, excluding benefits in kind per art. 357) and its
 26-day monthly reference (`smag_mensuel = smag_journalier × 26`, modelling
 convention aligned with art. 184's 2 496 h/year and CNSS practice; art. 238
@@ -253,7 +253,7 @@ choice based on the hourly/daily basis of article 358, not a quoted part-time
 statute; the caller remains responsible for supplying the actual part-time
 gross.
 
-`code_travail.smig_textile` preserves the historical 2008–2013 transitional
+`marche_travail.smig_textile` preserves the historical 2008–2013 transitional
 textile and clothing sector hourly rates (Décrets n° 2-08-292 art. 3 and
 n° 2-11-247 art. 3), deactivated from `2014-07-01` upon permanent convergence
 with the general SMIG (Décret n° 2-14-343).

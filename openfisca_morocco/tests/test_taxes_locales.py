@@ -17,7 +17,7 @@ def _households_sim(tbs, data):
 
 def test_parametres_taxe_urbaine_et_taxe_d_habitation():
     tbs = _build_tbs()
-    p_2007 = tbs.parameters("2007-01-01").taxes_locales.taxe_habitation
+    p_2007 = tbs.parameters("2007-01-01").fiscalite_locale.taxe_habitation
     assert p_2007.abattement_residence_principale == 0.75
     assert p_2007.reduction_ex_province_tanger == 0.5
     assert p_2007.duree_exoneration_construction_neuve == 5
@@ -27,7 +27,7 @@ def test_parametres_taxe_urbaine_et_taxe_d_habitation():
     assert seuils == [0.0, 3000.0, 6000.0, 12000.0, 24000.0, 36000.0, 60000.0]
     assert taux == [0.0, 0.10, 0.16, 0.20, 0.24, 0.28, 0.30]
 
-    p_2008 = tbs.parameters("2008-01-01").taxes_locales.taxe_habitation
+    p_2008 = tbs.parameters("2008-01-01").fiscalite_locale.taxe_habitation
     assert p_2008.franchise == 100.0
     assert list(p_2008.bareme.thresholds) == [
         0.0,
@@ -36,30 +36,30 @@ def test_parametres_taxe_urbaine_et_taxe_d_habitation():
         40000.0,
     ]
 
-    p_2021 = tbs.parameters("2021-01-01").taxes_locales.taxe_habitation
+    p_2021 = tbs.parameters("2021-01-01").fiscalite_locale.taxe_habitation
     assert p_2021.franchise == 200.0
 
 
 def test_parametres_taxe_d_edilite_et_de_services_communaux():
     tbs = _build_tbs()
-    p_2007 = tbs.parameters("2007-01-01").taxes_locales.taxe_services_communaux
+    p_2007 = tbs.parameters("2007-01-01").fiscalite_locale.taxe_services_communaux
     assert p_2007.taux_urbain == 0.10
     assert p_2007.taux_peripherie == 0.06
-    p_2008 = tbs.parameters("2008-01-01").taxes_locales.taxe_services_communaux
+    p_2008 = tbs.parameters("2008-01-01").fiscalite_locale.taxe_services_communaux
     assert p_2008.taux_urbain == 0.105
     assert p_2008.taux_peripherie == 0.065
 
 
 def test_parametres_debits_boissons_et_taxe_de_sejour_avant_2008():
     tbs = _build_tbs()
-    p_boissons_2007 = tbs.parameters("2007-01-01").taxes_locales.taxe_debits_boissons
+    p_boissons_2007 = tbs.parameters("2007-01-01").fiscalite_locale.taxe_debits_boissons
     assert p_boissons_2007.taux_minimum == 0.0
     assert p_boissons_2007.taux_maximum == 0.10
-    p_boissons_2008 = tbs.parameters("2008-01-01").taxes_locales.taxe_debits_boissons
+    p_boissons_2008 = tbs.parameters("2008-01-01").fiscalite_locale.taxe_debits_boissons
     assert p_boissons_2008.taux_minimum == 0.02
     assert p_boissons_2008.taux_maximum == 0.10
 
-    p_sejour = tbs.parameters("2007-01-01").taxes_locales.taxe_sejour.tarif_communal
+    p_sejour = tbs.parameters("2007-01-01").fiscalite_locale.taxe_sejour.tarif_communal
     attendus = {
         "luxe": (0.0, 30.0),
         "hotel_5_etoiles": (0.0, 25.0),
@@ -74,7 +74,7 @@ def test_parametres_debits_boissons_et_taxe_de_sejour_avant_2008():
 
     p_sejour_2008 = tbs.parameters(
         "2008-01-01"
-    ).taxes_locales.taxe_sejour.tarif_communal
+    ).fiscalite_locale.taxe_sejour.tarif_communal
     assert p_sejour_2008.luxe.minimum == 15.0
     assert p_sejour_2008.hotel_5_etoiles.minimum == 10.0
     assert p_sejour_2008.hotel_4_etoiles.minimum == 5.0
@@ -86,7 +86,7 @@ def test_parametres_tub_et_patente():
     tbs = _build_tbs()
     p_tub_2007 = tbs.parameters(
         "2007-01-01"
-    ).taxes_locales.taxe_terrains_urbains_non_batis
+    ).fiscalite_locale.taxe_terrains_urbains_non_batis
     assert p_tub_2007.franchise == 200.0
     assert p_tub_2007.tarif_communal.zone_immeuble.minimum == 0.0
     assert p_tub_2007.tarif_communal.zone_immeuble.maximum == 4.0
@@ -94,14 +94,14 @@ def test_parametres_tub_et_patente():
     assert p_tub_2007.tarif_communal.zone_villa_et_autres.maximum == 2.0
     p_tub_2008 = tbs.parameters(
         "2008-01-01"
-    ).taxes_locales.taxe_terrains_urbains_non_batis
+    ).fiscalite_locale.taxe_terrains_urbains_non_batis
     assert p_tub_2008.franchise == 100.0
     p_tub_2021 = tbs.parameters(
         "2021-01-01"
-    ).taxes_locales.taxe_terrains_urbains_non_batis
+    ).fiscalite_locale.taxe_terrains_urbains_non_batis
     assert p_tub_2021.franchise == 200.0
 
-    p_patente = tbs.parameters("2007-01-01").taxes_locales.patente
+    p_patente = tbs.parameters("2007-01-01").fiscalite_locale.patente
     assert p_patente.taux.tableau_a_hors_classe == 0.30
     assert p_patente.taux.tableau_a_1re_classe == 0.25
     assert p_patente.taux.tableau_a_2e_3e_4e_classe == 0.15

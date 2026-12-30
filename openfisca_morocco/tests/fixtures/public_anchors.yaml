@@ -52,7 +52,7 @@
     deduction_charges_famille_mensuelle: 150
     ir_prelevement_source_mensuel: 766.70
 
-# Primary legal source: Décret n° 2-25-983, BO n° 7469 (see openfisca_morocco/parameters/code_travail/smig.yaml)
+# Primary legal source: Décret n° 2-25-983, BO n° 7469 (see openfisca_morocco/parameters/marche_travail/smig.yaml)
 # Worked example: Salairi, "SMIG 2026 au Maroc", updated 2026-11-11 (décret n° 2.25.983, BO n° 7469).
 # https://salairi.ma/smig-maroc-2026/
 # SMIG non agricole 17,92 DH/h × 191 h = 3 422,72 DH brut. The source prints the

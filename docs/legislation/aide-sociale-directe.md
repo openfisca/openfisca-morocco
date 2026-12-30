@@ -206,12 +206,12 @@ calculation:
   the decree itself fixes none.
 
 Parameter entries carry their own legal references in
-`openfisca_morocco/parameters/prestations_sociales/aide_sociale_directe.yaml`.
+`openfisca_morocco/parameters/prestations/non_contributives/aide_sociale_directe.yaml`.
 
 ## Verification notes
 
 The full citation trail behind these statements is carried directly in the
-parameter metadata (`openfisca_morocco/parameters/prestations_sociales/aide_sociale_directe.yaml`).
+parameter metadata (`openfisca_morocco/parameters/prestations/non_contributives/aide_sociale_directe.yaml`).
 
 - The threshold value is an exact transcription of the Arabic text
   ("تحدد في 9,743001 عتبة الاستفادة"), not a rounding of the press figure 9.74.

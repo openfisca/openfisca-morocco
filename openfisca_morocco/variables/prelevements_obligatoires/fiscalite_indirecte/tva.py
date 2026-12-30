@@ -379,7 +379,7 @@ class tva_taux_transitoire(Variable):
             return 0
 
         operation = entreprise("tva_operation_transitoire", period)
-        taux = parameters(period).tva.transitoires
+        taux = parameters(period).fiscalite_indirecte.tva.transitoires
         return (
             (operation == OperationTauxTransitoire.electricite)
             * float(taux.electricite.taux)
@@ -409,7 +409,7 @@ class tva_collectee_taux_normal(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, articles 98 et 99-A
 
     def formula(entreprise, period, parameters):
-        taux = parameters(period).tva.taux.normal.taux
+        taux = parameters(period).fiscalite_indirecte.tva.taux.normal.taux
         return entreprise("chiffre_affaires_taux_normal", period) * taux
 
 
@@ -422,7 +422,7 @@ class tva_collectee_taux_10(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, articles 99-2° et 99-B
 
     def formula(entreprise, period, parameters):
-        taux = parameters(period).tva.taux.reduit_10.taux
+        taux = parameters(period).fiscalite_indirecte.tva.taux.reduit_10.taux
         return entreprise("chiffre_affaires_taux_reduit_10", period) * taux
 
 
@@ -435,7 +435,7 @@ class tva_collectee_taux_14(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 99-3°
 
     def formula(entreprise, period, parameters):
-        taux = parameters(period).tva.taux.reduit_14
+        taux = parameters(period).fiscalite_indirecte.tva.taux.reduit_14
         return (
             entreprise("chiffre_affaires_taux_reduit_14", period)
             * taux.taux
@@ -452,7 +452,7 @@ class tva_collectee_taux_7(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 99-1°
 
     def formula(entreprise, period, parameters):
-        taux = parameters(period).tva.taux.reduit_7
+        taux = parameters(period).fiscalite_indirecte.tva.taux.reduit_7
         return (
             entreprise("chiffre_affaires_taux_reduit_7", period)
             * taux.taux
@@ -508,7 +508,7 @@ class chiffre_affaires_taux_abroge(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 99 réécrit par la LF 55-23
 
     def formula(entreprise, period, parameters):
-        taux = parameters(period).tva.taux
+        taux = parameters(period).fiscalite_indirecte.tva.taux
         return entreprise("chiffre_affaires_taux_reduit_14", period) * (
             1 - taux.reduit_14.en_vigueur
         ) + entreprise("chiffre_affaires_taux_reduit_7", period) * (

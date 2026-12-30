@@ -238,7 +238,7 @@ class eligible_ijm(Variable):
     reference = BO_DAHIR_1972
 
     def formula(person, period, parameters):
-        p = parameters(period).prestations_sociales.prestations_court_terme.maladie
+        p = parameters(period).prestations.contributives.prestations_court_terme.maladie
         assure = person("assure_cnss", period)
         at_mp = person("accident_travail_ou_maladie_pro", period)
         jours = person("jours_cotisation_6_mois", period)
@@ -256,9 +256,9 @@ class indemnite_journaliere_maladie_taux_jour(Variable):
 
     def formula(person, period, parameters):
         params = parameters(period)
-        p = params.prestations_sociales.prestations_court_terme.maladie
-        plafond = params.prestations_sociales.cotisations.cnss.plafond_mensuel
-        smig = params.code_travail.smig.smig_mensuel
+        p = params.prestations.contributives.prestations_court_terme.maladie
+        plafond = params.prelevements_sociaux.cotisations_sociales.cnss.plafond_mensuel
+        smig = params.marche_travail.smig.smig_mensuel
 
         eligible = person("eligible_ijm", period)
         salaire_ref = person("salaire_moyen_6_mois", period)
@@ -285,7 +285,7 @@ class indemnite_journaliere_maladie(Variable):
     reference = BO_DAHIR_1972
 
     def formula(person, period, parameters):
-        p = parameters(period).prestations_sociales.prestations_court_terme.maladie
+        p = parameters(period).prestations.contributives.prestations_court_terme.maladie
         taux_jour = person("indemnite_journaliere_maladie_taux_jour", period)
         jours_arret = max_(0, person("jours_arret_maladie", period))
         deja_indemnises = max_(0, person("jours_ijm_deja_indemnises_24_mois", period))
@@ -302,7 +302,9 @@ class eligible_ijmat(Variable):
     reference = BO_LOI_17_02
 
     def formula(person, period, parameters):
-        p = parameters(period).prestations_sociales.prestations_court_terme.maternite
+        p = parameters(
+            period
+        ).prestations.contributives.prestations_court_terme.maternite
         assure = person("assure_cnss", period)
         cesse = person("cesse_tout_travail_maternite", period)
         maroc = person("reside_au_maroc", period)
@@ -320,8 +322,8 @@ class indemnite_journaliere_maternite_taux_jour(Variable):
 
     def formula(person, period, parameters):
         params = parameters(period)
-        p = params.prestations_sociales.prestations_court_terme.maternite
-        plafond = params.prestations_sociales.cotisations.cnss.plafond_mensuel
+        p = params.prestations.contributives.prestations_court_terme.maternite
+        plafond = params.prelevements_sociaux.cotisations_sociales.cnss.plafond_mensuel
 
         eligible = person("eligible_ijmat", period)
         salaire_ref = person("salaire_moyen_10_mois", period)
@@ -341,7 +343,9 @@ class indemnite_journaliere_maternite(Variable):
     reference = BO_LOI_17_02
 
     def formula(person, period, parameters):
-        p = parameters(period).prestations_sociales.prestations_court_terme.maternite
+        p = parameters(
+            period
+        ).prestations.contributives.prestations_court_terme.maternite
         taux_jour = person("indemnite_journaliere_maternite_taux_jour", period)
         jours_conge = max_(0, person("jours_conge_maternite", period))
         deja_indemnises = max_(0, person("jours_ijmat_deja_indemnises", period))
@@ -358,7 +362,7 @@ class eligible_allocation_deces(Variable):
     reference = BO_DAHIR_1972
 
     def formula(person, period, parameters):
-        p = parameters(period).prestations_sociales.prestations_court_terme.deces
+        p = parameters(period).prestations.contributives.prestations_court_terme.deces
         assure = person("assure_cnss", period)
         jours = person("jours_cotisation_6_mois", period)
         accident = person("accident_non_professionnel", period)
@@ -376,8 +380,8 @@ class allocation_deces(Variable):
 
     def formula(person, period, parameters):
         params = parameters(period)
-        p = params.prestations_sociales.prestations_court_terme.deces
-        plafond = params.prestations_sociales.cotisations.cnss.plafond_mensuel
+        p = params.prestations.contributives.prestations_court_terme.deces
+        plafond = params.prelevements_sociaux.cotisations_sociales.cnss.plafond_mensuel
 
         eligible = person("eligible_allocation_deces", period)
         salaire_ref = person("salaire_moyen_6_mois", period)

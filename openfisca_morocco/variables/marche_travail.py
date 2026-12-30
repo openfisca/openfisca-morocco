@@ -208,7 +208,7 @@ class prime_anciennete_legale(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        params = parameters(period).code_travail.prime_anciennete
+        params = parameters(period).marche_travail.prime_anciennete
         anciennete = person("anciennete_annees", period)
         # Paliers, pas taux marginaux : le taux le plus élevé atteint s'applique
         # à toute l'assiette.
@@ -339,9 +339,11 @@ class indemnite_licenciement_legale(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        params = parameters(period).code_travail.indemnite_licenciement
-        smig = parameters(period).code_travail.smig
-        smag = parameters(period).code_travail.smag
+        params = parameters(
+            period
+        ).marche_travail.rupture_contrat.indemnite_licenciement
+        smig = parameters(period).marche_travail.smig
+        smag = parameters(period).marche_travail.smag
         anciennete = person("anciennete_annees", period)
         eligible = (anciennete >= params.anciennete_minimale_mois / 12) & person(
             "licenciement_sans_faute", period
@@ -500,8 +502,10 @@ class indemnite_preavis(Variable):
 
     def formula(person, period, parameters):
         _check_preavis_period(period)
-        params = parameters(period).code_travail.preavis
-        jours_mensuels = parameters(period).code_travail.conge_paye.jours_mensuels
+        params = parameters(period).marche_travail.rupture_contrat.preavis
+        jours_mensuels = parameters(
+            period
+        ).marche_travail.temps_travail.conge_paye.jours_mensuels
         anciennete = max_(person("anciennete_annees", period), 0.0)
         cadre = person("salarie_cadre", period)
         moins_1_an = anciennete < 1
@@ -558,7 +562,7 @@ class dommages_interets_licenciement_abusif(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        params = parameters(period).code_travail.dommages_interets
+        params = parameters(period).marche_travail.rupture_contrat.dommages_interets
         anciennete = max_(person("anciennete_annees", period), 0.0)
         annees = ceil(anciennete)
         mois = min_(annees * params.mois_par_annee, params.plafond_mois)
@@ -614,7 +618,7 @@ class salaire_conforme_smig(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        smig = parameters(period).code_travail.smig
+        smig = parameters(period).marche_travail.smig
         heures = person("heures_travail_mensuelles", period)
         heures_retenues = where(
             heures > 0, min_(heures, smig.heures_mensuelles), smig.heures_mensuelles
@@ -647,7 +651,7 @@ class salaire_conforme_smag(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        smag = parameters(period).code_travail.smag
+        smag = parameters(period).marche_travail.smag
         # Art. 357 du Code du travail : dans les activités agricoles, les
         # avantages en nature ne sont pas pris en compte pour le calcul du
         # salaire minimum légal.
@@ -765,7 +769,7 @@ class heures_supplementaires_excedees(Variable):
             # Décret n° 2-04-570 is modelled from 2005; before that year no
             # annual cap is enforced (earlier regime: point à vérifier).
             return heures * 0.0
-        params = parameters(period).code_travail.heures_supplementaires
+        params = parameters(period).marche_travail.temps_travail.heures_supplementaires
         annee = period.this_year
         accord = person("accord_delegues_heures_supplementaires", annee)
         plafond = where(
@@ -818,8 +822,8 @@ class taux_horaire_heures_supplementaires(Variable):
         _check_labor_period(period)
         # Article 238 : 191 heures par mois dans les activités non agricoles,
         # 208 heures dans les activités agricoles.
-        smig = parameters(period).code_travail.smig
-        smag = parameters(period).code_travail.smag
+        smig = parameters(period).marche_travail.smig
+        smag = parameters(period).marche_travail.smag
         est_agricole = person("secteur_agricole", period)
         heures_mensuelles = where(
             est_agricole, smag.heures_mensuelles, smig.heures_mensuelles
@@ -839,7 +843,7 @@ class majoration_heures_supplementaires(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        params = parameters(period).code_travail.heures_supplementaires
+        params = parameters(period).marche_travail.temps_travail.heures_supplementaires
         est_agricole = person("secteur_agricole", period)
         majoration_jour = where(
             est_agricole, params.majoration_agricole_jour, params.majoration_jour
@@ -946,7 +950,7 @@ class heures_supplementaires_conformes(Variable):
         if period.start.year < DEBUT_PLAFOND_HEURES_SUPPLEMENTAIRES:
             # No annual cap is enforced before 2005 (see excedees).
             return person("heures_supplementaires_annuelles", period) >= 0
-        params = parameters(period).code_travail.heures_supplementaires
+        params = parameters(period).marche_travail.temps_travail.heures_supplementaires
         plafond = where(
             person("accord_delegues_heures_supplementaires", period),
             params.plafond_annuel_avec_accord,
@@ -992,7 +996,7 @@ class conges_jours_acquis(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        params = parameters(period).code_travail.conge_paye
+        params = parameters(period).marche_travail.temps_travail.conge_paye
         # L'ancienneté et l'âge sont appréciés au premier mois de l'année de
         # congé ; l'année de service est supposée complète.
         debut = period.first_month
@@ -1079,7 +1083,7 @@ class indemnite_conges_payes(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        params = parameters(period).code_travail.conge_paye
+        params = parameters(period).marche_travail.temps_travail.conge_paye
         jours = max_(person("jours_conges_pris", period), 0.0)
         return (
             jours
@@ -1113,7 +1117,7 @@ class indemnite_conges_payes_solde_contrat(Variable):
 
     def formula(person, period, parameters):
         _check_labor_period(period)
-        params = parameters(period).code_travail.conge_paye
+        params = parameters(period).marche_travail.temps_travail.conge_paye
         anciennete = max_(person("anciennete_annees", period), 0.0)
         age = person("age", period)
         jours_par_mois = where(

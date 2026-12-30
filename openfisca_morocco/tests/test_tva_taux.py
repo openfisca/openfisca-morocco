@@ -95,7 +95,7 @@ def test_taux_generaux_correspondent_au_corpus(
     quatorze_en_vigueur,
     sept_en_vigueur,
 ):
-    params = TBS.get_parameters_at_instant(day).tva.taux
+    params = TBS.get_parameters_at_instant(day).fiscalite_indirecte.tva.taux
     assert params.normal.taux == normal
     assert params.reduit_14.taux == reduit_14
     assert params.reduit_10.taux == reduit_10
@@ -110,7 +110,7 @@ def test_taux_generaux_correspondent_au_corpus(
     ids=[f"{operation}-{start}" for operation, start, _ in TRANSITIONAL_CASES],
 )
 def test_taux_transitoires_correspondent_au_corpus(operation, start, rate):
-    steps = TBS.get_parameters_at_instant(start).tva.transitoires
+    steps = TBS.get_parameters_at_instant(start).fiscalite_indirecte.tva.transitoires
     assert getattr(steps, operation).taux == rate
 
 
@@ -125,7 +125,10 @@ def test_les_taux_transitoires_ne_sont_pas_anterieurs_a_2024():
     for operation in TRANSITIONAL_RATES:
         with pytest.raises(ParameterNotFoundError):
             _ = getattr(
-                TBS.get_parameters_at_instant("2023-12-31").tva.transitoires, operation
+                TBS.get_parameters_at_instant(
+                    "2023-12-31"
+                ).fiscalite_indirecte.tva.transitoires,
+                operation,
             ).taux
 
 
@@ -133,7 +136,7 @@ def test_les_taux_generaux_sont_ceux_du_corpus_et_rien_d_autre():
     """Les taux déclarés restent dans l'ensemble fermé que le corpus atteste."""
     attested = {0.20, 0.14, 0.10, 0.07}
     for day in GENERAL_RATE_DATES:
-        params = TBS.get_parameters_at_instant(day).tva.taux
+        params = TBS.get_parameters_at_instant(day).fiscalite_indirecte.tva.taux
         declared = {
             params.normal.taux,
             params.reduit_14.taux,

@@ -75,16 +75,18 @@ class cotisation_cnss_salarie(Variable):
         base = person("salaire_brut", period)
         plafond = parameters(
             period
-        ).prestations_sociales.cotisations.cnss.plafond_mensuel
+        ).prelevements_sociaux.cotisations_sociales.cnss.plafond_mensuel
         base_plafonnee = min_(base, plafond)
         taux = (
-            parameters(period).prestations_sociales.cotisations.cnss.court_terme.salarie
+            parameters(
+                period
+            ).prelevements_sociaux.cotisations_sociales.cnss.court_terme.salarie
             + parameters(
                 period
-            ).prestations_sociales.cotisations.cnss.long_terme.salarie
+            ).prelevements_sociaux.cotisations_sociales.cnss.long_terme.salarie
             + parameters(
                 period
-            ).prestations_sociales.cotisations.cnss.indemnite_perte_emploi.salarie
+            ).prelevements_sociaux.cotisations_sociales.cnss.indemnite_perte_emploi.salarie
         )
         return base_plafonnee * taux
 
@@ -99,7 +101,9 @@ class cotisation_amo_salarie(Variable):
 
     def formula(person, period, parameters):
         base = person("salaire_brut", period)
-        taux = parameters(period).prestations_sociales.cotisations.amo.base.salarie
+        taux = parameters(
+            period
+        ).prelevements_sociaux.cotisations_sociales.amo.base.salarie
         return base * taux
 
 
@@ -129,26 +133,26 @@ class cotisation_cnss_employeur(Variable):
         base = person("salaire_brut", period)
         plafond = parameters(
             period
-        ).prestations_sociales.cotisations.cnss.plafond_mensuel
+        ).prelevements_sociaux.cotisations_sociales.cnss.plafond_mensuel
         base_plafonnee = min_(base, plafond)
         taux_plafonne = (
             parameters(
                 period
-            ).prestations_sociales.cotisations.cnss.court_terme.employeur
+            ).prelevements_sociaux.cotisations_sociales.cnss.court_terme.employeur
             + parameters(
                 period
-            ).prestations_sociales.cotisations.cnss.long_terme.employeur
+            ).prelevements_sociaux.cotisations_sociales.cnss.long_terme.employeur
             + parameters(
                 period
-            ).prestations_sociales.cotisations.cnss.indemnite_perte_emploi.employeur
+            ).prelevements_sociaux.cotisations_sociales.cnss.indemnite_perte_emploi.employeur
         )
         taux_deplafonne = (
             parameters(
                 period
-            ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+            ).prelevements_sociaux.cotisations_sociales.cnss.prestations_familiales.employeur
             + parameters(
                 period
-            ).prestations_sociales.cotisations.cnss.taxe_formation_professionnelle.employeur
+            ).prelevements_sociaux.autres.taxe_formation_professionnelle.employeur
         )
         return base_plafonnee * taux_plafonne + base * taux_deplafonne
 
@@ -164,10 +168,12 @@ class cotisation_amo_employeur(Variable):
     def formula(person, period, parameters):
         base = person("salaire_brut", period)
         taux = (
-            parameters(period).prestations_sociales.cotisations.amo.base.employeur
+            parameters(
+                period
+            ).prelevements_sociaux.cotisations_sociales.amo.base.employeur
             + parameters(
                 period
-            ).prestations_sociales.cotisations.amo.solidarite.employeur
+            ).prelevements_sociaux.cotisations_sociales.amo.solidarite.employeur
         )
         return base * taux
 
@@ -224,7 +230,7 @@ class cotisation_amo_pension_cnss(Variable):
     def formula(person, period, parameters):
         params = parameters(
             period
-        ).prestations_sociales.cotisations.amo.pensions.secteur_prive
+        ).prelevements_sociaux.cotisations_sociales.amo.pensions.secteur_prive
         pensions = (
             max_(person("pension_vieillesse_cnss", period), 0.0)
             + max_(person("pension_invalidite_cnss", period), 0.0)
@@ -240,8 +246,8 @@ class cotisation_amo_pension_cnss(Variable):
     def formula_2011_10_01(person, period, parameters):
         params = parameters(
             period
-        ).prestations_sociales.cotisations.amo.pensions.secteur_prive
-        seuil = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
+        ).prelevements_sociaux.cotisations_sociales.amo.pensions.secteur_prive
+        seuil = parameters(period).retraite.cnss.minimum_mensuel
         pension_survivants = max_(person("pension_survivants_cnss", period), 0.0)
         pensions = (
             max_(person("pension_vieillesse_cnss", period), 0.0)
@@ -276,7 +282,7 @@ class cotisation_amo_pension_rcar(Variable):
     def formula(person, period, parameters):
         params = parameters(
             period
-        ).prestations_sociales.cotisations.amo.pensions.secteur_public
+        ).prelevements_sociaux.cotisations_sociales.amo.pensions.secteur_public
         pension = max_(person("pension_retraite_rcar", period), 0.0)
         cotisation = clip(
             params.taux * pension, params.minimum_mensuel, params.plafond_mensuel

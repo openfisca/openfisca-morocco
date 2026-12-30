@@ -9,7 +9,7 @@
 # pendant six mois à compter du lendemain de la perte d'emploi, au taux de
 # 70 % du salaire mensuel moyen déclaré sur les 36 derniers mois, plafonné au
 # salaire minimum légal (SMIG non agricole, paramètre
-# code_travail/smig.yaml).
+# marche_travail/smig.yaml).
 
 description: Indemnité pour perte d'emploi (IPE)
 metadata:

@@ -83,7 +83,7 @@ class aide_rentree_scolaire(Variable):
         if period.start.month != 9:
             return household.filled_array(0.0)
 
-        asd = parameters(period).prestations_sociales.aide_sociale_directe
+        asd = parameters(period).prestations.non_contributives.aide_sociale_directe
         params = asd.aide_rentree_scolaire
 
         score = household("score_rsu", period)
@@ -95,7 +95,9 @@ class aide_rentree_scolaire(Variable):
         )
 
         august = period.last_month
-        august_asd = parameters(august).prestations_sociales.aide_sociale_directe
+        august_asd = parameters(
+            august
+        ).prestations.non_contributives.aide_sociale_directe
         eligible_august = (
             household("conditions_administratives_asd_remplies", august)
             & (household("score_rsu", august) <= august_asd.seuil_score_rsu)

@@ -101,7 +101,7 @@ def test_court_terme_dahir_1972_effective_date_boundary():
     import pytest
     from openfisca_core.errors import ParameterNotFoundError
 
-    pct = TBS.parameters.prestations_sociales.prestations_court_terme
+    pct = TBS.parameters.prestations.contributives.prestations_court_terme
     with pytest.raises(ParameterNotFoundError):
         _ = pct("1972-09-30").maladie.jours_cotisation_requis
     assert pct("1972-10-01").maladie.jours_cotisation_requis == 54

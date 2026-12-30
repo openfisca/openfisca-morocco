@@ -41,8 +41,8 @@ relevance, and non-duplication of existing modules).
 
 ## 3. Expanded *Caisse de compensation* subsidies
 
-- **Current coverage:** `accises.py` and `parameters/accises/compensation.yaml`
-  already model butane gas (12 kg and 3 kg cylinders, including the May 2024
+- **Current coverage:** `parameters/produits_subventionnes/compensation.yaml`
+  already models butane gas (12 kg and 3 kg cylinders, including the May 2024
   10 DH/12 kg subsidy reduction) and sugar subsidies historically.
 - **Remaining product:** National soft-wheat flour (*farine nationale de blé
   tendre*, FNBT) is administered through ONICL tenders, quotas, and variable

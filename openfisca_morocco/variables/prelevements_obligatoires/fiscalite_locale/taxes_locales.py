@@ -108,7 +108,7 @@ class taxe_habitation(Variable):
         if period.start.year < DEBUT_TAXE_URBAINE:
             return menage.filled_array(0.0)
         # Régime de la taxe urbaine (loi n° 37-89) applicable jusqu'en 2007.
-        p = parameters(period).taxes_locales.taxe_habitation
+        p = parameters(period).fiscalite_locale.taxe_habitation
         valeur_locative = max_(menage("valeur_locative_logement", period), 0.0)
         principale = menage("habitation_principale", period)
         tanger = menage("immeuble_ex_province_tanger", period)
@@ -132,7 +132,7 @@ class taxe_habitation(Variable):
         return where(taxe < p.franchise, 0.0, taxe)
 
     def formula_2008_01_01(menage, period, parameters):
-        p = parameters(period).taxes_locales.taxe_habitation
+        p = parameters(period).fiscalite_locale.taxe_habitation
         valeur_locative = menage("valeur_locative_logement", period)
         principale = menage("habitation_principale", period)
         tanger = menage("immeuble_ex_province_tanger", period)
@@ -188,8 +188,8 @@ class taxe_services_communaux(Variable):
         # additions pendant les cinq ans suivant leur achèvement (loi n° 37-89,
         # article 4). Les autres exonérations temporaires ne sont pas
         # modélisées.
-        p = parameters(period).taxes_locales.taxe_services_communaux
-        p_habitation = parameters(period).taxes_locales.taxe_habitation
+        p = parameters(period).fiscalite_locale.taxe_services_communaux
+        p_habitation = parameters(period).fiscalite_locale.taxe_habitation
         abattement = p_habitation.abattement_residence_principale
         valeur_locative = max_(menage("valeur_locative_logement", period), 0.0)
         principale = menage("habitation_principale", period)
@@ -205,10 +205,10 @@ class taxe_services_communaux(Variable):
         return round_(taxe, 2)
 
     def formula_2008_01_01(menage, period, parameters):
-        p = parameters(period).taxes_locales.taxe_services_communaux
+        p = parameters(period).fiscalite_locale.taxe_services_communaux
         abattement = parameters(
             period
-        ).taxes_locales.taxe_habitation.abattement_residence_principale
+        ).fiscalite_locale.taxe_habitation.abattement_residence_principale
         valeur_locative = menage("valeur_locative_logement", period)
         principale = menage("habitation_principale", period)
         peripherie = menage("bien_situe_zone_peripherique", period)
@@ -441,7 +441,7 @@ class taxe_professionnelle(Variable):
         if period.start.year < DEBUT_PATENTE:
             return entreprise.filled_array(0.0)
         # Impôt des patentes (dahir n° 1-61-442) applicable jusqu'en 2007.
-        p = parameters(period).taxes_locales.patente
+        p = parameters(period).fiscalite_locale.patente
         classe = entreprise("classe_patente", period)
         categorie = entreprise("categorie_commune_patente", period)
         valeur_locative = max_(
@@ -461,7 +461,7 @@ class taxe_professionnelle(Variable):
         return where(non_renseignee | (taxe < p.seuil_non_recouvrement), 0.0, taxe)
 
     def formula_2008_01_01(entreprise, period, parameters):
-        p = parameters(period).taxes_locales.taxe_professionnelle
+        p = parameters(period).fiscalite_locale.taxe_professionnelle
         classe = entreprise("classe_taxe_professionnelle", period)
         valeur_locative = entreprise("valeur_locative_professionnelle", period)
         anticipe = entreprise("paiement_anticipe_taxe_professionnelle", period)
@@ -536,7 +536,7 @@ class taux_tub_legal_minimum(Variable):
             return menage.filled_array(0.0)
         p = parameters(
             period
-        ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
+        ).fiscalite_locale.taxe_terrains_urbains_non_batis.tarif_communal
         zone = menage("zone_tub", period)
         return select(
             [zone == ZoneTub.zone_immeuble, zone == ZoneTub.zone_villa_et_autres],
@@ -547,7 +547,7 @@ class taux_tub_legal_minimum(Variable):
     def formula_2025_06_12(menage, period, parameters):
         p = parameters(
             period
-        ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
+        ).fiscalite_locale.taxe_terrains_urbains_non_batis.tarif_communal
         zone = menage("zone_tub", period)
         return select(
             [
@@ -577,7 +577,7 @@ class taux_tub_legal_maximum(Variable):
             return menage.filled_array(0.0)
         p = parameters(
             period
-        ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
+        ).fiscalite_locale.taxe_terrains_urbains_non_batis.tarif_communal
         zone = menage("zone_tub", period)
         return select(
             [zone == ZoneTub.zone_immeuble, zone == ZoneTub.zone_villa_et_autres],
@@ -588,7 +588,7 @@ class taux_tub_legal_maximum(Variable):
     def formula_2025_06_12(menage, period, parameters):
         p = parameters(
             period
-        ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
+        ).fiscalite_locale.taxe_terrains_urbains_non_batis.tarif_communal
         zone = menage("zone_tub", period)
         return select(
             [
@@ -645,7 +645,7 @@ class taxe_terrains_urbains_non_batis(Variable):
         # 2007. L'article 91 ne prévoit pas d'arrondi des fractions de mètre
         # carré (l'article 43 de la loi n° 47-06 l'a introduit en 2008) : la
         # superficie est retenue telle quelle (choix de modélisation).
-        p = parameters(period).taxes_locales.taxe_terrains_urbains_non_batis
+        p = parameters(period).fiscalite_locale.taxe_terrains_urbains_non_batis
         superficie = max_(menage("superficie_terrain_urbain_non_bati", period), 0.0)
         taux = menage("taux_communal_tub", period)
         taxe = round_(superficie * taux, 2)
@@ -654,7 +654,7 @@ class taxe_terrains_urbains_non_batis(Variable):
         return where(taxe <= p.franchise, 0.0, taxe)
 
     def formula_2008_01_01(menage, period, parameters):
-        p = parameters(period).taxes_locales.taxe_terrains_urbains_non_batis
+        p = parameters(period).fiscalite_locale.taxe_terrains_urbains_non_batis
         # Chaque fraction de mètre carré compte pour un mètre carré entier
         # (article 43).
         superficie = ceil(menage("superficie_terrain_urbain_non_bati", period))

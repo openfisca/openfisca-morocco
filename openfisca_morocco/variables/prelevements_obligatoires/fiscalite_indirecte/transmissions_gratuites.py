@@ -234,7 +234,9 @@ class droits_transmission_gratuite(Variable):
             if _transmission_renseignee(household, period).any():
                 raise ValueError("Transmission duties are only modelled from 2026.")
             return household.filled_array(0.0)
-        params = parameters(period).enregistrement.transmissions_gratuites
+        params = parameters(
+            period
+        ).fiscalite_indirecte.droits_enregistrement.transmissions_gratuites
         acte = household("type_acte_transmission", period)
         base = household("base_imposable_transmission", period)
         taux = _taux_transmission(

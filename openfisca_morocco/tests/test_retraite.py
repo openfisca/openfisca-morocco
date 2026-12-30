@@ -79,9 +79,7 @@ def test_minimum_pension_floors_a_low_pension():
         duree_assurance_retraite=("year", 3240),
         salaire_moyen_reference_retraite=("month", 100),
     )
-    minimum = SYSTEM.parameters(
-        PERIOD
-    ).prestations_sociales.retraites.cnss.minimum_mensuel
+    minimum = SYSTEM.parameters(PERIOD).retraite.cnss.minimum_mensuel
     assert _value(simulation, "pension_vieillesse_cnss") == pytest.approx(minimum)
 
 
@@ -203,10 +201,8 @@ def test_rcar_early_pension_historical_1977_vs_2021_decree():
 
 
 def test_cnss_survivants_duree_minimum_jours_loi_02_24():
-    pre = SYSTEM.parameters("2022-12-01").prestations_sociales.retraites.cnss.survivants
-    post = SYSTEM.parameters(
-        "2023-01-01"
-    ).prestations_sociales.retraites.cnss.survivants
+    pre = SYSTEM.parameters("2022-12-01").retraite.cnss.survivants
+    post = SYSTEM.parameters("2023-01-01").retraite.cnss.survivants
     assert pre.duree_minimum_jours == 3240
     assert post.duree_minimum_jours == 1320
 
@@ -272,18 +268,14 @@ def test_rcar_below_three_years_pays_no_pension():
 
 
 def test_revalorisation_parameters_are_dated():
-    revalorisation = SYSTEM.parameters(
-        "2020-01-01"
-    ).prestations_sociales.retraites.cnss.revalorisation_2020
+    revalorisation = SYSTEM.parameters("2020-01-01").retraite.cnss.revalorisation_2020
     assert revalorisation.taux == pytest.approx(0.05)
     assert revalorisation.minimum_mensuel == 100
 
 
 def test_a_period_before_the_dahir_raises_instead_of_guessing():
     with pytest.raises(ParameterNotFoundError):
-        _ = SYSTEM.parameters(
-            "1970-01-01"
-        ).prestations_sociales.retraites.cnss.vieillesse.taux_base
+        _ = SYSTEM.parameters("1970-01-01").retraite.cnss.vieillesse.taux_base
 
 
 @pytest.mark.parametrize(
@@ -412,7 +404,7 @@ def test_vieillesse_adversarial_negative_inputs():
     ],
 )
 def test_rcar_salaire_plafond_history(period, expected_annuel, expected_mensuel):
-    rcar = SYSTEM.parameters(period).prestations_sociales.retraites.rcar
+    rcar = SYSTEM.parameters(period).retraite.rcar
     assert rcar.multiplicateur_plafond == 4
     assert rcar.salaire_plafond_annuel == expected_annuel
     assert rcar.salaire_plafond_mensuel == expected_mensuel
@@ -494,7 +486,7 @@ def test_cnss_invalidite_no_minimum_before_1996_and_minimum_from_1996():
 
 
 def test_cnss_and_rcar_effective_date_boundaries():
-    cnss = SYSTEM.parameters.prestations_sociales.retraites.cnss
+    cnss = SYSTEM.parameters.retraite.cnss
     with pytest.raises(ParameterNotFoundError):
         _ = cnss("1972-09-30").vieillesse.age_legal
     assert cnss("1972-10-01").vieillesse.age_legal == 60
@@ -502,7 +494,7 @@ def test_cnss_and_rcar_effective_date_boundaries():
     assert cnss("2008-07-01").minimum_mensuel == 600
     assert cnss("2011-07-01").minimum_mensuel == 1000
 
-    rcar = SYSTEM.parameters.prestations_sociales.retraites.rcar
+    rcar = SYSTEM.parameters.retraite.rcar
     with pytest.raises(ParameterNotFoundError):
         _ = rcar("1978-01-12").age_legal
     assert rcar("1978-01-13").age_legal == 60
@@ -664,7 +656,7 @@ def test_cnss_survivants_revalorisation_applies_before_shares():
 
 
 def test_revalorisation_2002_parameter_and_2020_unchanged():
-    cnss = SYSTEM.parameters.prestations_sociales.retraites.cnss
+    cnss = SYSTEM.parameters.retraite.cnss
     assert cnss("2001-07-01").revalorisation_2002.montant_mensuel == 100
     with pytest.raises(ParameterNotFoundError):
         _ = cnss("2001-06-30").revalorisation_2002.montant_mensuel

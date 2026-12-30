@@ -246,7 +246,9 @@ def test_annual_contributions_compute_in_2007_and_2014():
 
 def test_decret_2_01_2723_rates_and_ceiling_start_in_2002_04():
     """Décret n° 2-01-2723 (BO n° 4988, pp. 159-160) enters into force 2002-04-01."""
-    cnss_2002 = TBS.parameters("2002-04-01").prestations_sociales.cotisations.cnss
+    cnss_2002 = TBS.parameters(
+        "2002-04-01"
+    ).prelevements_sociaux.cotisations_sociales.cnss
     assert cnss_2002.plafond_mensuel == pytest.approx(6000.0)
     assert cnss_2002.court_terme.salarie == pytest.approx(0.0033)
     assert cnss_2002.court_terme.employeur == pytest.approx(0.0067)
@@ -257,13 +259,16 @@ def test_decret_2_01_2723_rates_and_ceiling_start_in_2002_04():
     for attr in ("plafond_mensuel",):
         with pytest.raises(ParameterNotFoundError):
             _ = getattr(
-                TBS.parameters("2002-03-31").prestations_sociales.cotisations.cnss, attr
+                TBS.parameters(
+                    "2002-03-31"
+                ).prelevements_sociaux.cotisations_sociales.cnss,
+                attr,
             )
     # The family-allowance rate has an earlier history (see the test below).
     assert (
         TBS.parameters(
             "2002-03-31"
-        ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+        ).prelevements_sociaux.cotisations_sociales.cnss.prestations_familiales.employeur
         == pytest.approx(0.1)
     )
 
@@ -273,7 +278,7 @@ def test_family_allowance_rate_history_from_1961():
     with pytest.raises(ParameterNotFoundError):
         _ = TBS.parameters(
             "1961-03-31"
-        ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+        ).prelevements_sociaux.cotisations_sociales.cnss.prestations_familiales.employeur
     expected = {
         "1961-04-01": 0.08,
         "1965-12-31": 0.08,
@@ -287,7 +292,7 @@ def test_family_allowance_rate_history_from_1961():
         assert (
             TBS.parameters(
                 date
-            ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+            ).prelevements_sociaux.cotisations_sociales.cnss.prestations_familiales.employeur
             == pytest.approx(rate)
         )
 
@@ -296,13 +301,13 @@ def test_employer_family_allowance_rate_drops_to_6_4_percent_in_2009():
     assert (
         TBS.parameters(
             "2008-12-31"
-        ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+        ).prelevements_sociaux.cotisations_sociales.cnss.prestations_familiales.employeur
         == pytest.approx(0.075)
     )
     assert (
         TBS.parameters(
             "2009-01-01"
-        ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+        ).prelevements_sociaux.cotisations_sociales.cnss.prestations_familiales.employeur
         == pytest.approx(0.064)
     )
 
@@ -321,7 +326,7 @@ def test_ipe_employee_chain_starts_in_2014_12():
     simulation = simuler_salarie(10_000, "2014-11")
     cnss = simulation.tax_benefit_system.parameters(
         "2014-11"
-    ).prestations_sociales.cotisations.cnss
+    ).prelevements_sociaux.cotisations_sociales.cnss
     assert cnss.indemnite_perte_emploi.salarie == 0
     assert simulation.calculate("cotisation_cnss_salarie", "2014-11")[
         0

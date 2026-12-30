@@ -5,7 +5,7 @@ The public contract of the package is everything a downstream user can name:
 | Surface | Examples |
 |---|---|
 | Variable names | `impot_sur_le_revenu`, `tva_nette_a_payer` |
-| Parameter paths | `impot_revenu.bareme`, `tva.taux.normal.taux` |
+| Parameter paths | `impot_revenu.bareme`, `fiscalite_indirecte.tva.taux.normal.taux` |
 | HTTP endpoints | `/calculate`, `/parameters`, `/parameter/{parameterID}` |
 | Response fields | `documentation`, `metadata.reference`, `values`, `brackets` |
 
