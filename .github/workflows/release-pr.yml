@@ -1,0 +1,88 @@
+---
+name: Prepare release pull request
+# Compiles pending changelog fragments into the deterministic release branch
+# release/next and one pull request titled [tier 3] chore(release): prepare X.Y.Z.
+# Never merges automatically. Only the main branch can prepare a release.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: prepare-release-pr
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && github.repository == 'openfisca/openfisca-morocco'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: 3.13
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Prepare release changes from fragments
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: uv run --locked --all-extras python scripts/release_pr.py prepare --verify-issues --github-output
+
+      - name: Check release pull request credentials
+        id: credentials
+        if: steps.prepare.outputs.noop != 'true'
+        env:
+          APP_ID: ${{ secrets.RELEASE_APP_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          FALLBACK_TOKEN: ${{ secrets.RELEASE_PR_TOKEN }}
+        run: |
+          if [[ -n "$APP_ID" && -n "$APP_PRIVATE_KEY" ]]; then
+            echo 'app=true' >> "$GITHUB_OUTPUT"
+          elif [[ -n "$FALLBACK_TOKEN" ]]; then
+            echo "Using the fine-grained RELEASE_PR_TOKEN fallback."
+          else
+            echo "::error::Missing release PR credentials. Configure RELEASE_APP_ID and RELEASE_APP_PRIVATE_KEY for a narrowly scoped GitHub App (Contents: write, Pull requests: write), or a fine-grained repository PAT with the same scopes as RELEASE_PR_TOKEN. See docs/guides/releasing.md."
+            exit 1
+          fi
+
+      - name: Create a short-lived release PR token
+        id: app-token
+        if: steps.credentials.outputs.app == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Create or refresh the release pull request
+        if: steps.prepare.outputs.noop != 'true'
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          token: ${{ steps.app-token.outputs.token || secrets.RELEASE_PR_TOKEN }}
+          branch: ${{ steps.prepare.outputs.branch }}
+          base: main
+          add-paths: |
+            changelog.d/*.md
+            CHANGELOG.md
+            uv.lock
+            pyproject.toml
+            CITATION.cff
+          title: ${{ steps.prepare.outputs.title }}
+          body: ${{ steps.prepare.outputs.body }}
+          commit-message: ${{ steps.prepare.outputs.commit_message }}
+          delete-branch: false
+          draft: false

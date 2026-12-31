@@ -385,15 +385,19 @@ legitimate addition.
 
 ## Publishing a release
 
-Releases are published automatically to PyPI on push to `main` when the version
-in `pyproject.toml` is untagged, after the full CI passes. See
+Only after a maintainer merges an approved Tier 3 release pull request into
+`main` may automation publish a new version to PyPI. Full CI must pass on
+that commit. See
 [releasing.md](releasing.md) for the release checklist and PyPI trusted
 publishing configuration.
 
 ## Contributing
 
-Read [CONTRIBUTING](../../CONTRIBUTING.md), open a pull request against `main`, and
-follow the version and changelog rules described there.
+Read [CONTRIBUTING](../project/contributing.md). Find or open an issue first, use the
+`[tier N] type(scope): summary` title on both the issue and the pull request,
+link the issue in the pull request body, and add a
+`changelog.d/<issue>.md` fragment for feature and fix pull requests. Review
+tiers, migration instructions and release pull requests are described there.
 
 ## Licence
 

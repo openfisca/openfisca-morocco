@@ -1,10 +1,12 @@
 name: Feature request
+title: "[tier N] feat(scope): "
 description: A rule, a domain or a capability that should be modelled
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
+        Title: `[tier N] type(scope): summary` — give a provisional tier (see CONTRIBUTING.md).
         Check the open issues and milestones first: the domain may already be tracked.
   - type: textarea
     id: need

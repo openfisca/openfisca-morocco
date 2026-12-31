@@ -3,6 +3,9 @@ contact_links:
   - name: Security report
     url: https://github.com/openfisca/openfisca-morocco/security/advisories/new
     about: Report a vulnerability privately instead of opening an issue.
+  - name: Contributing policy
+    url: https://github.com/openfisca/openfisca-morocco/blob/main/CONTRIBUTING.md
+    about: Issue and PR title format, review tiers, linked issues and changelog fragments.
   - name: Documentation
     url: https://openfisca.github.io/openfisca-morocco/
     about: Guides for installation, development, coverage and the Explorer.

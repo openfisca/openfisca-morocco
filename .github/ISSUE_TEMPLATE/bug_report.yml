@@ -1,11 +1,13 @@
 name: Bug report
+title: "[tier N] fix(scope): "
 description: Something in the model, the API or the Explorer is wrong
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. Do not paste personal data, credentials or private corpus content.
+        Title: `[tier N] type(scope): summary` — give a provisional tier (see CONTRIBUTING.md).
+        Do not paste personal data, credentials or private corpus content.
         A security vulnerability belongs in a private report (see SECURITY.md), not here.
   - type: textarea
     id: what
@@ -18,7 +20,7 @@ body:
     id: expected
     attributes:
       label: What you expected
-      description: If a calculation is wrong, give the amount you expected and the legal source that supports it.
+      description: For a wrong calculation, give the amount you expected and the official legal source.
     validations:
       required: true
   - type: textarea
