@@ -4,6 +4,7 @@ repos:
   hooks:
   - id: ruff-check
   - id: ruff-format
+    exclude: '^(?:AGENTS\.md|\.agents/openfisca/(?:legal|modelling|review)\.md)$'
 - repo: https://github.com/adrienverge/yamllint.git
   rev: v1.29.0
   hooks:
