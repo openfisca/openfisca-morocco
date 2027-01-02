@@ -1,0 +1,28 @@
+name: Task
+title: "[tier N] chore(scope): "
+description: Documentation, maintenance, release preparation or another non-modelling task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title: `[tier N] type(scope): summary` — give a provisional tier (see CONTRIBUTING.md).
+        Reference this issue by number in the pull request body (Closes only when completing it; Refs for partial work).
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and context
+      description: What should change and why.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How reviewers can tell the task is done.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and notes
+      description: Files or areas involved, migration or review details, and anything explicitly out of scope.

@@ -1,19 +1,28 @@
-#! /usr/bin/env bash
+#!/usr/bin/env bash
+# Lists functional files changed between the pull request merge base and HEAD.
+# Prints only paths on stdout; diagnostics go to stderr.
+set -euo pipefail
 
-IGNORE_DIFF_ON="README.md CONTRIBUTING.md Makefile .gitignore .github/*"
-
-tag_count=`git tag | wc -l`
-if [[ $tag_count -eq 0 ]]
-then
-  echo "No tags to compare revision."
-  exit 0
+base="${RELEASE_BASE_SHA:-${GITHUB_BASE_SHA:-}}"
+if [[ -z "$base" ]]; then
+  ref="${RELEASE_BASE_REF:-${GITHUB_BASE_REF:-main}}"
+  for candidate in "origin/$ref" "$ref" "refs/remotes/origin/$ref"; do
+    if git rev-parse --verify --quiet "$candidate^{commit}" >/dev/null 2>&1; then
+      base="$candidate"
+      break
+    fi
+  done
 fi
-
-last_tagged_commit=`git describe --tags --abbrev=0 --first-parent`  # --first-parent ensures we don't follow tags not published in main through an unlikely intermediary merge commit
-
-if git diff-index --name-only --exit-code $last_tagged_commit -- . `echo " $IGNORE_DIFF_ON" | sed 's/ / :(exclude)/g'`  # Check if any file that has not be listed in IGNORE_DIFF_ON has changed since the last tag was published.
-then
-  echo "No functional changes detected."
-  exit 1
-else echo "The functional files above were changed."
+if [[ -z "$base" ]]; then
+  echo "No base revision available to compare against." >&2
+  exit 2
 fi
+if ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null 2>&1; then
+  echo "Base revision '$base' does not exist." >&2
+  exit 2
+fi
+merge_base=$(git merge-base "$base" HEAD)
+git diff --name-only --no-renames "$merge_base" HEAD -- . \
+  ':(exclude)README*.md' ':(exclude)CONTRIBUTING*.md' ':(exclude)Makefile' \
+  ':(exclude).gitignore' ':(exclude).github/*' ':(exclude)docs/*' \
+  ':(exclude)changelog.d/README.md'
