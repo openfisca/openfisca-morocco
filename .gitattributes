@@ -1,0 +1,5 @@
+/AGENTS.md filter=git-crypt-contributors diff=git-crypt-contributors -text export-ignore
+/.agents/openfisca/legal.md filter=git-crypt-contributors diff=git-crypt-contributors -text export-ignore
+/.agents/openfisca/modelling.md filter=git-crypt-contributors diff=git-crypt-contributors -text export-ignore
+/.agents/openfisca/review.md filter=git-crypt-contributors diff=git-crypt-contributors -text export-ignore
+/.git-crypt export-ignore
