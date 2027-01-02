@@ -252,7 +252,7 @@ jours pris × assiette / 26 = indemnite_conges_payes      (arts. 238, 249, 250)
 | 350, 353 | Seniority bonus and its base | `prime_anciennete_legale`, `salaire_de_base` (input) | `marche_travail.prime_anciennete` | 2004-07-01 |
 | 351, 352 | Seniority reconstruction from hire date and assimilated periods | `anciennete_annees` (formula or input), `date_embauche`, `periodes_assimilees_anciennete_annees` | — | 2004-07-01 |
 | 52–53, 55–57 | Severance after six months, 96/144/192/240 hours per year, 52-week average approximated by 12 months, article 57 base, statutory minimum floor | `indemnite_licenciement_legale`, `assiette_indemnite_licenciement`, `salaire_moyen_52_semaines`, `licenciement_sans_faute` (inputs) | `marche_travail.rupture_contrat.indemnite_licenciement` | 2004-07-01 |
-| 58 | 100 % severance increase for staff delegates and union representatives during their mandate | `representant_salaries_en_mandat` (input), `indemnite_licenciement_legale` | `marche_travail.rupture_contrat.indemnite_licenciement.majoration_representant_salaires` | 2004-07-01 |
+| 58 | 100 % severance increase for staff delegates and union representatives during their mandate | `representant_salaries_en_mandat` (input), `indemnite_licenciement_legale` | `marche_travail.rupture_contrat.indemnite_licenciement.majoration_representant_salaries` | 2004-07-01 |
 | 41, 60, 61 | Abusive-dismissal damages (1.5 months per year/fraction, 36-month cap), retirement exclusion, gross-misconduct exclusion | `dommages_interets_licenciement_abusif`, `licenciement_abusif`, `exclusion_article_60`, `droit_pension_vieillesse_art526`, `regime_plus_favorable_art60` | `marche_travail.rupture_contrat.dommages_interets` | 2004-07-01 |
 | 43, 51 ; décret 2-04-469 | Notice indemnity and notice periods (8 days to 3 months) | `indemnite_preavis`, `salarie_cadre`, `preavis_respecte` (inputs) | `marche_travail.rupture_contrat.preavis` | 2005-01-01 |
 | 59 | Loss-of-employment allowance (not quantified by the Code; served by the CNSS IPE under loi 03-14) | `eligible_ipe`, `indemnite_perte_emploi_mensuelle` in [`indemnite-perte-emploi.md`](indemnite-perte-emploi.md) | `indemnite_perte_emploi` | 2014-12-01 |
@@ -567,7 +567,7 @@ One naming hazard is recorded in the artifact: the 2006 text numbers the TVA
 rate articles 99 (base by prior agreement), 100 (20% normal rate), 101
 (reduced rates) and 102 (specific rates), whereas the 2007 and later editions
 number the same four articles 97, 98, 99 and 100. A 2006 "Article 100" is
-therefore *not* the specific-rate article exposed by `fiscalite_indirecte.tva.article100`.
+therefore *not* the specific-rate article exposed by `openfisca_morocco.tva.article100`.
 
 ```python
 from openfisca_morocco.tva.article101 import (
@@ -650,27 +650,27 @@ superficie_terrain_urbain_non_bati (m², rounded up)       (art. 43)
 | 47-06 article | Provision | Variables | Parameters | From |
 |---|---|---|---|---|
 | 23, 32 | Valeur locative set by the commune | `valeur_locative_logement` (input) | — | 2008-01-01 |
-| 24 | 75 % abatement for the main residence | `habitation_principale` (input) | `taxe_habitation.abattement_residence_principale` | 2008-01-01 |
-| 27 | Marginal TH scale (0 / 10 / 20 / 30 %) | `taxe_habitation` | `taxe_habitation.bareme` | 2008-01-01 |
-| 28 | TH franchise (100 DH, then 200 DH in 2021) | `taxe_habitation` | `taxe_habitation.franchise` | 2008-01-01 |
-| 22-I-B | Half-reduction in the ex-province of Tanger | `immeuble_ex_province_tanger` (input) | `taxe_habitation.reduction_ex_province_tanger` | 2008-01-01 |
-| 22-II | Five-year exemption of new main residences | `annees_depuis_achevement_construction` (input) | `taxe_habitation.duree_exoneration_construction_neuve` | 2008-01-01 |
-| 35, 36 | TSC base and rates (10.50 % / 6.50 %) | `taxe_services_communaux`, `bien_situe_zone_peripherique` (input) | `taxe_services_communaux.taux_urbain`, `taux_peripherie` | 2008-01-01 |
+| 24 | 75 % abatement for the main residence | `habitation_principale` (input) | `fiscalite_locale.taxe_habitation.abattement_residence_principale` | 2008-01-01 |
+| 27 | Marginal TH scale (0 / 10 / 20 / 30 %) | `taxe_habitation` | `fiscalite_locale.taxe_habitation.bareme` | 2008-01-01 |
+| 28 | TH franchise (100 DH, then 200 DH in 2021) | `taxe_habitation` | `fiscalite_locale.taxe_habitation.franchise` | 2008-01-01 |
+| 22-I-B | Half-reduction in the ex-province of Tanger | `immeuble_ex_province_tanger` (input) | `fiscalite_locale.taxe_habitation.reduction_ex_province_tanger` | 2008-01-01 |
+| 22-II | Five-year exemption of new main residences | `annees_depuis_achevement_construction` (input) | `fiscalite_locale.taxe_habitation.duree_exoneration_construction_neuve` | 2008-01-01 |
+| 35, 36 | TSC base and rates (10.50 % / 6.50 %) | `taxe_services_communaux`, `bien_situe_zone_peripherique` (input) | `fiscalite_locale.taxe_services_communaux.taux_urbain`, `taux_peripherie` | 2008-01-01 |
 | 8 | Professional valeur locative | `valeur_locative_professionnelle` (input) | — | 2008-01-01 |
 | 5 | Activity class (annexed nomenclature) | `classe_taxe_professionnelle` (input) | — | 2008-01-01 |
-| 9-I | TP rates (C3 10 %, C2 20 %, C1 30 %) | `taxe_professionnelle` | `taxe_professionnelle.taux_classe_3`, `taux_classe_2`, `taux_classe_1` | 2008-01-01 |
+| 9-I | TP rates (C3 10 %, C2 20 %, C1 30 %) | `taxe_professionnelle` | `fiscalite_locale.taxe_professionnelle.taux_classe_3`, `taux_classe_2`, `taux_classe_1` | 2008-01-01 |
 | 9-II | Minimum due on advance payment | `paiement_anticipe_taxe_professionnelle`, `commune_avec_perimetre_urbain` (inputs) | `taxe_professionnelle.minimum_*` | 2008-01-01 |
-| 10-II | TP franchise (100 DH, then 200 DH in 2021) | `taxe_professionnelle` | `taxe_professionnelle.franchise` | 2008-01-01 |
+| 10-II | TP franchise (100 DH, then 200 DH in 2021) | `taxe_professionnelle` | `fiscalite_locale.taxe_professionnelle.franchise` | 2008-01-01 |
 | 39 | TUB scope: unbuilt urban land; the taxable surface is an input | `superficie_terrain_urbain_non_bati` (input) | — | 2008-01-01 |
 | 43 | TUB base: whole square metres | `taxe_terrains_urbains_non_batis` | — | 2008-01-01 |
-| 45 | TUB commune tariff within the legal bounds | `zone_tub`, `taux_communal_tub` (inputs), `taux_tub_legal_minimum`, `taux_tub_legal_maximum`, `taux_communal_tub_dans_intervalle_legal` | `taxe_terrains_urbains_non_batis.tarif_communal`, `franchise` | 2008-01-01 |
-| 37-89 art. 12, 13 | Pre-2008 taxe urbaine: 75 % abatement, 7-bracket marginal scale (0/10/16/20/24/28/30 %) | `taxe_habitation` | `taxe_habitation.bareme_taxe_urbaine`, `abattement_residence_principale` | 1990-01-01 |
-| 37-89 art. 4, 13 | Pre-2008 five-year new-construction exemption; cotisations < 10 DH not collected | `annees_depuis_achevement_construction` (input), `immeuble_ex_province_tanger` (input) | `taxe_habitation.duree_exoneration_construction_neuve`, `reduction_ex_province_tanger`, `franchise` | 1990-01-01 |
-| 30-89 arts. 26–28 | Pre-2008 taxe d'édilité: only properties temporarily exempt from taxe urbaine, rates 10 % / 6 % | `taxe_services_communaux`, `annees_depuis_achevement_construction` (input), `bien_situe_zone_peripherique` (input) | `taxe_services_communaux.taux_urbain`, `taux_peripherie` | 1990-01-01 |
+| 45 | TUB commune tariff within the legal bounds | `zone_tub`, `taux_communal_tub` (inputs), `taux_tub_legal_minimum`, `taux_tub_legal_maximum`, `taux_communal_tub_dans_intervalle_legal` | `fiscalite_locale.taxe_terrains_urbains_non_batis.tarif_communal`, `franchise` | 2008-01-01 |
+| 37-89 art. 12, 13 | Pre-2008 taxe urbaine: 75 % abatement, 7-bracket marginal scale (0/10/16/20/24/28/30 %) | `taxe_habitation` | `fiscalite_locale.taxe_habitation.bareme_taxe_urbaine`, `abattement_residence_principale` | 1990-01-01 |
+| 37-89 art. 4, 13 | Pre-2008 five-year new-construction exemption; cotisations < 10 DH not collected | `annees_depuis_achevement_construction` (input), `immeuble_ex_province_tanger` (input) | `fiscalite_locale.taxe_habitation.duree_exoneration_construction_neuve`, `reduction_ex_province_tanger`, `franchise` | 1990-01-01 |
+| 30-89 arts. 26–28 | Pre-2008 taxe d'édilité: only properties temporarily exempt from taxe urbaine, rates 10 % / 6 % | `taxe_services_communaux`, `annees_depuis_achevement_construction` (input), `bien_situe_zone_peripherique` (input) | `fiscalite_locale.taxe_services_communaux.taux_urbain`, `taux_peripherie` | 1990-01-01 |
 | 1-61-442 art. 5 | Pre-2008 patente rates by Tableau A/B class (30 % to 5 %) | `classe_patente` (input), `taxe_professionnelle` | `patente.taux.*` | 1976-01-01 |
-| 1-61-442 arts. 9, 9 bis, 10-II-3° | Pre-2008 droit minimum by class and commune size; < 10 DH not collected; 7th-class physical persons exempt | `categorie_commune_patente`, `patente_personne_physique_7e_classe` (inputs), `taxe_professionnelle` | `patente.droit_minimum.*`, `patente.seuil_non_recouvrement` | 1976-01-01 (parameter dates 1964-01-01) |
-| 30-89 arts. 86–93 | Pre-2008 TUB: raw m² × communal tariff (max 2/4 DH), 200 DH inclusive franchise | `taxe_terrains_urbains_non_batis`, `taux_tub_legal_minimum`, `taux_tub_legal_maximum`, `taux_communal_tub_dans_intervalle_legal` | `taxe_terrains_urbains_non_batis.tarif_communal`, `franchise` | 1992-01-01 |
-| 30-89 arts. 49–54 | Pre-2008 taxe sur les débits de boissons: base recettes brutes, max 10 %, no statutory minimum | `taxe_debits_boissons`, `recettes_boissons_hors_tva`, `taux_communal_debits_boissons` (inputs) | `taxe_debits_boissons.taux_minimum`, `taux_maximum` | 1990-01-01 |
+| 1-61-442 arts. 9, 9 bis, 10-II-3° | Pre-2008 droit minimum by class and commune size; < 10 DH not collected; 7th-class physical persons exempt | `categorie_commune_patente`, `patente_personne_physique_7e_classe` (inputs), `taxe_professionnelle` | `patente.droit_minimum.*`, `fiscalite_locale.patente.seuil_non_recouvrement` | 1976-01-01 (parameter dates 1964-01-01) |
+| 30-89 arts. 86–93 | Pre-2008 TUB: raw m² × communal tariff (max 2/4 DH), 200 DH inclusive franchise | `taxe_terrains_urbains_non_batis`, `taux_tub_legal_minimum`, `taux_tub_legal_maximum`, `taux_communal_tub_dans_intervalle_legal` | `fiscalite_locale.taxe_terrains_urbains_non_batis.tarif_communal`, `franchise` | 1992-01-01 |
+| 30-89 arts. 49–54 | Pre-2008 taxe sur les débits de boissons: base recettes brutes, max 10 %, no statutory minimum | `taxe_debits_boissons`, `recettes_boissons_hors_tva`, `taux_communal_debits_boissons` (inputs) | `fiscalite_locale.taxe_debits_boissons.taux_minimum`, `taux_maximum` | 1990-01-01 |
 | 30-89 arts. 119–125 | Pre-2008 taxe de séjour: maximum tariffs, no minimum, 10 % nightly-price cap for luxe/5★, children < 10 exempt, motel in 3★ class | `taxe_sejour`, `taux_communal_sejour`, `prix_nuitee_par_personne`, `nuitees_enfants_moins_10_ans`, `categorie_etablissement_sejour` (inputs) | `taxe_sejour.tarif_communal.*` | 1990-06-06 (1991 first annual exercise) |
 
 The commune-rate gap is explicit: no commune rate, no sample valeur locative

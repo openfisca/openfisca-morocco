@@ -209,7 +209,7 @@ compensation against notice indemnity is not applied automatically.
 ## SMIG, SMAG, part-time prorating and historical textile SMIG
 
 `smig_horaire` and `smig_mensuel` are dated from July 2004. The monthly amount
-is the hourly rate × 191 hours (`smig.heures_mensuelles`). At the time of
+is the hourly rate × 191 hours (`marche_travail.smig.heures_mensuelles`). At the time of
 writing:
 
 | From | Hourly (MAD) | Monthly, 191 h (MAD) |
