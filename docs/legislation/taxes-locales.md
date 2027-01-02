@@ -219,8 +219,8 @@ valeur locative × (1 − 75 % si habitation principale)   (art. 12)
 | 36 001 à 60 000 DH | 28 % |
 | au-delà de 60 000 DH | 30 % |
 
-Le barème est encodé dans `taxe_habitation.bareme_taxe_urbaine` (le barème de
-2008 reste dans `taxe_habitation.bareme`). L'exonération de l'article 4 vise
+Le barème est encodé dans `fiscalite_locale.taxe_habitation.bareme_taxe_urbaine` (le barème de
+2008 reste dans `fiscalite_locale.taxe_habitation.bareme`). L'exonération de l'article 4 vise
 toutes les constructions neuves, additions et machines, sans la limiter à
 l'habitation principale. Aucun texte de non-cumul entre la réduction de moitié
 de Tanger et l'abattement de 75 % n'a été relevé avant 2008 : la réduction
@@ -237,7 +237,7 @@ de la loi n° 37-89. Pour les personnes physiques, la base est la valeur
 locative retenue en matière de taxe urbaine (art. 27), soit la valeur locative
 après l'abattement de 75 % de l'habitation principale. Les taux de l'article 28
 sont de 10 % dans le périmètre urbain et de 6 % en zone périphérique ; ils
-restent dans `taxe_services_communaux.taux_urbain` et `taux_peripherie`, datés
+restent dans `fiscalite_locale.taxe_services_communaux.taux_urbain` et `taux_peripherie`, datés
 au 1er janvier 1990 et remplacés par 10,5 % / 6,5 % au 1er janvier 2008. Les
 autres exonérations temporaires de la taxe urbaine ne sont pas modélisées. La
 taxe additionnelle régionale de 5 à 10 % créée par la loi n° 47-96 (art. 68)
@@ -270,7 +270,7 @@ n'existe.
 
 Le **droit minimum** de l'article 9 est dû par tout établissement, et non
 seulement par les redevables qui paient par anticipation comme en 2008. Les
-montants encodés dans `patente.droit_minimum` sont ceux du tableau imprimé au
+montants encodés dans `fiscalite_locale.patente.droit_minimum` sont ceux du tableau imprimé au
 BO n° 2751 (p. 926), par classe et par catégorie de commune :
 
 | Tableau / classe | Urbaine > 150 000 hab. | Urbaine 50 000–150 000 | Urbaine 20 000–50 000 | Urbaine < 20 000 | Rurale |

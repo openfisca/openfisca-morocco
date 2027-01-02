@@ -82,7 +82,7 @@ The RCAR rules implemented here are the ones published on its official
 - below 3 years, a lump-sum *pécule* replaces the pension;
 - minimum pension (dahir n° 1-77-216 art. 35 bis, loi n° 91-12 and décret
   n° 2-13-437 art. 37 bis, then loi n° 96-15): `pension_retraite_rcar` is raised
-  to `rcar.pension_minimale` for retirement and invalidity pensions with at
+  to `retraite.rcar.pension_minimale` for retirement and invalidity pensions with at
   least 5 valid years of service, from `2012-07-01`: 1,000 DH, then for 10 years
   or more 1,200 DH from `2016-09-01` (first day of the month after the
   publication of BO n° 6495 bis AR of 30 August 2016), 1,350 DH in 2017 and
