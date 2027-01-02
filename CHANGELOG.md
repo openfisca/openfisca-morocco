@@ -1,3 +1,8 @@
+## 0.28.1 - 2027-01-02
+
+- **Release automation**: prepare and refresh a single release pull request from classified changelog fragments, validate version agreement and compatibility against the last released tag, and reconcile or verify PyPI publication and tags in continuous deployment (#284).
+- **Contributing**: Keep encrypted contributor guidance out of source archives and skip formatting its locked files. No changes to calculations or runtime dependencies (#291).
+
 ## 0.28.0 - 2026-12-31
 
 - **Family allowances**: waive the CNSS wage condition for IPE recipients from 2014-12-01 (dahir 1-72-184 art. 40 as rewritten by loi 03-14, BO n° 6292) and for CNSS old-age or invalidity pensioners from 1983-04-01 (décret 2-72-541 art. 8 as rewritten by décret 2-82-667, BO n° 3670); AT/MP annuities and survivors' beneficiaries are not modelled (#250).
